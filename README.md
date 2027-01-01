@@ -4,18 +4,14 @@ An online PC builder made (Vibe coded) by TGE Veennful
 
 ## Download
 
-Get the latest version from the [Releases page](https://github.com/Veennful/tge-computer-builder/releases/latest).
-
-| Device | File | How to use |
+| Device | Download | How to use |
 |---|---|---|
-| Windows PC | TGE-Computer-Builder-Windows.zip | Unzip and run the .exe. If Windows warns you, choose "More info", then "Run anyway". |
-| Android (not available yet) | TGE-Computer-Builder.apk | Open it on your phone and allow installs from that source. |
-| Mac, Linux, any browser | TGE-Computer-Builder.html | Open it in a browser. |
+| Windows PC | [Windows zip](https://github.com/Veennful/tge-computer-builder/raw/main/downloads/TGE-Computer-Builder-Windows.zip) | Unzip and run the .exe. If Windows warns you, choose "More info", then "Run anyway". |
+| Mac, Linux, any desktop browser | [Web zip](https://github.com/Veennful/tge-computer-builder/raw/main/downloads/TGE-Computer-Builder-Web.zip) | Unzip and open the .html file. |
+| Android | Not available yet | |
 
 Prices in the app are rough US estimates from December 2026. Check current prices before buying.
 
-Each Android build is signed with a new debug key, so uninstall the old version before installing a newer one. This removes saved builds.
-
 ## Editing
 
-The whole app is one file: `app/src/main/assets/index.html`. Pushing a change to `main` publishes a new release.
+The app is one file: `app/src/main/assets/index.html`. The files in `downloads/` are built by hand and don't update automatically.
