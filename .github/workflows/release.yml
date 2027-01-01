@@ -28,6 +28,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk TGE-Computer-Builder.apk
-          cp app/src/main/assets/index.html TGE-Computer-Builder.html
-          gh release create "v1.${{ github.run_number }}" TGE-Computer-Builder.apk TGE-Computer-Builder-Windows.zip TGE-Computer-Builder.html --title "TGE Computer Builder v1.${{ github.run_number }}" --notes "Android, Windows and browser downloads." --target "$GITHUB_SHA"
+          VERSION=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then TAG="$TAG.${{ github.run_number }}"; fi
+          cp app/build/outputs/apk/debug/app-debug.apk "TGE-Computer-Builder-$TAG.apk"
+          mv TGE-Computer-Builder-Windows.zip "TGE-Computer-Builder-$TAG-Windows.zip"
+          cp app/src/main/assets/index.html "TGE-Computer-Builder-$TAG.html"
+          gh release create "$TAG" TGE-Computer-Builder-v* --prerelease --title "TGE Computer Builder $TAG" --notes "Android, Windows and browser downloads." --target "$GITHUB_SHA"
