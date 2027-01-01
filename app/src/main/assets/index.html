@@ -1700,7 +1700,7 @@ function era(k,x){
   return y?{y,label:`${y} - ${ageOf(y)}`,lead:""}:{y:9999,label:"General options (no release year)",lead:""};
 }
 const $=id=>document.getElementById(id);
-let sel={},price={},builds=[];
+let sel={},price={},builds=[],manual=false;
 try{builds=JSON.parse(localStorage.getItem("pcbuilds"))||[]}catch(e){}
 const part=k=>sel[k]==null?null:P[k][sel[k]];
 const cost=k=>part(k)?(price[k+sel[k]]??part(k).p):0;
@@ -1756,7 +1756,7 @@ function fill(k){
     const og=document.createElement("optgroup");og.label=g.label;og.append(...g.items);s.append(og);
   });
   if(k=="cooler"){ // popular coolers that suit the chosen processor, listed first
-    const c=part("cpu"),picks=P.cooler.map((x,i)=>[x,i]).filter(([x])=>x.pop&&!x.used&&matches(k,x)&&(!c||x.s.includes(c.s)&&x.c>=c.w)).sort((a,b)=>a[0].p-b[0].p).slice(0,6);
+    const c=part("cpu"),picks=P.cooler.map((x,i)=>[x,i]).filter(([x])=>x.pop&&!x.used&&matches(k,x)&&(show=="all"||show==ageOf(era(k,x).y))&&(!c||x.s.includes(c.s)&&x.c>=c.w)).sort((a,b)=>a[0].p-b[0].p).slice(0,6);
     if(picks.length){const og=document.createElement("optgroup");og.label=c?`Recommended for ${c.n}`:"Popular picks";
       og.append(...picks.map(([x,i])=>new Option(`${x.n} - ${money(price[k+i]??x.p)}`,i)));s.insertBefore(og,s.children[1]??null)}
   }
@@ -1773,7 +1773,7 @@ for(const k of new Set([...CORE,"os","monitor","keyboard","mouse",...Object.keys
   if(FILTERS[k])$("s-"+k).before(filterBar(k));
   fill(k);
   $("b-"+k).onchange=e=>{brand[k]=e.target.value;render()};
-  s.onchange=()=>{sel[k]=s.value===""?null:+s.value;render()};
+  s.onchange=()=>{sel[k]=s.value===""?null:+s.value;manual=true;render()};
   $("p-"+k).onchange=e=>{if(!part(k))return;const v=e.target.value;if(v==="")delete price[k+sel[k]];else price[k+sel[k]]=Math.max(0,+v);fill(k);render()};
 }
 
@@ -1820,7 +1820,7 @@ function checks(){
     if(c.s=="AM4"&&/A520|B550/.test(m.n)&&/Ryzen [3579] (PRO )?[12]\d{3}|Ryzen [35] (PRO )?3[234]\d0G/.test(c.n))bad("A520 and B550 boards don't support this older Ryzen; pick a B450 board");
     if(m.n.includes("B450")&&/Ryzen [3579] (PRO )?[345]\d{3}/.test(c.n))warn("This B450 board may need a BIOS update for this processor");
     if(c.s=="AM4"&&/X3D/.test(c.n))warn("Update the AM4 board BIOS before fitting an X3D chip");
-    if(/\d{4,5}K\b/.test(c.n)&&!/[ZXP]\d{2}|Z\d{3}/.test(m.n))warn("K-series CPUs can only be overclocked on a Z-series board")}
+    if(/^Intel.*(\d{4,5}|Ultra \d \d{3})K[FS]?\b/.test(c.n)&&!/[ZXP]\d{2}|Z\d{3}/.test(m.n))warn("K-series CPUs can only be overclocked on a Z-series board")}
   if(g&&pw){if(chip(g)=="NVIDIA"&&g.w>=300&&!g.used&&!(pw.atx3||/ATX 3/.test(pw.n)))warn("Prefer an ATX 3.1 supply with a native 12V-2x6 cable for this card");
     if(g.w>=300&&/Bronze/.test(pw.n))warn("A Gold or better supply is a wiser match for this card")}
   if(g&&cs&&g.l<=cs.l){if(cs.l-g.l<15)warn("Very tight card clearance; measure the exact model");
@@ -1889,7 +1889,7 @@ function render(){
   let t=0,n=0;
   $("resbox").hidden=$("use").value!="gaming";
   fill("cooler");
-  for(const k in P){$("s-"+k).value=sel[k]??"";const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
+  for(const k in P){$("s-"+k).value=sel[k]??"";if($("s-"+k).value!==String(sel[k]??""))fill(k);const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
     const bs=$("b-"+k),list_=brands(k);bs.hidden=!list_.length;
     if(!list_.includes(brand[k]))delete brand[k];
     bs.innerHTML='<option value="">Any brand</option>'+list_.map(b=>`<option>${b}</option>`).join("");bs.value=brand[k]||"";
@@ -2015,7 +2015,7 @@ function suggest(){
     else{const n={...s,cooler:3,case:2};if(fits(n))Object.assign(s,n)}
     tryUp("case",3);
   }
-  Object.assign(sel,s);render();
+  Object.assign(sel,s);manual=false;render();
   $("msg").textContent="";
   $("tip").textContent=best?(budget-sum(s)>1500?"This is about as far as this parts list goes. Spend the rest on a monitor and peripherals, or keep it.":""):`The cheapest build of this type here is about ${money(low.total+extras)}, shown above. For less, look at used or refurbished parts.`;
 }
@@ -2027,7 +2027,7 @@ function list(){
     const li=document.createElement("li");li.className="saved";
     const s=document.createElement("span");s.textContent=`${b.name} (${money(b.total)})`;
     const w=document.createElement("span");
-    const o=document.createElement("button");o.textContent="Load";o.onclick=()=>{sel={...b.sel};brand={...b.brand};price={...b.price};render()};
+    const o=document.createElement("button");o.textContent="Load";o.onclick=()=>{sel={...b.sel};brand={...b.brand};price={...b.price};manual=true;$("tip").textContent="";for(const k in P)fill(k);render()};
     const x=document.createElement("button");x.textContent="Delete";x.onclick=()=>{builds.splice(i,1);store();list()};
     w.append(o," ",x);li.append(s,w);$("saved").append(li);
   });
@@ -2046,10 +2046,12 @@ $("copy").onclick=async()=>{
   catch(e){$("msg").innerHTML="Select and copy:<textarea></textarea>";$("msg").querySelector("textarea").value=text}
 };
 $("avail").onchange=()=>{for(const k in P)fill(k);render()};
-$("auto").onclick=$("use").onchange=$("pc").onchange=$("pg").onchange=suggest;
-$("clear").onclick=()=>{sel={};brand={};$("tip").textContent="";render()};
+const resuggest=()=>{if(!manual)return suggest();render();$("tip").textContent='Your chosen parts are kept. Press "Suggest a build" to replace them.'};
+$("auto").onclick=suggest;
+$("use").onchange=$("pc").onchange=$("pg").onchange=resuggest;
+$("clear").onclick=()=>{sel={};brand={};manual=false;$("tip").textContent="";render()};
 $("budget").oninput=$("res").onchange=()=>{$("tip").textContent="";render()};
-$("budget").onchange=$("res").onchange=suggest;
+$("budget").onchange=$("res").onchange=resuggest;
 $("tips").onchange=e=>$("parts").className=e.target.checked?"card":"card notips";
 document.querySelectorAll?.("[data-b]").forEach(b=>b.onclick=()=>{$("budget").value=b.dataset.b;$("use").value=b.dataset.u;$("res").value=b.dataset.r;suggest()});
 list();suggest();
