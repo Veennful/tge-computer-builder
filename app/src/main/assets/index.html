@@ -15,7 +15,7 @@ p.sub{color:var(--mute);margin:4px 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row select+select{margin-top:5px}.row{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.row label{font-weight:600}
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 90px}.row label{grid-column:1/-1}}
 select,input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 8px;width:100%}
@@ -37,6 +37,8 @@ textarea{width:100%;height:170px;background:var(--bg);color:var(--ink);border:1p
 <div class="card tools">
   <div><label for="budget">Budget ($)</label><input id="budget" type="number" min="0" step="50" value="2000"></div>
   <div><label for="res">Target</label><select id="res"><option value="1080">1080p gaming</option><option value="1440" selected>1440p gaming</option><option value="2160">4K gaming</option></select></div>
+  <div><label for="pc">Processor brand</label><select id="pc"><option value="">Any</option><option>AMD</option><option>Intel</option></select></div>
+  <div><label for="pg">Graphics brand</label><select id="pg"><option value="">Any</option><option>NVIDIA</option><option>AMD</option><option>Intel</option></select></div>
   <button class="primary" id="auto">Suggest a build</button>
   <button id="clear">Clear</button>
 </div>
@@ -63,13 +65,25 @@ cpu:[
 {n:"AMD Ryzen 7 9850X3D",p:450,s:"AM5",w:162,g:1},
 {n:"AMD Ryzen 9 9950X3D",p:600,s:"AM5",w:230,g:1},
 {n:"AMD Ryzen 5 5600GT (built-in graphics)",p:130,s:"AM4",w:88,g:1,box:1,ig:1},
-{n:"AMD Ryzen 5 8600G (built-in graphics)",p:190,s:"AM5",w:88,g:1,box:1,ig:1}],
+{n:"AMD Ryzen 5 8600G (built-in graphics)",p:190,s:"AM5",w:88,g:1,box:1,ig:1},
+{n:"Intel Core i3-12100F",p:85,s:"LGA1700",w:89,box:1},
+{n:"Intel Core i7-14700K",p:320,s:"LGA1700",w:253,g:1},
+{n:"Intel Core Ultra 7 270K Plus",p:300,s:"LGA1851",w:250,g:1},
+{n:"Intel Core Ultra 9 285K",p:400,s:"LGA1851",w:250,g:1},
+{n:"AMD Ryzen 5 7500F",p:160,s:"AM5",w:88,box:1},
+{n:"AMD Ryzen 7 9700X",p:280,s:"AM5",w:142,g:1},
+{n:"AMD Ryzen 7 7800X3D",p:340,s:"AM5",w:162,g:1},
+{n:"AMD Ryzen 7 5800X3D",p:340,s:"AM4",w:142}],
 cooler:[
 {n:"Thermalright Peerless Assassin 120 SE",p:38,h:155,c:220,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Low-profile Noctua NH-L9 series",p:55,h:37,c:95,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Noctua NH-D15 G2",p:160,h:168,c:280,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Arctic Liquid Freezer III 360 (AIO)",p:115,h:53,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360},
-{n:"Stock cooler (included with CPU)",p:0,h:70,c:95,s:"AM4 AM5 LGA1700",stock:1}],
+{n:"Stock cooler (included with CPU)",p:0,h:70,c:95,s:"AM4 AM5 LGA1700",stock:1},
+{n:"Cooler Master Hyper 212",p:30,h:159,c:180,s:"AM4 AM5 LGA1700 LGA1851"},
+{n:"DeepCool AK620",p:65,h:160,c:260,s:"AM4 AM5 LGA1700 LGA1851"},
+{n:"be quiet! Dark Rock Pro 5",p:100,h:168,c:270,s:"AM4 AM5 LGA1700 LGA1851"},
+{n:"Corsair iCUE 360mm AIO",p:200,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360}],
 mobo:[
 {n:"B550 ATX (AM4, DDR4)",p:110,s:"AM4",m:"DDR4",f:"ATX"},
 {n:"B760 mATX (LGA1700, DDR4)",p:110,s:"LGA1700",m:"DDR4",f:"mATX"},
@@ -79,7 +93,9 @@ mobo:[
 {n:"X870E ATX (AM5, DDR5)",p:360,s:"AM5",m:"DDR5",f:"ATX"},
 {n:"B860 ATX WiFi (LGA1851, DDR5)",p:180,s:"LGA1851",m:"DDR5",f:"ATX"},
 {n:"A520 mATX (AM4, DDR4)",p:70,s:"AM4",m:"DDR4",f:"mATX"},
-{n:"H610 mATX (LGA1700, DDR4)",p:75,s:"LGA1700",m:"DDR4",f:"mATX"}],
+{n:"H610 mATX (LGA1700, DDR4)",p:75,s:"LGA1700",m:"DDR4",f:"mATX"},
+{n:"Z790 ATX (LGA1700, DDR5)",p:200,s:"LGA1700",m:"DDR5",f:"ATX"},
+{n:"Z890 ATX (LGA1851, DDR5)",p:260,s:"LGA1851",m:"DDR5",f:"ATX"}],
 ram:[
 {n:"16GB (2x8) DDR4-3200",p:130,m:"DDR4",gb:16},
 {n:"32GB (2x16) DDR4-3600",p:240,m:"DDR4",gb:32},
@@ -97,7 +113,10 @@ gpu:[
 {n:"GeForce RTX 5070 Ti 16GB",p:1350,w:300,l:320,t:6},
 {n:"GeForce RTX 5080 16GB",p:2150,w:360,l:340,t:7},
 {n:"GeForce RTX 5090 32GB",p:6500,w:575,l:360,t:8},
-{n:"GeForce RTX 5050 8GB",p:340,w:130,l:230,t:0.8}],
+{n:"GeForce RTX 5050 8GB",p:340,w:130,l:230,t:0.8},
+{n:"Intel Arc B570 10GB",p:260,w:150,l:250,t:0.9},
+{n:"Radeon RX 9060 XT 8GB",p:510,w:160,l:260,t:2.8},
+{n:"Radeon RX 9060 XT 16GB",p:740,w:160,l:270,t:3.2}],
 storage:[
 {n:"1TB NVMe SSD (PCIe 4.0)",p:150},
 {n:"2TB NVMe SSD (PCIe 4.0)",p:270},
@@ -119,6 +138,20 @@ case:[
 {n:"ATX full tower",p:180,f:"ATX mATX ITX",l:430,h:185,r:420},
 {n:"Basic mATX case",p:50,f:"mATX ITX",l:300,h:155,r:120}]};
 const L={cpu:"CPU",cooler:"Cooler",mobo:"Motherboard",ram:"Memory",gpu:"Graphics",storage:"Storage",psu:"Power supply",case:"Case"};
+// Brand is a label on generic parts: it doesn't change price or compatibility.
+const BR={
+mobo:["ASUS","MSI","Gigabyte","ASRock","Biostar"],
+ram:["Corsair","G.Skill","Kingston","TeamGroup","Patriot","ADATA"],
+storage:["Samsung","WD","Kingston","SK hynix","Seagate","Corsair","TeamGroup","Sabrent"],
+psu:["Corsair","Seasonic","be quiet!","MSI","Thermaltake","Cooler Master","FSP","SilverStone"],
+case:["Corsair","NZXT","Fractal Design","Lian Li","Cooler Master","Phanteks","be quiet!","Montech","HYTE","Thermaltake"]};
+const GPUBR={NVIDIA:["NVIDIA Founders Edition","ASUS","MSI","Gigabyte","Zotac","PNY","Palit","Gainward","Inno3D","Galax","Colorful"],
+AMD:["Sapphire","PowerColor","XFX","ASUS","Gigabyte","ASRock","Acer"],Intel:["Intel","ASRock","Sparkle","Acer","Gunnir"]};
+const chip=x=>/GeForce/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel";
+const maker=x=>/^Intel/.test(x.n)?"Intel":"AMD";
+const brands=k=>{const x=part(k);if(!x)return[];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
+let brand={};
+const label=k=>(brand[k]?brand[k]+" ":"")+part(k).n;
 const $=id=>document.getElementById(id);
 let sel={},price={},builds=[];
 try{builds=JSON.parse(localStorage.getItem("pcbuilds"))||[]}catch(e){}
@@ -130,11 +163,12 @@ const need=()=>Math.ceil(draw()*1.35/50)*50;
 
 for(const k in P){
   const r=document.createElement("div");r.className="row";
-  r.innerHTML=`<label for="s-${k}">${L[k]}</label><select id="s-${k}"></select><input id="p-${k}" type="number" min="0" aria-label="${L[k]} price">`;
+  r.innerHTML=`<label for="s-${k}">${L[k]}</label><div><select id="s-${k}"></select><select id="b-${k}" aria-label="${L[k]} brand" hidden></select></div><input id="p-${k}" type="number" min="0" aria-label="${L[k]} price">`;
   $("parts").append(r);
   const s=$("s-"+k);
   s.add(new Option(k=="gpu"?"None / integrated":"Choose…",""));
   P[k].map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>s.add(new Option(x.n,i)));
+  $("b-"+k).onchange=e=>{brand[k]=e.target.value;render()};
   s.onchange=()=>{sel[k]=s.value===""?null:+s.value;render()};
   $("p-"+k).onchange=e=>{if(!part(k))return;const v=e.target.value;if(v==="")delete price[k+sel[k]];else price[k+sel[k]]=Math.max(0,+v);render()};
 }
@@ -160,7 +194,10 @@ function checks(){
 
 function render(){
   let t=0,n=0;
-  for(const k in P){$("s-"+k).value=sel[k]??"";const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";t+=cost(k);if(part(k))n++}
+  for(const k in P){$("s-"+k).value=sel[k]??"";const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
+    const bs=$("b-"+k),list_=brands(k);bs.hidden=!list_.length;
+    if(!list_.includes(brand[k]))delete brand[k];
+    bs.innerHTML='<option value="">Any brand</option>'+list_.map(b=>`<option>${b}</option>`).join("");bs.value=brand[k]||"";t+=cost(k);if(part(k))n++}
   const d=(+$("budget").value||0)-t;
   $("total").textContent=money(t);
   $("left").className=d<0?"bad":"ok";
@@ -179,11 +216,13 @@ function suggest(){
   const pr=(k,i)=>price[k+i]??P[k][i].p;
   const sum=s=>Object.entries(s).reduce((a,[k,i])=>a+(i==null?0:pr(k,i)),0);
   const cheap=(k,f)=>P[k].map((x,i)=>i).filter(i=>f(P[k][i])).sort((a,b)=>pr(k,a)-pr(k,b))[0];
-  const cpuScore=[2,3,5,5.5,7,9,9.5,9.2,1,4];
+  const cpuScore=[2,3,5,5.5,7,9,9.5,9.2,1,4,1,6.5,7,7,3.5,5.5,8,6];
   const gw={1080:2,1440:3,2160:4}[res];
   let best=null,low=null;
   P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
     const g=gi==null?null:P.gpu[gi];
+    if($("pc").value&&maker(c)!=$("pc").value)return;
+    if($("pg").value&&(!g||chip(g)!=$("pg").value))return;
     if(!g&&!c.ig||r.gb>32||r.gb<16&&g)return;
     const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
     if(mi==null)return;
@@ -227,7 +266,7 @@ function list(){
     const li=document.createElement("li");li.className="saved";
     const s=document.createElement("span");s.textContent=`${b.name} (${money(b.total)})`;
     const w=document.createElement("span");
-    const o=document.createElement("button");o.textContent="Load";o.onclick=()=>{sel={...b.sel};Object.assign(price,b.price);render()};
+    const o=document.createElement("button");o.textContent="Load";o.onclick=()=>{sel={...b.sel};brand={...b.brand};Object.assign(price,b.price);render()};
     const x=document.createElement("button");x.textContent="Delete";x.onclick=()=>{builds.splice(i,1);store();list()};
     w.append(o," ",x);li.append(s,w);$("saved").append(li);
   });
@@ -235,18 +274,18 @@ function list(){
 $("save").onclick=()=>{
   const total=Object.keys(P).reduce((a,k)=>a+cost(k),0);
   if(!total){$("msg").textContent="Choose some parts first.";return}
-  builds.push({name:$("name").value.trim()||"Build "+(builds.length+1),sel:{...sel},price:{...price},total});
+  builds.push({name:$("name").value.trim()||"Build "+(builds.length+1),sel:{...sel},brand:{...brand},price:{...price},total});
   $("name").value="";$("msg").textContent="";store();list();
 };
 $("copy").onclick=async()=>{
-  const rows=Object.keys(P).filter(part).map(k=>`${L[k]}: ${part(k).n} - ${money(cost(k))}`);
+  const rows=Object.keys(P).filter(part).map(k=>`${L[k]}: ${label(k)} - ${money(cost(k))}`);
   if(!rows.length){$("msg").textContent="Choose some parts first.";return}
   const text=rows.join("\n")+"\nTotal: "+money(Object.keys(P).reduce((a,k)=>a+cost(k),0));
   try{await navigator.clipboard.writeText(text);$("msg").textContent="Copied."}
   catch(e){$("msg").innerHTML="Select and copy:<textarea></textarea>";$("msg").querySelector("textarea").value=text}
 };
-$("auto").onclick=suggest;
-$("clear").onclick=()=>{sel={};$("tip").textContent="";render()};
+$("auto").onclick=$("pc").onchange=$("pg").onchange=suggest;
+$("clear").onclick=()=>{sel={};brand={};$("tip").textContent="";render()};
 $("budget").oninput=$("res").onchange=()=>{$("tip").textContent="";render()};
 $("budget").onchange=suggest;
 list();suggest();
