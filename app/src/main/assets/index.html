@@ -48,21 +48,22 @@ button.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0
 .money{display:flex;align-items:center;gap:4px;font-family:var(--mono);color:var(--acc)}.money input{min-width:0}
 summary{cursor:pointer;font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);padding:16px 0 8px}optgroup{color:var(--acc);background:#0a111b}option{color:var(--ink)}
 .stock{display:block;margin-top:4px}.stock a{color:var(--acc)}
+.flt{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}.flt select{flex:1 1 100px;width:auto;min-width:0;margin-top:0;font-size:13px;padding:4px 6px}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
 <img class="logo" src="data:image/png;base64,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" alt="TGE logo">
-<div class="eyebrow">Configure · Check · Build · v1.3-beta</div>
+<div class="eyebrow">Configure · Check · Build · v1.4-beta</div>
 <h1>TGE Computer Builder</h1>
 <p class="sub">New to PC building? Start with a ready-made build below, then change any part. Compatibility is checked as you go. Prices are rough US estimates as of Dec 31, 2026, so type over any price with the one you find.</p>
 </header>
 <div class="presets">
-<button data-b="800" data-u="gaming" data-r="1080"><b>Starter gaming</b><span>~$800 · 1080p</span></button>
-<button data-b="1500" data-u="gaming" data-r="1440"><b>Sweet spot</b><span>~$1,500 · 1440p</span></button>
-<button data-b="3000" data-u="gaming" data-r="2160"><b>High end</b><span>~$3,000 · 4K</span></button>
-<button data-b="800" data-u="office" data-r="1080"><b>Office PC</b><span>~$800 · business</span></button>
+<button data-b="1000" data-u="gaming" data-r="1080"><b>Budget Gaming</b><span>$500–1,000 · 1080p</span></button>
+<button data-b="2000" data-u="gaming" data-r="1440"><b>Comfortable / Sweet Spot</b><span>$1,500–2,500 · 1440p low to high</span></button>
+<button data-b="3500" data-u="enthusiast" data-r="2160"><b>Enthusiast Grade</b><span>$3,000+ · 1440p ultra to 4K</span></button>
+<button data-b="1500" data-u="productivity" data-r="1080"><b>Business &amp; Office</b><span>$1,000–10,000+ · productivity</span></button>
 </div>
 <div class="card tools">
   <div><label for="budget">Budget ($)</label><input id="budget" type="number" min="0" step="50" value="2000"></div>
@@ -754,8 +755,891 @@ P.monitor.push(
 {n:"15\" XGA 1024x768 60Hz",p:25,res:"XGA 1024x768",ord:"20",used:1,yr:2002},
 {n:"15\" XGA 1024x768 75Hz",p:25,res:"XGA 1024x768",ord:"20",used:1,yr:2002},
 {n:"17\" XGA 1024x768 75Hz",p:25,res:"XGA 1024x768",ord:"20",used:1,yr:2002});
+// Every desktop Core and Ryzen generation.
+P.cpu.push(
+{n:"Intel Core i3-530",p:8,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-550",p:10,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-560",p:12,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-650",p:12,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-655K",p:18,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-660",p:12,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-661",p:14,s:"LGA1156",w:87,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-670",p:14,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-680",p:16,s:"LGA1156",w:73,gen:"Intel Core 1st gen (2008)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-750S",p:15,s:"LGA1156",w:82,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i5-760",p:18,s:"LGA1156",w:95,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-860",p:25,s:"LGA1156",w:95,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-860S",p:25,s:"LGA1156",w:82,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-870",p:30,s:"LGA1156",w:95,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-870S",p:30,s:"LGA1156",w:82,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-875K",p:35,s:"LGA1156",w:95,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-880",p:35,s:"LGA1156",w:95,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-930",p:22,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-940",p:22,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-950",p:25,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-960",p:28,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-965",p:35,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-975",p:45,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-970",p:45,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-980",p:55,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-980X",p:65,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-990X",p:80,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i3-2100",p:10,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-2100T",p:12,s:"LGA1155",w:35,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-2102",p:10,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-2105",p:12,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-2120",p:12,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-2120T",p:14,s:"LGA1155",w:35,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-2125",p:14,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-2130",p:14,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2300",p:18,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2310",p:18,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2320",p:20,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2380P",p:20,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,box:1,w11no:1},
+{n:"Intel Core i5-2390T",p:20,s:"LGA1155",w:35,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2400",p:22,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2400S",p:22,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2405S",p:24,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2450P",p:22,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,box:1,w11no:1},
+{n:"Intel Core i5-2500",p:25,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2500S",p:25,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2500T",p:28,s:"LGA1155",w:45,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2550K",p:32,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-2600",p:40,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-2600S",p:40,s:"LGA1155",w:65,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-2700K",p:55,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-3820",p:25,s:"LGA2011",w:130,gen:"Intel Core X-series (2011)",used:1,w11no:1},
+{n:"Intel Core i7-3930K",p:50,s:"LGA2011",w:130,gen:"Intel Core X-series (2011)",used:1,w11no:1},
+{n:"Intel Core i7-3960X",p:70,s:"LGA2011",w:130,gen:"Intel Core X-series (2011)",used:1,w11no:1},
+{n:"Intel Core i7-3970X",p:90,s:"LGA2011",w:150,gen:"Intel Core X-series (2011)",used:1,w11no:1},
+{n:"Intel Core i3-3210",p:12,s:"LGA1155",w:55,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3220",p:12,s:"LGA1155",w:55,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3220T",p:14,s:"LGA1155",w:35,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3225",p:15,s:"LGA1155",w:55,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3240",p:14,s:"LGA1155",w:55,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3240T",p:16,s:"LGA1155",w:35,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3245",p:16,s:"LGA1155",w:55,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3250",p:16,s:"LGA1155",w:55,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-3250T",p:18,s:"LGA1155",w:35,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3330",p:25,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3330S",p:24,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3335S",p:25,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3340",p:28,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3340S",p:28,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3350P",p:25,s:"LGA1155",w:69,gen:"Intel Core 3rd gen (2012)",used:1,box:1,w11no:1},
+{n:"Intel Core i5-3450",p:28,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3450S",p:28,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3470",p:30,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3470S",p:30,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3470T",p:30,s:"LGA1155",w:35,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3475S",p:35,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3550",p:32,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3550S",p:32,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3570",p:35,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3570S",p:35,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3570T",p:38,s:"LGA1155",w:45,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-3770",p:55,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-3770S",p:55,s:"LGA1155",w:65,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-3770T",p:60,s:"LGA1155",w:45,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4820K",p:30,s:"LGA2011",w:130,gen:"Intel Core X-series (2013)",used:1,w11no:1},
+{n:"Intel Core i7-4930K",p:55,s:"LGA2011",w:130,gen:"Intel Core X-series (2013)",used:1,w11no:1},
+{n:"Intel Core i7-4960X",p:80,s:"LGA2011",w:130,gen:"Intel Core X-series (2013)",used:1,w11no:1},
+{n:"Intel Core i3-4130",p:15,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4130T",p:16,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4150",p:16,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4150T",p:18,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4160",p:18,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4160T",p:20,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4170",p:20,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4170T",p:22,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4330",p:20,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4330T",p:22,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4340",p:22,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4350",p:22,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4350T",p:24,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4360",p:24,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4360T",p:26,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4370",p:26,s:"LGA1150",w:54,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-4370T",p:28,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4430",p:28,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4430S",p:28,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4440",p:30,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4440S",p:30,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4460",p:30,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4460S",p:30,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4460T",p:32,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4570",p:32,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4570S",p:32,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4570T",p:32,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4590",p:35,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4590S",p:35,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4590T",p:38,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4670",p:38,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4670K",p:40,s:"LGA1150",w:88,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4670S",p:38,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4670T",p:40,s:"LGA1150",w:45,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4690",p:40,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4690S",p:40,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4690T",p:42,s:"LGA1150",w:45,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4765T",p:55,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4770",p:60,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4770K",p:65,s:"LGA1150",w:88,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4770S",p:60,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4770T",p:65,s:"LGA1150",w:45,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4771",p:62,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4785T",p:65,s:"LGA1150",w:35,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4790",p:70,s:"LGA1150",w:84,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4790S",p:68,s:"LGA1150",w:65,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4790T",p:70,s:"LGA1150",w:45,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-5820K",p:30,s:"LGA2011-v3",w:140,gen:"Intel Core X-series (2014)",used:1,w11no:1},
+{n:"Intel Core i7-5930K",p:45,s:"LGA2011-v3",w:140,gen:"Intel Core X-series (2014)",used:1,w11no:1},
+{n:"Intel Core i7-5960X",p:80,s:"LGA2011-v3",w:140,gen:"Intel Core X-series (2014)",used:1,w11no:1},
+{n:"Intel Core i5-5675C",p:60,s:"LGA1150",w:65,gen:"Intel Core 5th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-5775C",p:90,s:"LGA1150",w:65,gen:"Intel Core 5th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-6800K",p:45,s:"LGA2011-v3",w:140,gen:"Intel Core X-series (2016)",used:1,w11no:1},
+{n:"Intel Core i7-6850K",p:55,s:"LGA2011-v3",w:140,gen:"Intel Core X-series (2016)",used:1,w11no:1},
+{n:"Intel Core i7-6900K",p:90,s:"LGA2011-v3",w:140,gen:"Intel Core X-series (2016)",used:1,w11no:1},
+{n:"Intel Core i7-6950X",p:150,s:"LGA2011-v3",w:140,gen:"Intel Core X-series (2016)",used:1,w11no:1},
+{n:"Intel Core i3-6098P",p:25,s:"LGA1151",w:54,gen:"Intel Core 6th gen (2015)",used:1,box:1,w11no:1},
+{n:"Intel Core i3-6100",p:28,s:"LGA1151",w:51,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-6100T",p:28,s:"LGA1151",w:35,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-6300",p:32,s:"LGA1151",w:51,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-6300T",p:32,s:"LGA1151",w:35,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-6320",p:35,s:"LGA1151",w:51,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-6400",p:35,s:"LGA1151",w:65,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-6400T",p:35,s:"LGA1151",w:35,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-6402P",p:38,s:"LGA1151",w:65,gen:"Intel Core 6th gen (2015)",used:1,box:1,w11no:1},
+{n:"Intel Core i5-6500",p:40,s:"LGA1151",w:65,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-6500T",p:40,s:"LGA1151",w:35,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-6600",p:45,s:"LGA1151",w:65,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-6600T",p:45,s:"LGA1151",w:35,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-6700",p:75,s:"LGA1151",w:65,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-6700T",p:75,s:"LGA1151",w:35,gen:"Intel Core 6th gen (2015)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-7100",p:35,s:"LGA1151",w:51,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-7100T",p:35,s:"LGA1151",w:35,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-7300",p:40,s:"LGA1151",w:51,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-7300T",p:40,s:"LGA1151",w:35,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-7320",p:42,s:"LGA1151",w:51,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i3-7350K",p:45,s:"LGA1151",w:60,gen:"Intel Core 7th gen (2017)",used:1,g:1,w11no:1},
+{n:"Intel Core i5-7400",p:45,s:"LGA1151",w:65,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-7400T",p:45,s:"LGA1151",w:35,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-7500",p:50,s:"LGA1151",w:65,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-7500T",p:50,s:"LGA1151",w:35,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-7600",p:55,s:"LGA1151",w:65,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-7600T",p:55,s:"LGA1151",w:35,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-7700",p:85,s:"LGA1151",w:65,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-7700T",p:80,s:"LGA1151",w:35,gen:"Intel Core 7th gen (2017)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-7640X",p:50,s:"LGA2066",w:112,gen:"Intel Core X-series (2017)",used:1,w11no:1},
+{n:"Intel Core i7-7740X",p:70,s:"LGA2066",w:112,gen:"Intel Core X-series (2017)",used:1,w11no:1},
+{n:"Intel Core i7-7800X",p:80,s:"LGA2066",w:140,gen:"Intel Core X-series (2017)",used:1},
+{n:"Intel Core i7-7820X",p:110,s:"LGA2066",w:140,gen:"Intel Core X-series (2017)",used:1},
+{n:"Intel Core i9-7900X",p:130,s:"LGA2066",w:140,gen:"Intel Core X-series (2017)",used:1},
+{n:"Intel Core i9-7920X",p:160,s:"LGA2066",w:140,gen:"Intel Core X-series (2017)",used:1},
+{n:"Intel Core i9-7940X",p:190,s:"LGA2066",w:165,gen:"Intel Core X-series (2017)",used:1},
+{n:"Intel Core i9-7960X",p:220,s:"LGA2066",w:165,gen:"Intel Core X-series (2017)",used:1},
+{n:"Intel Core i9-7980XE",p:280,s:"LGA2066",w:165,gen:"Intel Core X-series (2017)",used:1},
+{n:"Intel Core i3-8100T",p:35,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i3-8300",p:40,s:"LGA1151 (300-series)",w:62,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i3-8300T",p:40,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i3-8350K",p:45,s:"LGA1151 (300-series)",w:91,gen:"Intel Core 8th gen (2017)",used:1,g:1},
+{n:"Intel Core i5-8400",p:55,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i5-8400T",p:55,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i5-8500",p:60,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i5-8500T",p:60,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i5-8600",p:65,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i5-8600K",p:70,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 8th gen (2017)",used:1,g:1},
+{n:"Intel Core i5-8600T",p:65,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i7-8086K",p:150,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 8th gen (2017)",used:1,g:1},
+{n:"Intel Core i7-8700",p:100,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i7-8700T",p:100,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i3-9100",p:45,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i3-9100F",p:35,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,box:1},
+{n:"Intel Core i3-9100T",p:45,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i3-9300",p:50,s:"LGA1151 (300-series)",w:62,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i3-9300T",p:50,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i3-9320",p:55,s:"LGA1151 (300-series)",w:62,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i3-9350K",p:55,s:"LGA1151 (300-series)",w:91,gen:"Intel Core 9th gen (2018)",used:1,g:1},
+{n:"Intel Core i3-9350KF",p:50,s:"LGA1151 (300-series)",w:91,gen:"Intel Core 9th gen (2018)",used:1},
+{n:"Intel Core i5-9400",p:65,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i5-9400F",p:55,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,box:1},
+{n:"Intel Core i5-9400T",p:65,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i5-9500",p:70,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i5-9500F",p:60,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,box:1},
+{n:"Intel Core i5-9500T",p:70,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i5-9600",p:75,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i5-9600KF",p:70,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 9th gen (2018)",used:1},
+{n:"Intel Core i5-9600T",p:75,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i7-9700",p:120,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i7-9700F",p:110,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,box:1},
+{n:"Intel Core i7-9700K",p:120,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 9th gen (2018)",used:1,g:1},
+{n:"Intel Core i7-9700KF",p:110,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 9th gen (2018)",used:1},
+{n:"Intel Core i7-9700T",p:120,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i9-9900",p:140,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i9-9900KF",p:140,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 9th gen (2018)",used:1},
+{n:"Intel Core i9-9900KS",p:190,s:"LGA1151 (300-series)",w:127,gen:"Intel Core 9th gen (2018)",used:1,g:1},
+{n:"Intel Core i9-9900T",p:140,s:"LGA1151 (300-series)",w:35,gen:"Intel Core 9th gen (2018)",used:1,g:1,box:1},
+{n:"Intel Core i7-9800X",p:120,s:"LGA2066",w:165,gen:"Intel Core X-series (2018)",used:1},
+{n:"Intel Core i9-9820X",p:150,s:"LGA2066",w:165,gen:"Intel Core X-series (2018)",used:1},
+{n:"Intel Core i9-9900X",p:170,s:"LGA2066",w:165,gen:"Intel Core X-series (2018)",used:1},
+{n:"Intel Core i9-9920X",p:200,s:"LGA2066",w:165,gen:"Intel Core X-series (2018)",used:1},
+{n:"Intel Core i9-9940X",p:230,s:"LGA2066",w:165,gen:"Intel Core X-series (2018)",used:1},
+{n:"Intel Core i9-9960X",p:270,s:"LGA2066",w:165,gen:"Intel Core X-series (2018)",used:1},
+{n:"Intel Core i9-9980XE",p:350,s:"LGA2066",w:165,gen:"Intel Core X-series (2018)",used:1},
+{n:"Intel Core i3-10100",p:50,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10100F",p:45,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,box:1},
+{n:"Intel Core i3-10100T",p:50,s:"LGA1200",w:55,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10105",p:55,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10105F",p:45,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,box:1},
+{n:"Intel Core i3-10105T",p:55,s:"LGA1200",w:55,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10300",p:60,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10300T",p:60,s:"LGA1200",w:55,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10305",p:65,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10305T",p:65,s:"LGA1200",w:55,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10320",p:70,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i3-10325",p:75,s:"LGA1200",w:90,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i5-10400F",p:60,s:"LGA1200",w:134,gen:"Intel Core 10th gen (2020)",used:1,box:1},
+{n:"Intel Core i5-10400T",p:70,s:"LGA1200",w:92,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i5-10500",p:80,s:"LGA1200",w:134,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i5-10500T",p:80,s:"LGA1200",w:92,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i5-10505",p:85,s:"LGA1200",w:134,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i5-10600",p:90,s:"LGA1200",w:134,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i5-10600K",p:90,s:"LGA1200",w:182,gen:"Intel Core 10th gen (2020)",used:1,g:1},
+{n:"Intel Core i5-10600KF",p:80,s:"LGA1200",w:182,gen:"Intel Core 10th gen (2020)",used:1},
+{n:"Intel Core i5-10600T",p:90,s:"LGA1200",w:92,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i7-10700",p:130,s:"LGA1200",w:224,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i7-10700F",p:115,s:"LGA1200",w:224,gen:"Intel Core 10th gen (2020)",used:1,box:1},
+{n:"Intel Core i7-10700K",p:140,s:"LGA1200",w:229,gen:"Intel Core 10th gen (2020)",used:1,g:1},
+{n:"Intel Core i7-10700KF",p:130,s:"LGA1200",w:229,gen:"Intel Core 10th gen (2020)",used:1},
+{n:"Intel Core i7-10700T",p:125,s:"LGA1200",w:123,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i9-10850K",p:170,s:"LGA1200",w:250,gen:"Intel Core 10th gen (2020)",used:1,g:1},
+{n:"Intel Core i9-10900",p:170,s:"LGA1200",w:224,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i9-10900F",p:160,s:"LGA1200",w:224,gen:"Intel Core 10th gen (2020)",used:1,box:1},
+{n:"Intel Core i9-10900KF",p:170,s:"LGA1200",w:250,gen:"Intel Core 10th gen (2020)",used:1},
+{n:"Intel Core i9-10900T",p:165,s:"LGA1200",w:123,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i9-10900X",p:180,s:"LGA2066",w:165,gen:"Intel Core X-series (2019)",used:1},
+{n:"Intel Core i9-10920X",p:210,s:"LGA2066",w:165,gen:"Intel Core X-series (2019)",used:1},
+{n:"Intel Core i9-10940X",p:250,s:"LGA2066",w:165,gen:"Intel Core X-series (2019)",used:1},
+{n:"Intel Core i9-10980XE",p:400,s:"LGA2066",w:165,gen:"Intel Core X-series (2019)",used:1},
+{n:"Intel Core i5-11400F",p:70,s:"LGA1200",w:154,gen:"Intel Core 11th gen (2021)",used:1,box:1},
+{n:"Intel Core i5-11400T",p:80,s:"LGA1200",w:92,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i5-11500",p:90,s:"LGA1200",w:154,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i5-11500T",p:90,s:"LGA1200",w:92,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i5-11600",p:95,s:"LGA1200",w:154,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i5-11600K",p:100,s:"LGA1200",w:224,gen:"Intel Core 11th gen (2021)",used:1,g:1},
+{n:"Intel Core i5-11600KF",p:90,s:"LGA1200",w:224,gen:"Intel Core 11th gen (2021)",used:1},
+{n:"Intel Core i5-11600T",p:95,s:"LGA1200",w:92,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i7-11700",p:140,s:"LGA1200",w:224,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i7-11700F",p:130,s:"LGA1200",w:224,gen:"Intel Core 11th gen (2021)",used:1,box:1},
+{n:"Intel Core i7-11700K",p:150,s:"LGA1200",w:251,gen:"Intel Core 11th gen (2021)",used:1,g:1},
+{n:"Intel Core i7-11700KF",p:140,s:"LGA1200",w:251,gen:"Intel Core 11th gen (2021)",used:1},
+{n:"Intel Core i7-11700T",p:135,s:"LGA1200",w:115,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i9-11900",p:180,s:"LGA1200",w:224,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i9-11900F",p:170,s:"LGA1200",w:224,gen:"Intel Core 11th gen (2021)",used:1,box:1},
+{n:"Intel Core i9-11900KF",p:180,s:"LGA1200",w:251,gen:"Intel Core 11th gen (2021)",used:1},
+{n:"Intel Core i9-11900T",p:175,s:"LGA1200",w:115,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i5-12600KF",p:150,s:"LGA1700",w:150,yr:2021,st:"being phased out"},
+{n:"Intel Core i7-12700K",p:240,s:"LGA1700",w:190,yr:2021,st:"being phased out",g:1},
+{n:"Intel Core i7-12700KF",p:220,s:"LGA1700",w:190,yr:2021,st:"being phased out"},
+{n:"Intel Core i9-12900KF",p:280,s:"LGA1700",w:241,yr:2021,st:"being phased out"},
+{n:"Intel Core i3-12100",p:120,s:"LGA1700",w:89,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i3-12100T",p:120,s:"LGA1700",w:69,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i3-12300",p:140,s:"LGA1700",w:89,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i3-12300T",p:140,s:"LGA1700",w:69,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i5-12400",p:160,s:"LGA1700",w:117,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i5-12400T",p:160,s:"LGA1700",w:74,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i5-12500",p:190,s:"LGA1700",w:117,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i5-12500T",p:190,s:"LGA1700",w:74,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i5-12600",p:210,s:"LGA1700",w:117,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i5-12600T",p:210,s:"LGA1700",w:74,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i7-12700",p:290,s:"LGA1700",w:180,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i7-12700F",p:270,s:"LGA1700",w:180,yr:2022,st:"being phased out",box:1},
+{n:"Intel Core i7-12700T",p:290,s:"LGA1700",w:99,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i9-12900",p:360,s:"LGA1700",w:202,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i9-12900F",p:340,s:"LGA1700",w:202,yr:2022,st:"being phased out",box:1},
+{n:"Intel Core i9-12900KS",p:380,s:"LGA1700",w:241,yr:2022,st:"being phased out",g:1},
+{n:"Intel Core i9-12900T",p:360,s:"LGA1700",w:106,yr:2022,st:"being phased out",g:1,box:1},
+{n:"Intel Core i5-13600KF",p:220,s:"LGA1700",w:181,yr:2022},
+{n:"Intel Core i7-13700KF",p:270,s:"LGA1700",w:253,yr:2022},
+{n:"Intel Core i9-13900KF",p:400,s:"LGA1700",w:253,yr:2022},
+{n:"Intel Core i3-13100",p:125,s:"LGA1700",w:89,yr:2023,g:1,box:1},
+{n:"Intel Core i3-13100T",p:125,s:"LGA1700",w:69,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i5-13400",p:180,s:"LGA1700",w:148,yr:2023,g:1,box:1},
+{n:"Intel Core i5-13400T",p:180,s:"LGA1700",w:82,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i5-13500",p:230,s:"LGA1700",w:154,yr:2023,g:1,box:1},
+{n:"Intel Core i5-13500T",p:230,s:"LGA1700",w:92,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i5-13600",p:250,s:"LGA1700",w:154,yr:2023,g:1,box:1},
+{n:"Intel Core i5-13600T",p:250,s:"LGA1700",w:92,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i7-13700",p:340,s:"LGA1700",w:219,yr:2023,g:1,box:1},
+{n:"Intel Core i7-13700F",p:320,s:"LGA1700",w:219,yr:2023,box:1},
+{n:"Intel Core i7-13700T",p:340,s:"LGA1700",w:106,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i9-13900",p:460,s:"LGA1700",w:219,yr:2023,g:1,box:1},
+{n:"Intel Core i9-13900F",p:440,s:"LGA1700",w:219,yr:2023,box:1},
+{n:"Intel Core i9-13900KS",p:520,s:"LGA1700",w:253,yr:2023,g:1},
+{n:"Intel Core i9-13900T",p:460,s:"LGA1700",w:106,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i3-14100T",p:135,s:"LGA1700",w:69,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i5-14400T",p:180,s:"LGA1700",w:82,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i5-14500T",p:240,s:"LGA1700",w:92,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i5-14600",p:260,s:"LGA1700",w:154,yr:2024,g:1,box:1},
+{n:"Intel Core i5-14600T",p:260,s:"LGA1700",w:92,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i7-14700T",p:340,s:"LGA1700",w:106,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core i9-14900T",p:480,s:"LGA1700",w:106,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"Intel Core Ultra 3 205",p:150,s:"LGA1851",w:76,yr:2025,g:1,box:1},
+{n:"Intel Core Ultra 5 225T",p:200,s:"LGA1851",w:114,yr:2025,g:1,box:1,st:"mostly sold inside prebuilt PCs"},
+{n:"Intel Core Ultra 5 235T",p:260,s:"LGA1851",w:114,yr:2025,g:1,box:1,st:"mostly sold inside prebuilt PCs"},
+{n:"Intel Core Ultra 5 245T",p:280,s:"LGA1851",w:114,yr:2025,g:1,box:1,st:"mostly sold inside prebuilt PCs"},
+{n:"Intel Core Ultra 7 265T",p:385,s:"LGA1851",w:112,yr:2025,g:1,box:1,st:"mostly sold inside prebuilt PCs"},
+{n:"Intel Core Ultra 9 285T",p:550,s:"LGA1851",w:112,yr:2025,g:1,box:1,st:"mostly sold inside prebuilt PCs"},
+{n:"AMD Ryzen 3 1200",p:25,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,w11no:1},
+{n:"AMD Ryzen 3 1300X",p:30,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,w11no:1},
+{n:"AMD Ryzen 5 1400",p:35,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,w11no:1},
+{n:"AMD Ryzen 5 1500X",p:40,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,w11no:1},
+{n:"AMD Ryzen 5 1600X",p:55,s:"AM4",w:128,gen:"AMD Ryzen 1000 (2017)",used:1,w11no:1},
+{n:"AMD Ryzen 7 1700",p:65,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,w11no:1},
+{n:"AMD Ryzen 7 1700X",p:70,s:"AM4",w:128,gen:"AMD Ryzen 1000 (2017)",used:1,w11no:1},
+{n:"AMD Ryzen 3 2300X",p:40,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 5 2500X",p:45,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 5 2600",p:55,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 5 2600E",p:60,s:"AM4",w:61,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 5 2600X",p:60,s:"AM4",w:128,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 7 2700",p:70,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 7 2700E",p:80,s:"AM4",w:61,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 3 2200GE",p:40,s:"AM4",w:48,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1,w11no:1},
+{n:"AMD Ryzen 5 2400GE",p:55,s:"AM4",w:48,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1,w11no:1},
+{n:"AMD Ryzen 3 3200G",p:50,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1},
+{n:"AMD Ryzen 3 3200GE",p:45,s:"AM4",w:48,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1},
+{n:"AMD Ryzen 5 3400GE",p:65,s:"AM4",w:48,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1},
+{n:"AMD Ryzen 5 3500",p:55,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 5 3500X",p:60,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 5 3600X",p:70,s:"AM4",w:128,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 7 3700X",p:100,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 7 3800X",p:110,s:"AM4",w:142,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 9 3900",p:160,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 9 3950X",p:230,s:"AM4",w:142,gen:"AMD Ryzen 3000 and APU (2019)",used:1},
+{n:"AMD Ryzen 3 3100",p:50,s:"AM4",w:88,gen:"AMD Ryzen 3000 (2020)",used:1,box:1},
+{n:"AMD Ryzen 3 3300X",p:80,s:"AM4",w:88,gen:"AMD Ryzen 3000 (2020)",used:1,box:1},
+{n:"AMD Ryzen 5 3600XT",p:80,s:"AM4",w:128,gen:"AMD Ryzen 3000 (2020)",used:1,box:1},
+{n:"AMD Ryzen 7 3800XT",p:120,s:"AM4",w:142,gen:"AMD Ryzen 3000 (2020)",used:1},
+{n:"AMD Ryzen 9 3900XT",p:180,s:"AM4",w:142,gen:"AMD Ryzen 3000 (2020)",used:1},
+{n:"AMD Ryzen 3 4300G",p:60,s:"AM4",w:88,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 3 4300GE",p:55,s:"AM4",w:48,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 5 4600GE",p:70,s:"AM4",w:48,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 7 4700GE",p:100,s:"AM4",w:48,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 5 5600X3D",p:200,s:"AM4",w:142,gen:"AMD Ryzen 5000 (2023)",used:1},
+{n:"AMD Ryzen 7 5700X3D",p:240,s:"AM4",w:142,gen:"AMD Ryzen 5000 (2023)",used:1},
+{n:"AMD Ryzen 3 5300G",p:90,s:"AM4",w:88,yr:2021,g:1,box:1},
+{n:"AMD Ryzen 3 5300GE",p:85,s:"AM4",w:48,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"AMD Ryzen 5 5600GE",p:115,s:"AM4",w:48,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"AMD Ryzen 7 5700GE",p:160,s:"AM4",w:48,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"AMD Ryzen 7 5800",p:190,s:"AM4",w:88,yr:2021,box:1},
+{n:"AMD Ryzen 9 5900",p:260,s:"AM4",w:88,yr:2021,box:1,st:"Mostly sold in prebuilt PCs"},
+{n:"AMD Ryzen 5 5600T",p:140,s:"AM4",w:88,yr:2024,box:1},
+{n:"AMD Ryzen 5 5600XT",p:160,s:"AM4",w:88,yr:2024,box:1},
+{n:"AMD Ryzen 5 7400",p:150,s:"AM5",w:88,yr:2025,g:1,box:1},
+{n:"AMD Ryzen 3 8300G",p:110,s:"AM5",w:88,yr:2024,g:1,box:1},
+{n:"AMD Ryzen 3 8300GE",p:105,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"AMD Ryzen 5 8500GE",p:155,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"AMD Ryzen 5 8600GE",p:195,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"AMD Ryzen 7 8700GE",p:280,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1},
+{n:"AMD Ryzen 7 9700F",p:280,s:"AM5",w:88,yr:2025,box:1},
+{n:"AMD Ryzen 3 PRO 1200",p:30,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 3 PRO 1300",p:35,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 5 PRO 1500",p:45,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 5 PRO 1600",p:55,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 7 PRO 1700",p:65,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 7 PRO 1700X",p:70,s:"AM4",w:128,gen:"AMD Ryzen 1000 (2017)",used:1,biz:1,w11no:1},
+{n:"AMD Ryzen 3 PRO 2200G",p:45,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 3 PRO 2200GE",p:40,s:"AM4",w:48,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 5 PRO 2400G",p:60,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 5 PRO 2400GE",p:55,s:"AM4",w:48,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1,biz:1,w11no:1},
+{n:"AMD Ryzen 5 PRO 2600",p:55,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 2700",p:70,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 2700X",p:80,s:"AM4",w:142,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 3200G",p:50,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 3200GE",p:45,s:"AM4",w:48,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 3350G",p:65,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 3400G",p:75,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 3400GE",p:65,s:"AM4",w:48,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 3600",p:70,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 3700",p:100,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1,biz:1},
+{n:"AMD Ryzen 9 PRO 3900",p:160,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 4350G",p:65,s:"AM4",w:88,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 4350GE",p:60,s:"AM4",w:48,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 4650G",p:80,s:"AM4",w:88,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 4650GE",p:75,s:"AM4",w:48,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 4750G",p:110,s:"AM4",w:88,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 4750GE",p:100,s:"AM4",w:48,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 5350G",p:90,s:"AM4",w:88,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 5350GE",p:85,s:"AM4",w:48,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 5650G",p:120,s:"AM4",w:88,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 5650GE",p:115,s:"AM4",w:48,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 5750G",p:170,s:"AM4",w:88,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 5750GE",p:160,s:"AM4",w:48,yr:2021,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 5645",p:140,s:"AM4",w:88,yr:2022,st:"mostly sold inside prebuilt PCs",box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 5845",p:190,s:"AM4",w:88,yr:2022,st:"mostly sold inside prebuilt PCs",box:1,biz:1},
+{n:"AMD Ryzen 9 PRO 5945",p:280,s:"AM4",w:88,yr:2022,st:"mostly sold inside prebuilt PCs",box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 7645",p:200,s:"AM5",w:88,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 7745",p:280,s:"AM5",w:88,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 9 PRO 7945",p:420,s:"AM5",w:88,yr:2023,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 8300G",p:115,s:"AM5",w:88,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 3 PRO 8300GE",p:110,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 8500G",p:170,s:"AM5",w:88,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 8500GE",p:165,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 8600G",p:210,s:"AM5",w:88,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 8600GE",p:200,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 8700G",p:300,s:"AM5",w:88,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 8700GE",p:290,s:"AM5",w:48,yr:2024,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 5 PRO 9645",p:220,s:"AM5",w:88,yr:2025,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 7 PRO 9745",p:310,s:"AM5",w:88,yr:2025,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 9 PRO 9945",p:450,s:"AM5",w:88,yr:2025,st:"mostly sold inside prebuilt PCs",g:1,box:1,biz:1},
+{n:"AMD Ryzen 9 PRO 9955",p:550,s:"AM5",w:230,yr:2025,st:"mostly sold inside prebuilt PCs",g:1,biz:1},
+{n:"AMD Ryzen 7 PRO 9755",p:330,s:"AM5",w:88,yr:2025,st:"mostly sold inside prebuilt PCs",g:1,biz:1},
+{n:"AMD Ryzen 5 PRO 9655",p:230,s:"AM5",w:88,yr:2025,st:"mostly sold inside prebuilt PCs",g:1,biz:1},
+{n:"AMD Ryzen 9 PRO 9965X3D",p:700,s:"AM5",w:230,yr:2026,st:"mostly sold inside prebuilt PCs",g:1,biz:1},
+{n:"AMD Ryzen AI 5 PRO 435G",p:220,s:"AM5",w:88,yr:2026,g:1,box:1,biz:1,st:"mostly sold inside prebuilt PCs"},
+{n:"AMD Ryzen AI 5 PRO 440G",p:260,s:"AM5",w:88,yr:2026,g:1,box:1,biz:1,st:"mostly sold inside prebuilt PCs"});
+P.mobo.push(
+{n:"ASUS P9X79 board (LGA2011)",p:90,s:"LGA2011",m:"DDR3",f:"ATX",gen:"LGA2011 (2011)",used:1,br:1},
+{n:"MSI X99A SLI board (LGA2011-v3)",p:100,s:"LGA2011-v3",m:"DDR4",f:"ATX",gen:"LGA2011-v3 (2014)",used:1,br:1},
+{n:"ASUS Prime X299-A (LGA2066)",p:130,s:"LGA2066",m:"DDR4",f:"ATX",gen:"LGA2066 (2017)",used:1,br:1},
+{n:"ASUS Prime B450-Plus (AM4)",p:75,s:"AM4",m:"DDR4",f:"ATX",gen:"AM4 B450 (2018)",used:1,br:1});
+// High-end desktop sockets and newer boxed coolers.
+for(const c of P.cooler){
+  if(/Hyper 212|AK620|NH-D14|Peerless Assassin/.test(c.n))c.s+=" LGA2011 LGA2011-v3 LGA2066";
+  if(c.n=="Stock cooler (included with CPU)")c.s+=" LGA1851";
+}
+
+// More memory, boards, power supplies, drives, cases and coolers.
+P.ram.push(
+{n:"4GB (2x2GB) DDR3-1333",p:10,m:"DDR3",gb:4,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"8GB (1x8GB) DDR3-1600",p:14,m:"DDR3",gb:8,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"16GB (4x4GB) DDR3-1600",p:35,m:"DDR3",gb:16,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"16GB (2x8GB) DDR3-1866",p:40,m:"DDR3",gb:16,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"32GB (4x8GB) DDR3-1600",p:70,m:"DDR3",gb:32,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"Corsair Vengeance 8GB (2x4GB) DDR3-1600",p:22,m:"DDR3",gb:8,br:1,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"Corsair Vengeance Pro 16GB (2x8GB) DDR3-2133",p:48,m:"DDR3",gb:16,br:1,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"G.Skill Ripjaws X 16GB (2x8GB) DDR3-1600",p:38,m:"DDR3",gb:16,br:1,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"Kingston HyperX Fury 8GB (2x4GB) DDR3-1866",p:22,m:"DDR3",gb:8,br:1,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"Kingston ValueRAM 8GB (1x8GB) DDR3-1600",p:15,m:"DDR3",gb:8,br:1,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"TeamGroup Elite 16GB (2x8GB) DDR3-1600",p:34,m:"DDR3",gb:16,br:1,gen:"DDR3 (2008)",used:1,ns:1},
+{n:"8GB (2x4) DDR4-2666",p:65,m:"DDR4",gb:8,ns:1},
+{n:"16GB (2x8) DDR4-3600",p:140,m:"DDR4",gb:16,ns:1},
+{n:"32GB (2x16) DDR4-3200",p:230,m:"DDR4",gb:32,ns:1},
+{n:"64GB (2x32) DDR4-3200",p:450,m:"DDR4",gb:64,ns:1},
+{n:"64GB (4x16) DDR4-3600",p:480,m:"DDR4",gb:64,ns:1},
+{n:"128GB (4x32) DDR4-3200",p:950,m:"DDR4",gb:128,ns:1},
+{n:"Corsair Vengeance LPX 16GB (2x8) DDR4-3200",p:135,m:"DDR4",gb:16,br:1,yr:2016,ns:1},
+{n:"Corsair Vengeance LPX 64GB (2x32) DDR4-3200",p:460,m:"DDR4",gb:64,br:1,yr:2019,ns:1},
+{n:"G.Skill Ripjaws V 16GB (2x8) DDR4-3600",p:140,m:"DDR4",gb:16,br:1,yr:2015,ns:1},
+{n:"G.Skill Ripjaws V 32GB (2x16) DDR4-3600",p:245,m:"DDR4",gb:32,br:1,yr:2015,ns:1},
+{n:"Kingston FURY Beast 16GB (2x8) DDR4-3200",p:135,m:"DDR4",gb:16,br:1,yr:2021,ns:1},
+{n:"Kingston FURY Beast 32GB (2x16) DDR4-3600",p:245,m:"DDR4",gb:32,br:1,yr:2021,ns:1},
+{n:"TeamGroup T-Force Vulcan Z 16GB (2x8) DDR4-3200",p:125,m:"DDR4",gb:16,br:1,yr:2018,ns:1},
+{n:"TeamGroup T-Force Vulcan Z 32GB (2x16) DDR4-3200",p:225,m:"DDR4",gb:32,br:1,yr:2018,ns:1},
+{n:"Patriot Viper Steel 16GB (2x8) DDR4-4400",p:160,m:"DDR4",gb:16,br:1,yr:2019,ns:1},
+{n:"16GB (2x8) DDR5-5200",p:230,m:"DDR5",gb:16,ns:1},
+{n:"32GB (2x16) DDR5-5600",p:450,m:"DDR5",gb:32,ns:1},
+{n:"32GB (2x16) DDR5-6400 CL32",p:530,m:"DDR5",gb:32,ns:1},
+{n:"48GB (2x24) DDR5-6000",p:720,m:"DDR5",gb:48,ns:1},
+{n:"64GB (2x32) DDR5-6400",p:1000,m:"DDR5",gb:64,ns:1},
+{n:"96GB (2x48) DDR5-6000",p:1400,m:"DDR5",gb:96,ns:1},
+{n:"128GB (2x64) DDR5-5600",p:1900,m:"DDR5",gb:128,ns:1},
+{n:"192GB (4x48) DDR5-5200",p:2900,m:"DDR5",gb:192,ns:1},
+{n:"Corsair Vengeance 16GB (2x8) DDR5-5200",p:240,m:"DDR5",gb:16,br:1,yr:2021,ns:1},
+{n:"Corsair Vengeance 64GB (2x32) DDR5-6000",p:980,m:"DDR5",gb:64,br:1,yr:2023,ns:1},
+{n:"Corsair Dominator Titanium 32GB (2x16) DDR5-6400",p:580,m:"DDR5",gb:32,br:1,yr:2023,ns:1},
+{n:"G.Skill Trident Z5 RGB 32GB (2x16) DDR5-6400",p:560,m:"DDR5",gb:32,br:1,yr:2022,ns:1},
+{n:"G.Skill Trident Z5 Neo RGB 64GB (2x32) DDR5-6000",p:1050,m:"DDR5",gb:64,br:1,yr:2023,ns:1},
+{n:"G.Skill Flare X5 32GB (2x16) DDR5-6000",p:500,m:"DDR5",gb:32,br:1,yr:2022,ns:1},
+{n:"Kingston FURY Renegade 32GB (2x16) DDR5-7200",p:600,m:"DDR5",gb:32,br:1,yr:2023,ns:1},
+{n:"TeamGroup T-Create Expert 64GB (2x32) DDR5-6000",p:960,m:"DDR5",gb:64,br:1,yr:2023,ns:1},
+{n:"Patriot Viper Venom 32GB (2x16) DDR5-6200",p:495,m:"DDR5",gb:32,br:1,yr:2023,ns:1});
+P.mobo.push(
+{n:"ASUS Prime A620M-A",p:95,s:"AM5",m:"DDR5",f:"mATX",br:1,yr:2023,ns:1},
+{n:"Gigabyte A620M Gaming X",p:90,s:"AM5",m:"DDR5",f:"mATX",br:1,yr:2023,ns:1},
+{n:"MSI PRO A620M-E",p:80,s:"AM5",m:"DDR5",f:"mATX",br:1,yr:2023,ns:1},
+{n:"ASRock A620M-HDV/M.2",p:80,s:"AM5",m:"DDR5",f:"mATX",br:1,yr:2023,ns:1},
+{n:"Gigabyte B650 AORUS Elite AX",p:180,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"ASRock B650M Pro RS",p:120,s:"AM5",m:"DDR5",f:"mATX",br:1,yr:2022,ns:1},
+{n:"ASUS ROG Strix B650E-F Gaming WiFi",p:240,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"MSI MPG B650 Carbon WiFi",p:260,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"MSI PRO B840-P WiFi",p:140,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2025,ns:1},
+{n:"ASUS Prime B840-Plus WiFi",p:135,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2025,ns:1},
+{n:"MSI MAG B850 Tomahawk Max WiFi",p:230,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2025,ns:1},
+{n:"ASUS ROG Strix B850-F Gaming WiFi",p:270,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2025,ns:1},
+{n:"ASUS TUF Gaming X670E-Plus WiFi",p:270,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"MSI PRO X670-P WiFi",p:230,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"Gigabyte X670 AORUS Elite AX",p:240,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"Gigabyte X870 AORUS Elite WiFi7",p:260,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"ASUS ROG Strix X870-A Gaming WiFi",p:320,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"ASUS TUF Gaming X870-Plus WiFi",p:270,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"MSI MPG X870E Carbon WiFi",p:450,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"Gigabyte X870E AORUS Pro",p:360,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"ASRock X870E Taichi",p:420,s:"AM5",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"ASUS Prime A520M-K",p:65,s:"AM4",m:"DDR4",f:"mATX",br:1,yr:2020,ns:1},
+{n:"MSI MAG B550 Tomahawk",p:140,s:"AM4",m:"DDR4",f:"ATX",br:1,yr:2020,ns:1},
+{n:"ASUS TUF Gaming B550-Plus",p:130,s:"AM4",m:"DDR4",f:"ATX",br:1,yr:2020,ns:1},
+{n:"ASUS ROG Strix B550-F Gaming",p:160,s:"AM4",m:"DDR4",f:"ATX",br:1,yr:2020,ns:1},
+{n:"ASUS TUF Gaming X570-Plus",p:160,s:"AM4",m:"DDR4",f:"ATX",br:1,yr:2019,ns:1},
+{n:"Gigabyte X570 AORUS Elite",p:160,s:"AM4",m:"DDR4",f:"ATX",br:1,yr:2019,ns:1},
+{n:"MSI MEG X570 ACE",p:320,s:"AM4",m:"DDR4",f:"ATX",br:1,yr:2019,ns:1},
+{n:"ASRock X570 Phantom Gaming 4",p:130,s:"AM4",m:"DDR4",f:"ATX",br:1,yr:2019,ns:1},
+{n:"ASUS Prime A320M-K",p:45,s:"AM4",m:"DDR4",f:"mATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"Gigabyte A320M-S2H",p:45,s:"AM4",m:"DDR4",f:"mATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"ASUS ROG Strix B350-F Gaming",p:60,s:"AM4",m:"DDR4",f:"ATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"MSI B350 Tomahawk",p:60,s:"AM4",m:"DDR4",f:"ATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"ASUS Crosshair VI Hero (X370)",p:100,s:"AM4",m:"DDR4",f:"ATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"MSI B450 Tomahawk Max",p:95,s:"AM4",m:"DDR4",f:"ATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"Gigabyte B450M DS3H",p:65,s:"AM4",m:"DDR4",f:"mATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"ASRock B450M Pro4",p:70,s:"AM4",m:"DDR4",f:"mATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"MSI X470 Gaming Pro Carbon",p:100,s:"AM4",m:"DDR4",f:"ATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"ASUS ROG Strix X470-F Gaming",p:110,s:"AM4",m:"DDR4",f:"ATX",br:1,gen:"AM4 older chipsets (2018)",used:1,ns:1},
+{n:"Gigabyte H810M H",p:95,s:"LGA1851",m:"DDR5",f:"mATX",br:1,yr:2025,ns:1},
+{n:"ASRock H810M-HDV",p:90,s:"LGA1851",m:"DDR5",f:"mATX",br:1,yr:2025,ns:1},
+{n:"ASUS TUF Gaming B860-Plus WiFi",p:200,s:"LGA1851",m:"DDR5",f:"ATX",br:1,yr:2025,ns:1},
+{n:"Gigabyte B860M AORUS Elite WiFi6E",p:180,s:"LGA1851",m:"DDR5",f:"mATX",br:1,yr:2025,ns:1},
+{n:"ASUS ROG Strix B860-I Gaming WiFi",p:250,s:"LGA1851",m:"DDR5",f:"ITX",br:1,yr:2025,ns:1},
+{n:"ASUS TUF Gaming Z890-Plus WiFi",p:280,s:"LGA1851",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"MSI MAG Z890 Tomahawk WiFi",p:270,s:"LGA1851",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"ASRock Z890 Steel Legend WiFi",p:250,s:"LGA1851",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"MSI MEG Z890 ACE",p:550,s:"LGA1851",m:"DDR5",f:"ATX",br:1,yr:2024,ns:1},
+{n:"MSI PRO H610M-G",p:80,s:"LGA1700",m:"DDR4",f:"mATX",br:1,yr:2022,st:"being phased out",ns:1},
+{n:"ASUS Prime B660M-A D4",p:110,s:"LGA1700",m:"DDR4",f:"mATX",br:1,yr:2022,st:"being phased out",ns:1},
+{n:"MSI MAG B660 Tomahawk WiFi",p:170,s:"LGA1700",m:"DDR5",f:"ATX",br:1,yr:2022,st:"being phased out",ns:1},
+{n:"ASUS Prime H670-Plus D4",p:140,s:"LGA1700",m:"DDR4",f:"ATX",br:1,yr:2022,st:"being phased out",ns:1},
+{n:"MSI PRO Z690-A",p:170,s:"LGA1700",m:"DDR5",f:"ATX",br:1,yr:2021,st:"being phased out",ns:1},
+{n:"ASUS ROG Strix Z690-A Gaming WiFi D4",p:240,s:"LGA1700",m:"DDR4",f:"ATX",br:1,yr:2021,st:"being phased out",ns:1},
+{n:"MSI MAG B760 Tomahawk WiFi",p:180,s:"LGA1700",m:"DDR5",f:"ATX",br:1,yr:2023,ns:1},
+{n:"ASUS ROG Strix B760-I Gaming WiFi",p:220,s:"LGA1700",m:"DDR5",f:"ITX",br:1,yr:2023,ns:1},
+{n:"ASUS Prime H770-Plus D4",p:150,s:"LGA1700",m:"DDR4",f:"ATX",br:1,yr:2023,ns:1},
+{n:"Gigabyte Z790 AORUS Elite AX",p:230,s:"LGA1700",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"ASRock Z790 Pro RS",p:160,s:"LGA1700",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"ASUS ROG Maximus Z790 Hero",p:550,s:"LGA1700",m:"DDR5",f:"ATX",br:1,yr:2022,ns:1},
+{n:"Gigabyte H410M S2H",p:45,s:"LGA1200",m:"DDR4",f:"mATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"ASUS Prime B460M-A",p:60,s:"LGA1200",m:"DDR4",f:"mATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"ASUS Prime H470-Plus",p:70,s:"LGA1200",m:"DDR4",f:"ATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"ASUS TUF Gaming Z490-Plus",p:100,s:"LGA1200",m:"DDR4",f:"ATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"ASUS Prime H510M-E",p:50,s:"LGA1200",m:"DDR4",f:"mATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"MSI MAG B560 Tomahawk WiFi",p:100,s:"LGA1200",m:"DDR4",f:"ATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"ASUS Prime H570-Plus",p:90,s:"LGA1200",m:"DDR4",f:"ATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"ASUS ROG Strix Z590-E Gaming WiFi",p:170,s:"LGA1200",m:"DDR4",f:"ATX",br:1,gen:"LGA1200 (2021)",used:1,ns:1},
+{n:"Gigabyte H310M S2H",p:40,s:"LGA1151 (300-series)",m:"DDR4",f:"mATX",br:1,gen:"LGA1151 (300-series) (2018)",used:1,ns:1},
+{n:"ASUS Prime B360M-A",p:55,s:"LGA1151 (300-series)",m:"DDR4",f:"mATX",br:1,gen:"LGA1151 (300-series) (2018)",used:1,ns:1},
+{n:"MSI B365M PRO-VH",p:55,s:"LGA1151 (300-series)",m:"DDR4",f:"mATX",br:1,gen:"LGA1151 (300-series) (2018)",used:1,ns:1},
+{n:"Gigabyte H370 AORUS Gaming 3",p:65,s:"LGA1151 (300-series)",m:"DDR4",f:"ATX",br:1,gen:"LGA1151 (300-series) (2018)",used:1,ns:1},
+{n:"ASUS ROG Strix Z370-F Gaming",p:90,s:"LGA1151 (300-series)",m:"DDR4",f:"ATX",br:1,gen:"LGA1151 (300-series) (2018)",used:1,ns:1},
+{n:"ASUS ROG Strix Z390-E Gaming",p:130,s:"LGA1151 (300-series)",m:"DDR4",f:"ATX",br:1,gen:"LGA1151 (300-series) (2018)",used:1,ns:1},
+{n:"ASUS H110M-K",p:35,s:"LGA1151",m:"DDR4",f:"mATX",br:1,gen:"LGA1151 (2017)",used:1,ns:1},
+{n:"ASUS B150M-A",p:45,s:"LGA1151",m:"DDR4",f:"mATX",br:1,gen:"LGA1151 (2017)",used:1,ns:1},
+{n:"Gigabyte H170-HD3",p:55,s:"LGA1151",m:"DDR4",f:"ATX",br:1,gen:"LGA1151 (2017)",used:1,ns:1},
+{n:"ASUS ROG Maximus VIII Hero (Z170)",p:100,s:"LGA1151",m:"DDR4",f:"ATX",br:1,gen:"LGA1151 (2017)",used:1,ns:1},
+{n:"MSI B250M PRO-VH",p:50,s:"LGA1151",m:"DDR4",f:"mATX",br:1,gen:"LGA1151 (2017)",used:1,ns:1},
+{n:"ASUS Prime H270-Plus",p:60,s:"LGA1151",m:"DDR4",f:"ATX",br:1,gen:"LGA1151 (2017)",used:1,ns:1},
+{n:"ASUS ROG Strix Z270F Gaming",p:90,s:"LGA1151",m:"DDR4",f:"ATX",br:1,gen:"LGA1151 (2017)",used:1,ns:1},
+{n:"ASUS H81M-K",p:30,s:"LGA1150",m:"DDR3",f:"mATX",br:1,gen:"LGA1150 (2014)",used:1,ns:1},
+{n:"MSI B85M-E45",p:35,s:"LGA1150",m:"DDR3",f:"mATX",br:1,gen:"LGA1150 (2014)",used:1,ns:1},
+{n:"ASUS H87-Plus",p:40,s:"LGA1150",m:"DDR3",f:"ATX",br:1,gen:"LGA1150 (2014)",used:1,ns:1},
+{n:"ASUS Z87-A",p:60,s:"LGA1150",m:"DDR3",f:"ATX",br:1,gen:"LGA1150 (2014)",used:1,ns:1},
+{n:"ASUS H97-Plus",p:50,s:"LGA1150",m:"DDR3",f:"ATX",br:1,gen:"LGA1150 (2014)",used:1,ns:1},
+{n:"ASUS Z97-A",p:80,s:"LGA1150",m:"DDR3",f:"ATX",br:1,gen:"LGA1150 (2014)",used:1,ns:1},
+{n:"ASUS P8H61-M LX",p:30,s:"LGA1155",m:"DDR3",f:"mATX",br:1,gen:"LGA1155 (2012)",used:1,ns:1},
+{n:"Gigabyte B75M-D3H",p:40,s:"LGA1155",m:"DDR3",f:"mATX",br:1,gen:"LGA1155 (2012)",used:1,ns:1},
+{n:"ASUS P8P67 Pro",p:60,s:"LGA1155",m:"DDR3",f:"ATX",br:1,gen:"LGA1155 (2012)",used:1,ns:1},
+{n:"ASUS P8Z68-V",p:65,s:"LGA1155",m:"DDR3",f:"ATX",br:1,gen:"LGA1155 (2012)",used:1,ns:1},
+{n:"ASUS P8H77-V",p:55,s:"LGA1155",m:"DDR3",f:"ATX",br:1,gen:"LGA1155 (2012)",used:1,ns:1},
+{n:"ASUS M5A97",p:50,s:"AM3+",m:"DDR3",f:"ATX",br:1,gen:"AM3+ (2012)",used:1,ns:1},
+{n:"ASUS Crosshair V Formula-Z",p:100,s:"AM3+",m:"DDR3",f:"ATX",br:1,gen:"AM3+ (2012)",used:1,ns:1});
+P.psu.push(
+{n:"Corsair CX550 550W",p:60,w:550,eff:"Bronze",yr:2017,br:1,ns:1},
+{n:"Corsair CX650 650W",p:70,w:650,eff:"Bronze",yr:2017,br:1,ns:1},
+{n:"Corsair CX750 750W",p:80,w:750,eff:"Bronze",yr:2017,br:1,ns:1},
+{n:"Corsair RM650e 650W",p:85,w:650,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"Corsair RM850e 850W",p:115,w:850,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"Corsair RM1000e 1000W",p:150,w:1000,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"Corsair RM1000x 1000W",p:190,w:1000,eff:"Gold",yr:2024,br:1,ns:1},
+{n:"Corsair HX1000i 1000W",p:230,w:1000,eff:"Platinum",yr:2022,br:1,ns:1},
+{n:"Corsair HX1500i 1500W",p:380,w:1500,eff:"Platinum",yr:2022,br:1,ns:1},
+{n:"Seasonic G12 GC-650 650W",p:75,w:650,eff:"Gold",yr:2021,br:1,ns:1},
+{n:"Seasonic Focus GX-650 650W",p:100,w:650,eff:"Gold",yr:2019,br:1,ns:1},
+{n:"Seasonic Focus GX-850 850W",p:140,w:850,eff:"Gold",yr:2019,br:1,ns:1},
+{n:"Seasonic Focus GX-1000 1000W",p:180,w:1000,eff:"Gold",yr:2019,br:1,ns:1},
+{n:"Seasonic Focus PX-750 750W",p:140,w:750,eff:"Platinum",yr:2019,br:1,ns:1},
+{n:"Seasonic Vertex PX-1200 1200W",p:300,w:1200,eff:"Platinum",yr:2023,br:1,ns:1},
+{n:"Seasonic PRIME TX-650 650W",p:200,w:650,eff:"Titanium",yr:2019,br:1,ns:1},
+{n:"Seasonic PRIME TX-1000 1000W",p:320,w:1000,eff:"Titanium",yr:2019,br:1,ns:1},
+{n:"Seasonic PRIME TX-1600 1600W",p:550,w:1600,eff:"Titanium",yr:2022,br:1,ns:1},
+{n:"be quiet! System Power 10 550W",p:55,w:550,eff:"Bronze",yr:2022,br:1,ns:1},
+{n:"be quiet! System Power 10 650W",p:65,w:650,eff:"Bronze",yr:2022,br:1,ns:1},
+{n:"be quiet! Pure Power 12 M 650W",p:95,w:650,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"be quiet! Pure Power 12 M 850W",p:130,w:850,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"be quiet! Pure Power 12 M 1000W",p:170,w:1000,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"be quiet! Straight Power 12 1000W",p:200,w:1000,eff:"Platinum",yr:2023,br:1,ns:1},
+{n:"be quiet! Dark Power 13 1000W",p:290,w:1000,eff:"Titanium",yr:2023,br:1,ns:1},
+{n:"be quiet! Dark Power Pro 13 1600W",p:480,w:1600,eff:"Titanium",yr:2023,br:1,ns:1},
+{n:"MSI MAG A550BN 550W",p:55,w:550,eff:"Bronze",yr:2022,br:1,ns:1},
+{n:"MSI MAG A750GL 750W",p:100,w:750,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"MSI MPG A1000G 1000W",p:180,w:1000,eff:"Gold",yr:2022,br:1,ns:1},
+{n:"MSI MEG Ai1300P 1300W",p:320,w:1300,eff:"Platinum",yr:2022,br:1,ns:1},
+{n:"Cooler Master MWE Bronze 550 V3",p:60,w:550,eff:"Bronze",yr:2024,br:1,ns:1},
+{n:"Cooler Master MWE Gold 750 V3",p:100,w:750,eff:"Gold",yr:2024,br:1,ns:1},
+{n:"Cooler Master V850 Gold",p:130,w:850,eff:"Gold",yr:2019,br:1,ns:1},
+{n:"Cooler Master V850 SFX Gold",p:140,w:850,eff:"Gold",yr:2020,br:1,sfx:1,ns:1},
+{n:"Thermaltake Smart 500W",p:45,w:500,eff:"White",yr:2015,br:1,ns:1},
+{n:"Thermaltake Toughpower GF3 1000W",p:160,w:1000,eff:"Gold",yr:2022,br:1,atx3:1,ns:1},
+{n:"Thermaltake Toughpower PF3 1200W",p:240,w:1200,eff:"Platinum",yr:2022,br:1,atx3:1,ns:1},
+{n:"EVGA 500 W1 500W",p:45,w:500,eff:"White",yr:2014,br:1,st:"limited supply",ns:1},
+{n:"EVGA 600 BR 600W",p:55,w:600,eff:"Bronze",yr:2019,br:1,st:"limited supply",ns:1},
+{n:"EVGA SuperNOVA 850 G6 850W",p:140,w:850,eff:"Gold",yr:2021,br:1,st:"limited supply",ns:1},
+{n:"ASUS TUF Gaming 750W",p:100,w:750,eff:"Gold",yr:2021,br:1,ns:1},
+{n:"ASUS ROG Strix 850W",p:150,w:850,eff:"Gold",yr:2019,br:1,ns:1},
+{n:"ASUS ROG Loki SFX-L 1000W",p:260,w:1000,eff:"Platinum",yr:2022,br:1,sfx:1,ns:1},
+{n:"ASUS ROG Thor 1200W Platinum II",p:330,w:1200,eff:"Platinum",yr:2021,br:1,ns:1},
+{n:"Gigabyte UD750GM 750W",p:85,w:750,eff:"Gold",yr:2020,br:1,ns:1},
+{n:"Gigabyte UD850GM 850W",p:100,w:850,eff:"Gold",yr:2020,br:1,ns:1},
+{n:"SilverStone SX750 SFX 750W",p:170,w:750,eff:"Platinum",yr:2019,br:1,sfx:1,ns:1},
+{n:"Lian Li SP750 SFX 750W",p:120,w:750,eff:"Gold",yr:2021,br:1,sfx:1,ns:1},
+{n:"NZXT C750 Gold 750W",p:110,w:750,eff:"Gold",yr:2022,br:1,ns:1},
+{n:"NZXT C1200 Gold 1200W",p:200,w:1200,eff:"Gold",yr:2023,br:1,ns:1},
+{n:"XPG Core Reactor 850W",p:115,w:850,eff:"Gold",yr:2020,br:1,ns:1},
+{n:"Super Flower Leadex III Gold 850W",p:120,w:850,eff:"Gold",yr:2018,br:1,ns:1},
+{n:"FSP Hydro G Pro 850W",p:120,w:850,eff:"Gold",yr:2021,br:1,ns:1});
+P.storage.push(
+{n:"250GB NVMe SSD (PCIe 3.0)",p:35,lane:"Gen 3",nvme:1,ns:1},
+{n:"500GB NVMe SSD (PCIe 3.0)",p:60,lane:"Gen 3",nvme:1,ns:1},
+{n:"1TB NVMe SSD (PCIe 3.0)",p:110,lane:"Gen 3",nvme:1,ns:1},
+{n:"2TB NVMe SSD (PCIe 3.0)",p:210,lane:"Gen 3",nvme:1,ns:1},
+{n:"4TB NVMe SSD (PCIe 3.0)",p:430,lane:"Gen 3",nvme:1,ns:1},
+{n:"250GB NVMe SSD (PCIe 4.0)",p:50,lane:"Gen 4",nvme:1,ns:1},
+{n:"8TB NVMe SSD (PCIe 4.0)",p:1200,lane:"Gen 4",nvme:1,ns:1},
+{n:"1TB NVMe SSD (PCIe 5.0)",p:200,lane:"Gen 5",nvme:1,ns:1},
+{n:"2TB NVMe SSD (PCIe 5.0)",p:350,lane:"Gen 5",nvme:1,ns:1},
+{n:"4TB NVMe SSD (PCIe 5.0)",p:680,lane:"Gen 5",nvme:1,ns:1},
+{n:"8TB NVMe SSD (PCIe 5.0)",p:1500,lane:"Gen 5",nvme:1,ns:1},
+{n:"250GB SATA SSD",p:35,lane:"SATA",sata:1,ns:1},
+{n:"500GB SATA SSD",p:60,lane:"SATA",sata:1,ns:1},
+{n:"1TB SATA SSD",p:110,lane:"SATA",sata:1,ns:1},
+{n:"2TB SATA SSD",p:220,lane:"SATA",sata:1,ns:1},
+{n:"4TB SATA SSD",p:450,lane:"SATA",sata:1,ns:1},
+{n:"Samsung 980 250GB",p:45,lane:"Gen 3",st:"limited supply",nvme:1,yr:2021,br:1,ns:1},
+{n:"Samsung 980 500GB",p:70,lane:"Gen 3",st:"limited supply",nvme:1,yr:2021,br:1,ns:1},
+{n:"Samsung 980 1TB",p:120,lane:"Gen 3",st:"limited supply",nvme:1,yr:2021,br:1,ns:1},
+{n:"Samsung 970 EVO Plus 500GB",p:75,lane:"Gen 3",st:"limited supply",nvme:1,yr:2019,br:1,ns:1},
+{n:"Samsung 970 EVO Plus 2TB",p:260,lane:"Gen 3",st:"limited supply",nvme:1,yr:2019,br:1,ns:1},
+{n:"WD Blue SN570 500GB",p:60,lane:"Gen 3",st:"limited supply",nvme:1,yr:2021,br:1,ns:1},
+{n:"WD Blue SN570 1TB",p:110,lane:"Gen 3",st:"limited supply",nvme:1,yr:2021,br:1,ns:1},
+{n:"WD Blue SN570 2TB",p:220,lane:"Gen 3",st:"limited supply",nvme:1,yr:2021,br:1,ns:1},
+{n:"Kingston NV1 1TB",p:100,lane:"Gen 3",st:"limited supply",nvme:1,yr:2021,br:1,ns:1},
+{n:"Samsung 990 PRO 1TB",p:220,lane:"Gen 4",nvme:1,yr:2022,br:1,ns:1},
+{n:"Samsung 990 EVO Plus 1TB",p:160,lane:"Gen 4",nvme:1,yr:2024,br:1,ns:1},
+{n:"Samsung 990 EVO Plus 4TB",p:560,lane:"Gen 4",nvme:1,yr:2024,br:1,ns:1},
+{n:"WD_BLACK SN850X 1TB",p:210,lane:"Gen 4",nvme:1,yr:2022,br:1,ns:1},
+{n:"WD_BLACK SN850X 4TB",p:720,lane:"Gen 4",nvme:1,yr:2022,br:1,ns:1},
+{n:"WD_BLACK SN850X 8TB",p:1400,lane:"Gen 4",nvme:1,yr:2024,br:1,ns:1},
+{n:"WD_BLACK SN7100 1TB",p:170,lane:"Gen 4",nvme:1,yr:2025,br:1,ns:1},
+{n:"WD_BLACK SN7100 2TB",p:300,lane:"Gen 4",nvme:1,yr:2025,br:1,ns:1},
+{n:"WD_BLACK SN7100 4TB",p:580,lane:"Gen 4",nvme:1,yr:2025,br:1,ns:1},
+{n:"Kingston KC3000 1TB",p:190,lane:"Gen 4",nvme:1,yr:2021,br:1,ns:1},
+{n:"Kingston KC3000 4TB",p:660,lane:"Gen 4",nvme:1,yr:2021,br:1,ns:1},
+{n:"Kingston NV3 500GB",p:80,lane:"Gen 4",nvme:1,yr:2024,br:1,ns:1},
+{n:"Kingston NV3 2TB",p:250,lane:"Gen 4",nvme:1,yr:2024,br:1,ns:1},
+{n:"Kingston NV3 4TB",p:500,lane:"Gen 4",nvme:1,yr:2024,br:1,ns:1},
+{n:"Lexar NM790 1TB",p:140,lane:"Gen 4",nvme:1,yr:2023,br:1,ns:1},
+{n:"Lexar NM790 2TB",p:260,lane:"Gen 4",nvme:1,yr:2023,br:1,ns:1},
+{n:"TeamGroup MP44 1TB",p:120,lane:"Gen 4",nvme:1,yr:2023,br:1,ns:1},
+{n:"TeamGroup MP44 4TB",p:420,lane:"Gen 4",nvme:1,yr:2023,br:1,ns:1},
+{n:"SK hynix Platinum P41 1TB",p:200,lane:"Gen 4",nvme:1,yr:2022,br:1,ns:1},
+{n:"Seagate FireCuda 530 1TB",p:200,lane:"Gen 4",nvme:1,yr:2021,br:1,ns:1},
+{n:"Seagate FireCuda 530 4TB",p:700,lane:"Gen 4",nvme:1,yr:2021,br:1,ns:1},
+{n:"Samsung 9100 PRO 1TB",p:260,lane:"Gen 5",nvme:1,yr:2025,br:1,ns:1},
+{n:"Samsung 9100 PRO 8TB",p:1600,lane:"Gen 5",nvme:1,yr:2025,br:1,ns:1},
+{n:"WD_BLACK SN8100 1TB",p:240,lane:"Gen 5",nvme:1,yr:2025,br:1,ns:1},
+{n:"WD_BLACK SN8100 4TB",p:720,lane:"Gen 5",nvme:1,yr:2025,br:1,ns:1},
+{n:"Corsair MP700 PRO 1TB",p:220,lane:"Gen 5",nvme:1,yr:2023,br:1,ns:1},
+{n:"Corsair MP700 PRO 4TB",p:660,lane:"Gen 5",nvme:1,yr:2023,br:1,ns:1},
+{n:"Corsair MP700 2TB",p:300,lane:"Gen 5",nvme:1,yr:2023,br:1,ns:1},
+{n:"Samsung 870 EVO 500GB SATA SSD",p:80,lane:"SATA",sata:1,yr:2021,br:1,ns:1},
+{n:"Samsung 870 EVO 2TB SATA SSD",p:270,lane:"SATA",sata:1,yr:2021,br:1,ns:1},
+{n:"Samsung 870 EVO 4TB SATA SSD",p:520,lane:"SATA",sata:1,yr:2021,br:1,ns:1},
+{n:"WD Blue SA510 1TB SATA SSD",p:120,lane:"SATA",sata:1,yr:2022,br:1,ns:1},
+{n:"Kingston A400 480GB SATA SSD",p:55,lane:"SATA",sata:1,yr:2017,br:1,ns:1});
+P.case.push(
+{n:"Lian Li A4-H2O",p:150,f:"ITX",l:322,h:55,r:240,yr:2021,br:1,ns:1},
+{n:"SSUPD Meshlicious",p:130,f:"ITX",l:336,h:73,r:280,yr:2021,br:1,ns:1},
+{n:"HYTE Revolt 3",p:130,f:"ITX",l:335,h:140,r:280,yr:2022,br:1,ns:1},
+{n:"Corsair 2000D Airflow",p:140,f:"ITX",l:365,h:90,r:360,yr:2022,br:1,ns:1},
+{n:"Cooler Master Q300L",p:50,f:"mATX ITX",l:360,h:159,r:240,yr:2018,br:1,ns:1},
+{n:"NZXT H3 Flow",p:80,f:"mATX ITX",l:360,h:165,r:280,yr:2024,br:1,ns:1},
+{n:"Lian Li A3-mATX",p:75,f:"mATX ITX",l:415,h:165,r:360,yr:2024,br:1,ns:1},
+{n:"Fractal Design Pop Mini Air",p:80,f:"mATX ITX",l:365,h:170,r:280,yr:2022,br:1,ns:1},
+{n:"ASUS Prime AP201",p:80,f:"mATX ITX",l:338,h:170,r:360,yr:2022,br:1,ns:1},
+{n:"Jonsbo D31",p:90,f:"mATX ITX",l:330,h:168,r:360,yr:2022,br:1,ns:1},
+{n:"Montech AIR 100",p:60,f:"mATX ITX",l:330,h:161,r:240,yr:2021,br:1,ns:1},
+{n:"Lian Li Lancool 207",p:80,f:"ATX mATX ITX",l:375,h:180,r:360,yr:2024,br:1,ns:1},
+{n:"Corsair 5000D Airflow",p:155,f:"ATX mATX ITX",l:420,h:170,r:360,yr:2021,br:1,ns:1},
+{n:"NZXT H6 Flow",p:115,f:"ATX mATX ITX",l:365,h:163,r:360,yr:2023,br:1,ns:1},
+{n:"Fractal Design Meshify 2",p:160,f:"ATX mATX ITX",l:460,h:185,r:360,yr:2020,br:1,ns:1},
+{n:"Phanteks XT Pro",p:70,f:"ATX mATX ITX",l:415,h:184,r:360,yr:2023,br:1,ns:1},
+{n:"Montech KING 95",p:140,f:"ATX mATX ITX",l:420,h:175,r:360,yr:2023,br:1,ns:1},
+{n:"MSI MAG Forge 100R",p:70,f:"ATX mATX ITX",l:330,h:160,r:240,yr:2022,br:1,ns:1},
+{n:"Corsair 3500X",p:100,f:"ATX mATX ITX",l:410,h:170,r:360,yr:2024,br:1,ns:1},
+{n:"Corsair 7000D Airflow",p:260,f:"E-ATX ATX mATX ITX",l:450,h:190,r:420,yr:2021,br:1,ns:1},
+{n:"Fractal Design Torrent",p:200,f:"E-ATX ATX mATX ITX",l:461,h:188,r:420,yr:2021,br:1,ns:1},
+{n:"Lian Li O11 Dynamic XL",p:230,f:"E-ATX ATX mATX ITX",l:440,h:167,r:360,yr:2020,br:1,ns:1},
+{n:"Phanteks Enthoo Pro 2",p:190,f:"E-ATX ATX mATX ITX",l:503,h:195,r:420,yr:2020,br:1,ns:1},
+{n:"be quiet! Dark Base Pro 901",p:300,f:"E-ATX ATX mATX ITX",l:495,h:190,r:420,yr:2023,br:1,ns:1},
+{n:"Cooler Master HAF 700",p:330,f:"E-ATX ATX mATX ITX",l:490,h:166,r:420,yr:2022,br:1,ns:1});
+P.cooler.push(
+{n:"Thermalright Assassin X 120 SE",p:20,h:148,c:180,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2022,br:1,pop:1,ns:1},
+{n:"DeepCool AG400",p:28,h:150,c:200,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2022,br:1,ns:1},
+{n:"DeepCool AK400",p:32,h:155,c:220,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2022,br:1,pop:1,ns:1},
+{n:"ID-Cooling SE-214-XT",p:18,h:150,c:150,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2020,br:1,ns:1},
+{n:"be quiet! Pure Rock 2",p:40,h:155,c:150,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2020,br:1,ns:1},
+{n:"Noctua NH-U12S redux",p:60,h:158,c:180,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2021,br:1,pop:1,ns:1},
+{n:"Noctua NH-D15",p:110,h:165,c:250,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156 LGA2011 LGA2011-v3 LGA2066",yr:2014,br:1,pop:1,ns:1},
+{n:"Arctic Liquid Freezer III Pro 280 AIO",p:100,h:55,c:320,s:"AM4 AM5 LGA1700 LGA1851",yr:2025,br:1,r:280,ns:1},
+{n:"Arctic Liquid Freezer III Pro 420 AIO",p:130,h:55,c:400,s:"AM4 AM5 LGA1700 LGA1851",yr:2025,br:1,r:420,ns:1},
+{n:"DeepCool LS720 AIO",p:110,h:55,c:320,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2022,br:1,r:360,ns:1},
+{n:"NZXT Kraken 360 AIO",p:180,h:55,c:340,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2023,br:1,r:360,ns:1},
+{n:"Corsair iCUE H100i AIO",p:140,h:55,c:290,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2023,br:1,r:240,pop:1,ns:1},
+{n:"Corsair iCUE H150i AIO",p:200,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2023,br:1,r:360,ns:1},
+{n:"Lian Li HydroShift LCD 360 AIO",p:200,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851 LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156",yr:2024,br:1,r:360,ns:1});
+for(const c of P.cooler){
+  if(/^(Cooler Master Hyper 212|DeepCool AK620|Thermalright Peerless Assassin|Thermalright Phantom|be quiet! Dark Rock|Corsair iCUE 360|NZXT Kraken 240|Lian Li Galahad)/.test(c.n)&&!c.used&&!c.s.includes("LGA1200"))c.s+=" LGA1200 LGA1151 (300-series) LGA1151 LGA1150 LGA1155 LGA1156";
+  if(/Hyper 212|AK620|Peerless Assassin 120|Phantom Spirit|Freezer 36|Liquid Freezer III 360|NH-D15 G2|Kraken 240/.test(c.n)&&!c.used)c.pop=1;
+}
+
+// More accessories.
+P.mic.push(
+{n:"Blue Yeti",p:100,yr:2013,br:1,ns:1},
+{n:"HyperX SoloCast",p:60,yr:2020,br:1,ns:1},
+{n:"Rode NT-USB Mini",p:100,yr:2020,br:1,ns:1},
+{n:"FIFINE AmpliGame A8",p:60,yr:2022,br:1,ns:1},
+{n:"Razer Seiren V3 Mini",p:50,yr:2023,br:1,ns:1},
+{n:"Elgato Wave Neo",p:90,yr:2024,br:1,ns:1},
+{n:"Shure MV6",p:150,yr:2024,br:1,ns:1});
+P.pad.push(
+{n:"SteelSeries QcK Heavy",p:25,yr:2013,br:1,ns:1},
+{n:"Corsair MM300",p:30,yr:2017,br:1,ns:1},
+{n:"Artisan Ninja FX Zero",p:65,yr:2017,br:1,ns:1},
+{n:"Logitech G840",p:50,yr:2019,br:1,ns:1},
+{n:"Razer Gigantus V2",p:15,yr:2020,br:1,ns:1});
+P.pad2.push(
+{n:"Logitech F310",p:20,yr:2010,br:1,ns:1},
+{n:"Xbox Elite Series 2",p:180,yr:2019,br:1,ns:1},
+{n:"GameSir Cyclone 2",p:50,yr:2024,br:1,ns:1},
+{n:"Razer Wolverine V3 Pro",p:200,yr:2024,br:1,ns:1},
+{n:"8BitDo Pro 3",p:70,yr:2025,br:1,ns:1});
+P.printer.push(
+{n:"Canon PIXMA TS6420a",p:90,yr:2021,br:1,ns:1},
+{n:"Epson EcoTank ET-2800",p:230,yr:2022,br:1,ns:1},
+{n:"HP LaserJet Pro 4001dn",p:300,yr:2022,br:1,ns:1},
+{n:"Brother HL-L2460DW",p:150,yr:2024,br:1,ns:1});
+P.router.push(
+{n:"TP-Link Archer AX55",p:90,yr:2021,br:1,ns:1},
+{n:"ASUS RT-BE96U",p:600,yr:2024,br:1,ns:1},
+{n:"Netgear Nighthawk RS700S",p:600,yr:2024,br:1,ns:1},
+{n:"Eero Pro 7",p:300,yr:2025,br:1,ns:1});
+P.os.push(
+{n:"Linux Mint (free)",p:0,yr:2026,br:1,ns:1},
+{n:"Ubuntu 26.04 LTS (free)",p:0,yr:2026,br:1,ns:1},
+{n:"Fedora Workstation (free)",p:0,yr:2026,br:1,ns:1});
+P.keyboard.push(
+{n:"Redragon K552",p:35,yr:2016,br:1,ns:1},
+{n:"HyperX Alloy Origins",p:90,yr:2019,br:1,ns:1},
+{n:"SteelSeries Apex 3",p:50,yr:2020,br:1,ns:1},
+{n:"Logitech MX Keys S",p:110,yr:2023,br:1,ns:1},
+{n:"Keychron Q1 Max",p:220,yr:2023,br:1,ns:1},
+{n:"Razer Huntsman V3 Pro",p:250,yr:2023,br:1,ns:1},
+{n:"Wooting 80HE",p:200,yr:2024,br:1,ns:1},
+{n:"Logitech G915 X",p:230,yr:2024,br:1,ns:1},
+{n:"Corsair K65 Plus",p:160,yr:2024,br:1,ns:1});
+P.mouse.push(
+{n:"Logitech G203",p:25,yr:2020,br:1,ns:1},
+{n:"Razer Basilisk V3",p:50,yr:2021,br:1,ns:1},
+{n:"Logitech G Pro X Superlight 2",p:160,yr:2023,br:1,ns:1},
+{n:"Glorious Model O 2",p:55,yr:2023,br:1,ns:1},
+{n:"Razer Viper V3 Pro",p:160,yr:2024,br:1,ns:1},
+{n:"Zowie EC2-CW",p:150,yr:2024,br:1,ns:1},
+{n:"Corsair Sabre v2 Pro",p:100,yr:2025,br:1,ns:1});
+P.headset.push(
+{n:"Logitech H390",p:30,yr:2011,br:1,ns:1},
+{n:"HyperX Cloud II",p:80,yr:2015,br:1,ns:1},
+{n:"Sennheiser HD 560S",p:150,yr:2020,br:1,ns:1},
+{n:"Corsair HS80",p:110,yr:2021,br:1,ns:1},
+{n:"Poly Voyager Focus 2",p:200,yr:2021,br:1,ns:1},
+{n:"Sony INZONE H9",p:300,yr:2022,br:1,ns:1},
+{n:"Audeze Maxwell",p:330,yr:2023,br:1,ns:1},
+{n:"Razer Kraken V4",p:180,yr:2025,br:1,ns:1});
+P.speakers.push(
+{n:"Logitech Z623",p:130,yr:2010,br:1,ns:1},
+{n:"Audioengine A2+",p:270,yr:2013,br:1,ns:1},
+{n:"Kanto YU4",p:370,yr:2013,br:1,ns:1},
+{n:"PreSonus Eris 3.5",p:100,yr:2015,br:1,ns:1},
+{n:"Creative Stage soundbar",p:60,yr:2019,br:1,ns:1},
+{n:"KRK Rokit 5",p:360,yr:2019,br:1,ns:1});
+P.webcam.push(
+{n:"Logitech C270",p:25,yr:2010,br:1,ns:1},
+{n:"Logitech Brio 4K",p:160,yr:2017,br:1,ns:1},
+{n:"OBSBOT Tiny 2",p:330,yr:2023,br:1,ns:1},
+{n:"Logitech MX Brio",p:200,yr:2024,br:1,ns:1},
+{n:"Insta360 Link 2",p:200,yr:2024,br:1,ns:1});
+P.hdd.push(
+{n:"Seagate BarraCuda 2TB",p:70,yr:2016,br:1,ns:1},
+{n:"WD Black 6TB",p:180,yr:2018,br:1,ns:1},
+{n:"Seagate IronWolf 8TB",p:200,yr:2019,br:1,ns:1},
+{n:"Toshiba N300 16TB",p:330,yr:2019,br:1,ns:1},
+{n:"WD Red Plus 4TB",p:110,yr:2020,br:1,ns:1},
+{n:"WD Gold 18TB",p:400,yr:2021,br:1,ns:1});
+P.fans.push(
+{n:"Corsair LL120 RGB 3-pack",p:100,yr:2018,br:1,ns:1},
+{n:"Arctic P12 PWM PST 5-pack",p:35,yr:2019,br:1,ns:1},
+{n:"Thermalright TL-C12C 3-pack",p:15,yr:2021,br:1,ns:1},
+{n:"be quiet! Silent Wings 4",p:25,yr:2022,br:1,ns:1},
+{n:"Lian Li Uni Fan SL120 V3 3-pack",p:90,yr:2024,br:1,ns:1},
+{n:"Noctua NF-A12x25 G2",p:35,yr:2025,br:1,ns:1});
+P.paste.push(
+{n:"Thermal Grizzly Kryonaut",p:12,yr:2015,br:1,ns:1},
+{n:"Noctua NT-H2",p:13,yr:2018,br:1,ns:1},
+{n:"Thermalright TF7",p:8,yr:2020,br:1,ns:1},
+{n:"Arctic MX-6",p:9,yr:2022,br:1,ns:1},
+{n:"Honeywell PTM7950 pad",p:15,yr:2023,br:1,ns:1});
+P.network.push(
+{n:"Intel X550-T2 10GbE card",p:250,yr:2016,br:1,ns:1},
+{n:"TP-Link TX201 2.5GbE card",p:25,yr:2021,br:1,ns:1},
+{n:"TP-Link Archer TXE75E Wi-Fi 6E card",p:55,yr:2022,br:1,ns:1},
+{n:"ASUS PCE-BE92BT Wi-Fi 7 card",p:80,yr:2024,br:1,ns:1});
+P.sound.push(
+{n:"ASUS Xonar SE",p:45,yr:2018,br:1,ns:1},
+{n:"Creative Sound BlasterX G6 USB DAC",p:150,yr:2018,br:1,ns:1},
+{n:"Creative Sound Blaster AE-7",p:230,yr:2019,br:1,ns:1},
+{n:"FiiO K7 USB DAC",p:200,yr:2022,br:1,ns:1});
+P.capture.push(
+{n:"Elgato HD60 X USB capture",p:170,yr:2022,br:1,ns:1},
+{n:"AVerMedia Live Gamer 4K 2.1",p:250,yr:2022,br:1,ns:1},
+{n:"Elgato 4K X USB capture",p:230,yr:2024,br:1,ns:1},
+{n:"Elgato 4K Pro",p:280,yr:2024,br:1,ns:1});
+P.optical.push(
+{n:"ASUS DRW-24B1ST DVD writer",p:25,yr:2011,br:1,ns:1},
+{n:"ASUS BW-16D1HT Blu-ray writer",p:100,yr:2013,br:1,ns:1},
+{n:"LG WH16NS60 Blu-ray writer",p:130,yr:2018,br:1,ns:1},
+{n:"Pioneer BDR-2213 Blu-ray writer",p:120,yr:2020,br:1,ns:1});
+P.ups.push(
+{n:"CyberPower CP1500PFCLCD",p:230,yr:2012,br:1,ns:1},
+{n:"APC Smart-UPS 1500",p:600,yr:2015,br:1,ns:1},
+{n:"Eaton 5S 1500",p:200,yr:2017,br:1,ns:1},
+{n:"APC Back-UPS Pro 1500",p:220,yr:2019,br:1,ns:1});
+
 // Suggestions stick to the tested core list; added parts are chosen by hand.
 for(const k in P)P[k].forEach(x=>{if(x.yr&&!x.res)x.ns=1});
+// "Suggest a build" may also pick newer parts that are easy to buy.
+// Gaming strength for added processors, on the same scale as the original list.
+const SCORES=[[/9950X3D2|9850X3D/,9.5],[/9800X3D|9950X3D|9900X3D|7950X3D/,9],[/7800X3D|7900X3D|7700X3D/,8],[/7600X3D/,7],[/X3D/,6],[/Ryzen 9 9950X$/,7.5],[/Ryzen 9 (9900X|7950X)$/,7],[/Ryzen 9 7900/,6],[/Ryzen 7 (9700|7700)/,5.5],[/Ryzen 5 9600/,5],[/Ryzen 5 (7600|9500F)/,4.5],[/Ryzen 7 8700F/,4.5],[/Ryzen 5 (7500|7400)/,3.5],[/Ryzen 5 8400F/,3],[/Ryzen 5 4500/,1],[/Ryzen 3 4100/,.5],[/Ryzen 9 59/,4],[/Ryzen 7 5[78]/,3],[/Ryzen 5 5[56]/,2],[/Ryzen 3/,1],
+  [/i9-14|Ultra 9/,7],[/i7-14|i9-13|Ultra 7 2[67]/,6.5],[/i7-13/,6],[/i5-14600|Ultra 5 2[45]/,5.5],[/i5-13600/,5],[/Ultra 5 2[23]/,4],[/i5-1[34]/,3],[/i3|Ultra 3/,1]];
+for(const k of ["cpu","gpu","cooler","mobo","psu","case"])for(const x of P[k]){
+  if(!x.yr)continue;
+  if(k=="cpu")x.sc=SCORES.find(s=>s[0].test(x.n))?.[1]??2;
+  const skip=x.used||x.biz||x.st||x.eff=="White"||k=="cpu"&&/\d(T|GE|KS)\b| PRO | AI /.test(x.n);
+  if(skip)x.ns=1;else delete x.ns;
+}
 const L={cpu:"CPU",cooler:"Cooler",mobo:"Motherboard",ram:"Memory",gpu:"Graphics",storage:"Storage",psu:"Power supply",case:"Case",os:"Operating system",mic:"Microphone",pad:"Mouse pad",pad2:"Controller",printer:"Printer",router:"Router",monitor:"Monitor",keyboard:"Keyboard",mouse:"Mouse",headset:"Headset",speakers:"Speakers",webcam:"Webcam",hdd:"Extra drive",fans:"Case fans",paste:"Thermal paste",network:"Network card",sound:"Audio",capture:"Capture card",optical:"Optical drive",ups:"Battery backup"};
 const HINT={cpu:"The brain. Runs your programs and games.",cooler:"Keeps the CPU from overheating.",mobo:"The main board. Everything plugs into it.",ram:"Short-term memory for open apps.",gpu:"Draws the picture. Matters most for games.",storage:"Keeps your files and system.",psu:"Supplies power to every part.",case:"The box that holds it all."};
 const CORE=["cpu","cooler","mobo","ram","gpu","storage","psu","case"];
@@ -780,7 +1664,7 @@ const GPUBR={NVIDIA:["NVIDIA Founders Edition","ASUS","MSI","Gigabyte","Zotac","
 AMD:["Sapphire","PowerColor","XFX","ASUS","Gigabyte","ASRock","Acer"],Intel:["Intel","ASRock","Sparkle","Acer","Gunnir"]};
 const chip=x=>x.c||(/GeForce|RTX PRO/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel");
 const maker=x=>/^Intel/.test(x.n)?"Intel":"AMD";
-const brands=k=>{const x=part(k);if(!x||x.br)return[];if(k=="gpu"&&x.used)return x.biz?[chip(x),"PNY","Dell","HP"]:[...new Set([...GPUBR[chip(x)],...(x.c=="NVIDIA"?["EVGA"]:x.c=="AMD"?["HIS"]:[])])];if(k=="gpu"&&x.biz)return chip(x)=="NVIDIA"?["NVIDIA","PNY","Leadtek"]:chip(x)=="AMD"?["AMD"]:["Intel","ASRock","Sparkle","Maxsun"];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
+const brands=k=>{const x=part(k);if(!x||x.br||FILTERS[k])return[];if(k=="gpu"&&x.used)return x.biz?[chip(x),"PNY","Dell","HP"]:[...new Set([...GPUBR[chip(x)],...(x.c=="NVIDIA"?["EVGA"]:x.c=="AMD"?["HIS"]:[])])];if(k=="gpu"&&x.biz)return chip(x)=="NVIDIA"?["NVIDIA","PNY","Leadtek"]:chip(x)=="AMD"?["AMD"]:["Intel","ASRock","Sparkle","Maxsun"];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
 let brand={};
 const label=k=>(brand[k]?brand[k]+" ":"")+part(k).n;
 const YEARS=[[2005,/SteelSeries QcK/],[2012,/NH-L9|Logitech MK270|Logitech C920/],[2014,/Corsair K70/],[2015,/Edifier R1280T/],[2018,/AX1600i/],[2019,/Focus GX|PRIME TX-1300|Apex Pro|Cooler Master Hyper 212$/],[2020,/4000D|Define 7 XL|Pure Base 500DX|NR200P|Aerox 3|BlackShark V2|Evolve2 65|Z407|Wave:3|Xbox wireless|DualSense|B550|A520/],[2021,/AK620|KC3000|FireCuda 530|870 EVO|RM850x|O11 Dynamic EVO|Y60|G360A|Pebble V3|Kiyo Pro/],[2022,/Ryzen 5 5600$|5800X3D|Ryzen 5 5500|12100F|12400F|7700X|7900X|Peerless Assassin|990 PRO|SN850X|P41|Micron 7450|D7-P5520|SuperNOVA 750 G7|H5 Flow|Fractal Design North|AIR 903|B650|H610|Z790|G502 X|DeathAdder V3|MX Master 3S|K8 Pro|Arctis Nova 7/],[2023,/7500F|7800X3D|Ryzen 5 7600$|14700K|14600K|14900K|Dark Rock Pro 5|Kraken 240|Galahad II|NH-U14S|Pure Power 12|MAG A850GL|MWE Bronze|B760|TRX50|BlackWidow V4|Cloud III|Pro X 2|Archer BE550/],[2024,/14400F|9600X|7600X3D|9800X3D|5600GT|8600G|8700G|8500G|285K|245K$|9700X|9900X$|14500|NH-D15 G2|Freezer III|Freezer 36|990 EVO Plus|SN5000|NV3|Toughpower GF A3|SF850|Flux Pro|X870E|Z890|Facecam MK.2|QuadCast 2|MV7/],[2025,/9950X3D|9900X3D|Ultra 5 245 |Threadripper 99|EPYC|9100 PRO|B850|B860|Q870|Ultimate 2/],[2026,/250K Plus|270K Plus|9850X3D|Xeon 6|W890/]];
@@ -790,11 +1674,26 @@ const MODELYEAR=2026;
 const ageOf=y=>y==9999?"General option":y>=MODELYEAR?"New":y>=MODELYEAR-2?"Last generation":y>=MODELYEAR-6?"Used":"Old";
 // Lists run newest first; undated general options sit just under the new parts.
 const rank=g=>g.y==9999?MODELYEAR-.5:g.y;
+// Generation name for Core and Ryzen chips, so each one gets its own group.
+function cpuGen(x){
+  let m;
+  if(/Core Ultra/.test(x.n))return ["Intel Core Ultra 200",200];
+  if(m=x.n.match(/Core i\d-(\d+)/)){
+    if(/LGA20/.test(x.s))return ["Intel Core X-series",90];
+    const d=m[1],g=d.length==3?1:+d.slice(0,d.length-3);
+    return [`Intel Core ${g}${g==1?"st":g==2?"nd":g==3?"rd":"th"} gen`,100+g];
+  }
+  if(/Ryzen AI/.test(x.n))return ["AMD Ryzen AI 400",400];
+  if(m=x.n.match(/Ryzen [3579] (?:PRO )?(\d)\d{3}/))return [`AMD Ryzen ${m[1]}000`,100+ +m[1]];
+}
 // Dropdown group for a part: labelled by release year and age.
 function era(k,x){
   if(k=="gpu"){const [,gen,y]=x.used?[0,x.gen,+(x.gen.match(/\((\d{4})\)/)?.[1]??x.gen.match(/\d{4}/)[0])]:GPUGEN.find(g=>g[0].test(x.n))||[0,"Other",2025];
     const yr=x.yr??y;
     return {y:yr,label:`${chip(x)}${x.biz?" business":""}: ${x.used?gen:`${x.yr?gen.replace(/ \(\d{4}\)/,""):gen} (${yr})`} - ${ageOf(yr)}`,lead:chip(x)+(x.biz?"2":"1")}}
+  const cg=k=="cpu"&&cpuGen(x);
+  if(cg){const y=x.used?+x.gen.match(/\((\d{4})\)/)[1]:x.yr??YEARS.find(r=>r[1].test(x.n))?.[0]??MODELYEAR;
+    return {y,label:`${cg[0]} (${y}) - ${ageOf(y)}`,lead:cg[0].split(" ")[0]+(999-cg[1])}}
   if(x.res){const y=x.yr??9999;return {y,label:`${x.res} - ${ageOf(y)}`,lead:x.ord}}
   if(x.used){const y=+(x.gen.match(/\((\d{4})\)/)?.[1]??x.gen.match(/\d{4}/)[0]);return {y,label:`${x.gen} - ${ageOf(y)}`,lead:""}}
   const y=x.yr??YEARS.find(r=>r[1].test(x.n))?.[0];
@@ -809,18 +1708,58 @@ const money=n=>"$"+Math.round(n).toLocaleString("en-US");
 const draw=()=>(part("cpu")?part("cpu").w:0)+(part("gpu")?part("gpu").w:0)+80;
 const need=()=>Math.ceil(draw()*1.35/50)*50;
 
+// Filter menus shown above some parts.
+const BRANDS=["ASUS","MSI","Gigabyte","ASRock","Intel","Corsair","G.Skill","Kingston","TeamGroup","Patriot","Micron","Samsung","WD","SK hynix","Seagate","Lexar","Solidigm","OCZ","Seasonic","be quiet!","Cooler Master","Thermaltake","EVGA","SilverStone","Lian Li","Super Flower","FSP","XPG","NZXT","Noctua","Arctic","DeepCool","Thermalright","ID-Cooling","Zalman","Fractal Design","Phanteks","HYTE","Montech","Antec","Jonsbo","SSUPD"];
+const brandOf=x=>BRANDS.find(b=>x.n.includes(b))||"Generic";
+const size=gb=>gb>=1000?`${+(gb/1000).toFixed(2)} TB`:gb<1?`${Math.round(gb*1000)} MB`:`${gb} GB`;
+const capOf=x=>{const m=x.n.match(/([\d.]+)(TB|GB)/);return m?+m[1]*(m[2]=="TB"?1000:1):null};
+const laneOf=x=>x.lane??(x.sata||/SATA/.test(x.n)?"SATA":/PCIe 5|9100 PRO|SN8100|Renegade G5|MP700/.test(x.n)?"Gen 5":/PCIe 3|950 PRO|970 EVO Plus 1TB/.test(x.n)?"Gen 3":/RevoDrive/.test(x.n)?"Older PCIe":"Gen 4");
+const EFF=[[/AX1600i|PRIME TX/,"Titanium"],[/SF850|HX1200i|Straight Power 12/,"Platinum"],[/MWE Bronze|A650BN/,"Bronze"],[/RM850x|RM750e|Focus GX|Vertex GX|Pure Power 12|A850GL|GF A3|750 G7|Edge 1000/,"Gold"],[/Ai1600TS/,"Titanium"]];
+const effOf=x=>x.eff??x.n.match(/80\+ (\w+)/)?.[1]??EFF.find(e=>e[0].test(x.n))?.[1]??"Not rated";
+const seriesOf=x=>x.n.match(/Core Ultra|Core i\d|Ryzen AI|Ryzen \d|Threadripper|Xeon|EPYC|Athlon|Pentium/)?.[0]??"Other";
+const caseSize=x=>x.f=="AT"?"Vintage AT":/E-ATX|full tower|Flux Pro/.test(x.f+x.n)?"Full tower":x.f=="ITX"?"Mini-ITX":x.f.startsWith("mATX")?"Micro-ATX":"Mid tower";
+const BR_F=["Brand",brandOf];
+const FILTERS={
+  cpu:[["Series",seriesOf]],
+  cooler:[["Type",x=>x.stock?"Stock":x.r?"Liquid (AIO)":"Air"],BR_F],
+  mobo:[["Socket",x=>x.s],BR_F,["Board size",x=>x.f]],
+  ram:[["Memory type",x=>x.m=="RDIMM"?"ECC server":x.m],["Capacity",x=>x.gb,size],BR_F],
+  storage:[["SSD generation",laneOf],["Capacity",capOf,size],BR_F],
+  psu:[["Wattage",x=>x.w,w=>w+"W"],BR_F,["Rating",effOf,r=>r=="Not rated"?r:"80+ "+r]],
+  case:[["Case size",caseSize]]};
+const flt={};
+const matches=(k,x)=>(FILTERS[k]||[]).every(([n,get])=>!flt[k+n]||String(get(x))==flt[k+n]);
+function filterBar(k){
+  const d=document.createElement("div");d.className="flt";
+  for(const [n,get,fmt] of FILTERS[k]){
+    const s=document.createElement("select");s.id=`f-${k}-${n}`.replace(/ /g,"-");s.setAttribute("aria-label",`${L[k]} ${n}`);
+    s.add(new Option(`${n}: any`,""));
+    [...new Set(P[k].map(get).filter(v=>v!=null))].sort((a,b)=>String(a).localeCompare(String(b),"en",{numeric:true})||a-b).sort((a,b)=>typeof a=="number"?a-b:0).forEach(v=>s.add(new Option(fmt?fmt(v):v,v)));
+    s.onchange=()=>{flt[k+n]=s.value;fill(k);render()};
+    d.append(s);
+  }
+  return d;
+}
 function fill(k){
   const s=$("s-"+k),show=$("avail").value||"all";
   s.innerHTML="";
   s.add(new Option(k=="gpu"?"None / integrated":CORE.includes(k)?"Choose…":"None",""));
   const groups={};
-  P[k].map((x,i)=>[x,i]).filter(([x,i])=>sel[k]===i||show=="all"||show==ageOf(era(k,x).y)).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>{
+  P[k].map((x,i)=>[x,i]).filter(([x,i])=>sel[k]===i||matches(k,x)&&(show=="all"||show==ageOf(era(k,x).y))).sort((a,b)=>k=="cpu"?a[0].n.localeCompare(b[0].n,"en",{numeric:true}):a[0].p-b[0].p).forEach(([x,i])=>{
     const e=era(k,x),name=x.n.replace(" (built-in graphics)","");
-    (groups[e.label]??={...e,items:[]}).items.push(new Option(`${name}${k=="cpu"&&x.g?" · iGPU":""} - ${money(price[k+i]??x.p)}${x.st?` (${x.st})`:""}`,i));
+    const rating=k=="psu"&&x.br&&effOf(x)!="Not rated"?` · ${effOf(x)}`:"";
+    (groups[e.label]??={...e,items:[]}).items.push(new Option(`${name}${k=="cpu"&&x.g?" · iGPU":""}${rating} - ${money(price[k+i]??x.p)}${x.st?` (${x.st})`:""}`,i));
   });
+  const shown=Object.values(groups).reduce((n,g)=>n+g.items.length,0);
+  if(FILTERS[k])s.options[0].text+=` (${shown} to choose from)`;
   Object.values(groups).sort((a,b)=>rank(b)-rank(a)||a.lead.localeCompare(b.lead)||a.label.localeCompare(b.label)).forEach(g=>{
     const og=document.createElement("optgroup");og.label=g.label;og.append(...g.items);s.append(og);
   });
+  if(k=="cooler"){ // popular coolers that suit the chosen processor, listed first
+    const c=part("cpu"),picks=P.cooler.map((x,i)=>[x,i]).filter(([x])=>x.pop&&!x.used&&matches(k,x)&&(!c||x.s.includes(c.s)&&x.c>=c.w)).sort((a,b)=>a[0].p-b[0].p).slice(0,6);
+    if(picks.length){const og=document.createElement("optgroup");og.label=c?`Recommended for ${c.n}`:"Popular picks";
+      og.append(...picks.map(([x,i])=>new Option(`${x.n} - ${money(price[k+i]??x.p)}`,i)));s.insertBefore(og,s.children[1]??null)}
+  }
   s.value=sel[k]??"";
 }
 let extraBox;
@@ -831,6 +1770,7 @@ for(const k of new Set([...CORE,"os","monitor","keyboard","mouse",...Object.keys
   else{if(!extraBox){extraBox=document.createElement("details");extraBox.innerHTML="<summary>Software and accessories (optional)</summary>";$("parts").append(extraBox)}extraBox.append(r)}
   const s=$("s-"+k);
   
+  if(FILTERS[k])$("s-"+k).before(filterBar(k));
   fill(k);
   $("b-"+k).onchange=e=>{brand[k]=e.target.value;render()};
   s.onchange=()=>{sel[k]=s.value===""?null:+s.value;render()};
@@ -866,8 +1806,7 @@ function checks(){
   if(gaming&&c&&c.ig&&!g)warn("Built-in graphics suits light games at 1080p or lower");
   if(gaming&&r&&r.gb<32&&$("res").value!="1080")warn("32GB is more comfortable for this target");
   if(gaming&&g&&g.t<({1080:1,1440:4,2160:6})[$("res").value])warn("This card is on the weak side for your target resolution");
-  if(c&&m&&c.s=="AM5"&&m.n.startsWith("B650")&&c.n.includes("9"))warn("An older B650 board may need a BIOS update for this CPU");
-  const has=k=>part(k),mid=/A520|A620|H610|B550M|B760M|B650M|DS3H/;
+  const has=k=>part(k),mid=/A320|A520|A620|H310|H410|H510|H61|H81|H110|H610|H810|B550M|B760M|B650M|DS3H/;
   const card=["sound","network","capture"].filter(k=>{const x=part(k);return x&&!/USB|External/i.test(x.n)});
   if(m&&r){const sticks=+(r.n.match(/\((\d)x/)?.[1]||2);
     if(sticks>2&&m.f=="ITX")bad("Mini-ITX boards have 2 memory slots; this kit has "+sticks+" sticks");
@@ -876,6 +1815,10 @@ function checks(){
     if(mid.test(m.n)&&c.w>=180)warn("Entry or compact board with a power-hungry CPU; a higher-end board is safer");
     if(c.s=="LGA1700"&&/14\d{3}/.test(c.n)&&/B760|Z790|H610/.test(m.n))warn("Update the BIOS: 14th-gen Intel chips may need it, and it includes stability fixes");
     if(c.s=="AM5"&&/9\d{3}/.test(c.n)&&/B650|A620/.test(m.n))warn("This board may need a BIOS update for Ryzen 9000");
+    if(c.s=="AM4"&&m.n.includes("X570")&&/Ryzen [3579] (PRO )?1\d{3}|Ryzen [35] (PRO )?2[24]\d0G/.test(c.n))bad("X570 boards don't support this older Ryzen; pick a B450 or B350 board");
+    if(/A320|B350|X370|X470/.test(m.n)&&/Ryzen [3579] (PRO )?[345]\d{3}/.test(c.n))warn("Check this older AM4 board's CPU support list and update its BIOS first");
+    if(c.s=="AM4"&&/A520|B550/.test(m.n)&&/Ryzen [3579] (PRO )?[12]\d{3}|Ryzen [35] (PRO )?3[234]\d0G/.test(c.n))bad("A520 and B550 boards don't support this older Ryzen; pick a B450 board");
+    if(m.n.includes("B450")&&/Ryzen [3579] (PRO )?[345]\d{3}/.test(c.n))warn("This B450 board may need a BIOS update for this processor");
     if(c.s=="AM4"&&/X3D/.test(c.n))warn("Update the AM4 board BIOS before fitting an X3D chip");
     if(/\d{4,5}K\b/.test(c.n)&&!/[ZXP]\d{2}|Z\d{3}/.test(m.n))warn("K-series CPUs can only be overclocked on a Z-series board")}
   if(g&&pw){if(chip(g)=="NVIDIA"&&g.w>=300&&!g.used&&!(pw.atx3||/ATX 3/.test(pw.n)))warn("Prefer an ATX 3.1 supply with a native 12V-2x6 cable for this card");
@@ -891,7 +1834,7 @@ function checks(){
   if(m&&/WiFi/i.test(m.n)&&/Wi-Fi/.test(part("network")?.n||""))warn("This board already has Wi-Fi, so the Wi-Fi card is optional");
   const st=part("storage");
   if(st&&/U\.2/.test(st.n))warn("U.2 drives need an adapter or a board with a U.2 port");
-  if(st&&/PCIe 5/.test(st.n)&&m&&/A520|B550|B760|Z790|H610|A620/.test(m.n))warn("This board may run the PCIe 5.0 drive at a slower speed");
+  if(st&&laneOf(st)=="Gen 5"&&m&&!/X870|X670E|B850|B650E|Z890|B860/.test(m.n))warn("This board may run the PCIe 5.0 drive at a slower speed");
   const mon=part("monitor");
   if(mon&&/\b(4K|5K2K|5K|6K|8K)\b/.test(mon.n)&&g&&g.t<4)warn("This card is modest for gaming on a 4K or higher monitor");
   if((c||m)&&!has("os"))warn("No operating system chosen");
@@ -945,6 +1888,7 @@ function render(){
   $("count").textContent=`${have.length} of ${CORE.length} essentials covered`;
   let t=0,n=0;
   $("resbox").hidden=$("use").value!="gaming";
+  fill("cooler");
   for(const k in P){$("s-"+k).value=sel[k]??"";const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
     const bs=$("b-"+k),list_=brands(k);bs.hidden=!list_.length;
     if(!list_.includes(brand[k]))delete brand[k];
@@ -972,7 +1916,8 @@ function suggest(){
   const budget=(+$("budget").value||0)-extras;
   const pr=(k,i)=>price[k+i]??P[k][i].p;
   const sum=s=>Object.entries(s).reduce((a,[k,i])=>a+(i==null?0:pr(k,i)),0);
-  const cheap=(k,f)=>P[k].map((x,i)=>i).filter(i=>!P[k][i].used&&!P[k][i].ns&&(use=="work"||!P[k][i].biz||use=="office"&&k!="gpu")&&f(P[k][i])).sort((a,b)=>pr(k,a)-pr(k,b))[0];
+  const byPrice={}; // sorted once per suggestion, then searched
+  const cheap=(k,f)=>(byPrice[k]??=P[k].map((x,i)=>i).filter(i=>!P[k][i].used&&!P[k][i].ns&&(use=="work"||!P[k][i].biz||use=="office"&&k!="gpu")).sort((a,b)=>pr(k,a)-pr(k,b))).find(i=>f(P[k][i]));
   const cpuScore=[2,3,5,5.5,7,9,9.5,9.2,1,4,1,6.5,7,7,3.5,5.5,8,6];
   const gw={1080:2,1440:3,2160:4}[res];
   let best=null,low=null;
@@ -986,9 +1931,9 @@ function suggest(){
     if(work?c.n.includes("X3D")&&!c.n.includes("9950"):c.p>200||c.n.includes("X3D"))return;
     P.ram.forEach((r,ri)=>[null,...P.gpu.keys()].forEach(gi=>{
       const g=gi==null?null:P.gpu[gi];
-      if(r.used||r.biz||r.br||g&&(g.biz||g.used||g.ns||g.t>(work?4:2))||!g&&!c.g)return;
+      if(r.used||r.ns||r.biz||r.br||g&&(g.biz||g.used||g.ns||g.t>(work?4:2))||!g&&!c.g)return;
       if(work?r.gb<16:r.gb>32)return;
-      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
+      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=150&&/A520|A620|H610|H810|B550M|B760M|B650M|DS3H/.test(m.n)));
       if(mi==null)return;
       const m=P.mobo[mi],s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
       s.cooler=cheap("cooler",x=>x.s.includes(c.s)&&(x.stock?c.box&&x.c>=c.w:x.c>=c.w&&x.h!=37));
@@ -1013,7 +1958,7 @@ function suggest(){
       const g=gi==null?null:P.gpu[gi];
       if(r.used)return;
       if(office?r.gb<16||r.gb>32:r.gb<64||!g.biz||g.used||g.ns||$("pg").value&&chip(g)!=$("pg").value)return;
-      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
+      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=150&&/A520|A620|H610|H810|B550M|B760M|B650M|DS3H/.test(m.n)));
       if(mi==null)return;
       const m=P.mobo[mi],s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
       s.cooler=cheap("cooler",x=>x.s.includes(c.s)&&(x.stock?c.box&&x.c>=c.w:x.c>=c.w&&x.h!=37));
@@ -1030,12 +1975,13 @@ function suggest(){
   });
   if(use=="gaming")P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
     const g=gi==null?null:P.gpu[gi];
-    if(c.used||c.ns||r.used||c.biz||g&&(g.biz||g.used||g.ns)||r.biz)return;
+    if(c.used||c.ns||r.used||r.ns||c.biz||g&&(g.biz||g.used||g.ns)||r.biz)return;
     if(ent&&(!g||g.t<5||r.gb<32||!(c.n.includes("X3D")&&c.s=="AM5"||maker(c)=="Intel"&&c.w>=250)))return;
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if($("pg").value&&(!g||chip(g)!=$("pg").value))return;
     if(!g&&!c.ig||r.gb>32||r.gb<16&&g)return;
-    const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
+    if(g&&(c.sc??cpuScore[ci])<g.t*.6&&g.t>2)return;
+    const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=150&&/A520|A620|H610|H810|B550M|B760M|B650M|DS3H/.test(m.n)));
     if(mi==null)return;
     const m=P.mobo[mi];
     const s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
@@ -1050,7 +1996,7 @@ function suggest(){
       const b={...s,storage:si},total=sum(b);
       if(!low||total<low.total)low={s:b,total};
       if(total>budget)return;
-      const score=(g?g.t:0)*gw*3+(c.sc??cpuScore[ci])*2+(r.gb>=32?4:r.gb>=16?2:0)+bonus-total/10000;
+      const score=(g?g.t:0)*gw*3+(c.sc??cpuScore[ci])*2+(r.gb>=32?(res=="1080"?4:8):r.gb>=16?2:0)+bonus-total/10000;
       if(!best||score>best.score)best={s:b,score};
     });
   })));
@@ -1058,12 +2004,15 @@ function suggest(){
   const s={...(best||low).s};
   // Big budgets: spend leftover money on extras.
   if(use=="gaming"&&best&&budget>=(ent?2500:4000)){
-    const tryUp=(k,i)=>{const n={...s,[k]:i};if(sum(n)<=budget)s[k]=i};
+    // an upgrade must stay within budget and still fit together
+    const fits=n=>{const m=P.mobo[n.mobo],x=P.case[n.case],co=P.cooler[n.cooler],g=n.gpu==null?null:P.gpu[n.gpu],c=P.cpu[n.cpu];
+      return x.f.split(" ").includes(m.f)&&x.l>=(g?g.l+15:0)&&(co.r?x.r>=co.r:x.h>=co.h)&&co.s.includes(c.s)&&co.c>=c.w&&m.s==c.s&&m.m==P.ram[n.ram].m&&sum(n)<=budget};
+    const tryUp=(k,i)=>{const n={...s,[k]:i};if(fits(n))s[k]=i};
     const c=P.cpu[s.cpu];
     if(c.s=="AM5"){tryUp("ram",4);tryUp("mobo",5)}
     tryUp("storage",3);
     if(P.case[s.case].r>=360)tryUp("cooler",3);
-    else{const n={...s,cooler:3,case:2};if(sum(n)<=budget)Object.assign(s,n)}
+    else{const n={...s,cooler:3,case:2};if(fits(n))Object.assign(s,n)}
     tryUp("case",3);
   }
   Object.assign(sel,s);render();
