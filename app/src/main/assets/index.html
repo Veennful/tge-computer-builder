@@ -46,6 +46,7 @@ textarea{width:100%;height:170px;background:var(--bg);color:var(--ink);border:1p
 <div class="grid">
   <div class="card" id="parts"></div>
   <div>
+    <div class="card"><h2>Build preview</h2><div id="preview"></div><small>A drawing of your choices, not a product photo. Sizes are approximate.</small></div>
     <div class="card"><div class="total" id="total"></div><div id="left"></div><small id="tip"></small></div>
     <div class="card"><h2>Compatibility</h2><ul id="checks"></ul></div>
     <div class="card"><h2>Power</h2><div id="power"></div></div>
@@ -82,7 +83,9 @@ cpu:[
 {n:"AMD Threadripper 9980X (64-core)",p:5000,s:"sTR5",w:350,biz:1,ws:10},
 {n:"Intel Xeon 634 (12-core)",p:499,s:"LGA4710",w:150,biz:1,ws:5},
 {n:"Intel Xeon 638 (16-core)",p:899,s:"LGA4710",w:180,biz:1,ws:6},
-{n:"Intel Xeon 678X (48-core)",p:4700,s:"LGA4710",w:300,biz:1,ws:9.5}],
+{n:"Intel Xeon 678X (48-core)",p:4700,s:"LGA4710",w:300,biz:1,ws:9.5},
+{n:"AMD EPYC 4345P (business, 8-core)",p:330,s:"AM5",w:88,g:1,biz:1},
+{n:"AMD EPYC 4565P (business, 16-core)",p:600,s:"AM5",w:230,g:1,biz:1}],
 cooler:[
 {n:"Thermalright Peerless Assassin 120 SE",p:38,h:155,c:220,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Low-profile Noctua NH-L9 series",p:55,h:37,c:95,s:"AM4 AM5 LGA1700 LGA1851"},
@@ -109,7 +112,17 @@ mobo:[
 {n:"Z890 ATX (LGA1851, DDR5)",p:260,s:"LGA1851",m:"DDR5",f:"ATX"},
 {n:"Q870 mATX business (LGA1851, DDR5)",p:220,s:"LGA1851",m:"DDR5",f:"mATX",biz:1},
 {n:"TRX50 workstation (sTR5, ECC RDIMM)",p:800,s:"sTR5",m:"RDIMM",f:"E-ATX",biz:1},
-{n:"W890 workstation (LGA4710, ECC RDIMM)",p:900,s:"LGA4710",m:"RDIMM",f:"E-ATX",biz:1}],
+{n:"W890 workstation (LGA4710, ECC RDIMM)",p:900,s:"LGA4710",m:"RDIMM",f:"E-ATX",biz:1},
+{n:"ASUS TUF Gaming B650-Plus WiFi",p:200,s:"AM5",m:"DDR5",f:"ATX",br:1},
+{n:"MSI MAG B650 Tomahawk WiFi",p:210,s:"AM5",m:"DDR5",f:"ATX",br:1},
+{n:"Gigabyte B850 AORUS Elite WiFi7",p:230,s:"AM5",m:"DDR5",f:"ATX",br:1},
+{n:"ASRock B850 Steel Legend WiFi",p:220,s:"AM5",m:"DDR5",f:"ATX",br:1},
+{n:"ASUS ROG Crosshair X870E Hero",p:650,s:"AM5",m:"DDR5",f:"ATX",br:1},
+{n:"ASUS Prime Z790-P",p:220,s:"LGA1700",m:"DDR5",f:"ATX",br:1},
+{n:"MSI PRO Z890-P WiFi",p:240,s:"LGA1851",m:"DDR5",f:"ATX",br:1},
+{n:"Gigabyte B550 AORUS Elite V2",p:130,s:"AM4",m:"DDR4",f:"ATX",br:1},
+{n:"ASUS Pro WS TRX50-SAGE WiFi",p:900,s:"sTR5",m:"RDIMM",f:"E-ATX",biz:1,br:1},
+{n:"Gigabyte TRX50 AERO D",p:700,s:"sTR5",m:"RDIMM",f:"E-ATX",biz:1,br:1}],
 ram:[
 {n:"16GB (2x8) DDR4-3200",p:130,m:"DDR4",gb:16},
 {n:"32GB (2x16) DDR4-3600",p:240,m:"DDR4",gb:32},
@@ -119,7 +132,14 @@ ram:[
 {n:"8GB (1x8) DDR4-3200",p:70,m:"DDR4",gb:8},
 {n:"64GB (4x16) DDR5 ECC RDIMM",p:2000,m:"RDIMM",gb:64,biz:1},
 {n:"128GB (4x32) DDR5 ECC RDIMM",p:4000,m:"RDIMM",gb:128,biz:1},
-{n:"256GB (8x32) DDR5 ECC RDIMM",p:8000,m:"RDIMM",gb:256,biz:1}],
+{n:"256GB (8x32) DDR5 ECC RDIMM",p:8000,m:"RDIMM",gb:256,biz:1},
+{n:"Corsair Vengeance 32GB DDR5-6000",p:520,m:"DDR5",gb:32,br:1},
+{n:"G.Skill Trident Z5 Neo RGB 32GB DDR5-6000",p:550,m:"DDR5",gb:32,br:1},
+{n:"Kingston FURY Beast 32GB DDR5-6000",p:510,m:"DDR5",gb:32,br:1},
+{n:"TeamGroup T-Force Delta RGB 32GB DDR5-6000",p:500,m:"DDR5",gb:32,br:1},
+{n:"Corsair Vengeance LPX 32GB DDR4-3200",p:250,m:"DDR4",gb:32,br:1},
+{n:"Kingston Server Premier 64GB ECC RDIMM",p:2200,m:"RDIMM",gb:64,biz:1,br:1},
+{n:"Micron 128GB ECC RDIMM kit",p:4300,m:"RDIMM",gb:128,biz:1,br:1}],
 gpu:[
 {n:"Intel Arc B580 12GB",p:310,w:190,l:272,t:1},
 {n:"GeForce RTX 5060 8GB",p:460,w:145,l:245,t:2},
@@ -139,14 +159,101 @@ gpu:[
 {n:"NVIDIA RTX PRO 4000 Blackwell 24GB",p:2200,w:140,l:245,t:4.5,biz:1},
 {n:"AMD Radeon PRO W7900 48GB",p:4000,w:295,l:280,t:5.5,biz:1},
 {n:"NVIDIA RTX PRO 5000 Blackwell 48GB",p:6500,w:300,l:270,t:7,biz:1},
-{n:"NVIDIA RTX PRO 6000 Blackwell 96GB",p:16000,w:600,l:305,t:10,biz:1}],
+{n:"NVIDIA RTX PRO 6000 Blackwell 96GB",p:16000,w:600,l:305,t:10,biz:1},
+{n:"GeForce 256 DDR",p:80,w:13,l:170,t:0.01,c:"NVIDIA",gen:"GeForce 256 (1999)",used:1,old:1,agp:1},
+{n:"GeForce2 GTS",p:40,w:15,l:170,t:0.02,c:"NVIDIA",gen:"GeForce 2 (2000)",used:1,old:1,agp:1},
+{n:"GeForce3 Ti 500",p:60,w:29,l:180,t:0.03,c:"NVIDIA",gen:"GeForce 3 (2001)",used:1,old:1,agp:1},
+{n:"GeForce4 Ti 4600",p:80,w:40,l:210,t:0.04,c:"NVIDIA",gen:"GeForce 4 (2002)",used:1,old:1,agp:1},
+{n:"GeForce FX 5950 Ultra",p:90,w:75,l:220,t:0.05,c:"NVIDIA",gen:"GeForce FX (2003)",used:1,old:1,agp:1},
+{n:"GeForce 6800 Ultra",p:60,w:81,l:230,t:0.06,c:"NVIDIA",gen:"GeForce 6 (2004)",used:1,old:1},
+{n:"GeForce 7900 GTX",p:60,w:84,l:230,t:0.07,c:"NVIDIA",gen:"GeForce 7 (2005)",used:1,old:1},
+{n:"GeForce 8800 GTX",p:60,w:155,l:270,t:0.08,c:"NVIDIA",gen:"GeForce 8 (2006)",used:1,old:1},
+{n:"GeForce 9800 GTX",p:40,w:140,l:270,t:0.09,c:"NVIDIA",gen:"GeForce 9 (2008)",used:1,old:1},
+{n:"GeForce GTX 285",p:40,w:204,l:267,t:0.1,c:"NVIDIA",gen:"GeForce 200 (2008)",used:1,old:1},
+{n:"GeForce GTX 480",p:40,w:250,l:267,t:0.15,c:"NVIDIA",gen:"GeForce 400 (2010)",used:1,old:1},
+{n:"GeForce GTX 580",p:45,w:244,l:267,t:0.18,c:"NVIDIA",gen:"GeForce 500 (2010)",used:1,old:1},
+{n:"GeForce GTX 680",p:50,w:195,l:254,t:0.25,c:"NVIDIA",gen:"GeForce 600 (2012)",used:1,old:1},
+{n:"GeForce GTX 780 Ti",p:60,w:250,l:267,t:0.35,c:"NVIDIA",gen:"GeForce 700 (2013)",used:1,old:1},
+{n:"GeForce GTX 750 Ti",p:35,w:60,l:145,t:0.15,c:"NVIDIA",gen:"GeForce 700 (2013)",used:1,old:1},
+{n:"GeForce GTX 960",p:60,w:120,l:241,t:0.35,c:"NVIDIA",gen:"GeForce 900 (2014)",used:1,old:1},
+{n:"GeForce GTX 970",p:75,w:145,l:267,t:0.5,c:"NVIDIA",gen:"GeForce 900 (2014)",used:1,old:1},
+{n:"GeForce GTX 980 Ti",p:110,w:250,l:267,t:0.7,c:"NVIDIA",gen:"GeForce 900 (2014)",used:1,old:1},
+{n:"GeForce GTX 1050 Ti 4GB",p:75,w:75,l:170,t:0.3,c:"NVIDIA",gen:"GTX 10 (2016)",used:1,old:1},
+{n:"GeForce GTX 1060 6GB",p:100,w:120,l:250,t:0.6,c:"NVIDIA",gen:"GTX 10 (2016)",used:1,old:1},
+{n:"GeForce GTX 1080 Ti 11GB",p:250,w:250,l:267,t:1.8,c:"NVIDIA",gen:"GTX 10 (2016)",used:1,old:1},
+{n:"GeForce GTX 1650 4GB",p:100,w:75,l:180,t:0.4,c:"NVIDIA",gen:"GTX 16 (2019)",used:1},
+{n:"GeForce GTX 1660 Super 6GB",p:140,w:125,l:230,t:0.8,c:"NVIDIA",gen:"GTX 16 (2019)",used:1},
+{n:"GeForce RTX 2060 6GB",p:170,w:160,l:230,t:1.1,c:"NVIDIA",gen:"RTX 20 (2018)",used:1},
+{n:"GeForce RTX 2070 Super 8GB",p:220,w:215,l:270,t:1.7,c:"NVIDIA",gen:"RTX 20 (2018)",used:1},
+{n:"GeForce RTX 2080 Ti 11GB",p:350,w:250,l:267,t:2.5,c:"NVIDIA",gen:"RTX 20 (2018)",used:1},
+{n:"GeForce RTX 3060 12GB",p:280,w:170,l:242,t:1.5,c:"NVIDIA",gen:"RTX 30 (2020)",used:1},
+{n:"GeForce RTX 3060 Ti 8GB",p:290,w:200,l:242,t:1.9,c:"NVIDIA",gen:"RTX 30 (2020)",used:1},
+{n:"GeForce RTX 3070 8GB",p:340,w:220,l:242,t:2.4,c:"NVIDIA",gen:"RTX 30 (2020)",used:1},
+{n:"GeForce RTX 3080 10GB",p:450,w:320,l:285,t:3.8,c:"NVIDIA",gen:"RTX 30 (2020)",used:1},
+{n:"GeForce RTX 3090 24GB",p:1200,w:350,l:313,t:4.5,c:"NVIDIA",gen:"RTX 30 (2020)",used:1},
+{n:"GeForce RTX 4060 8GB",p:330,w:115,l:245,t:1.8,c:"NVIDIA",gen:"RTX 40 (2022)",used:1},
+{n:"GeForce RTX 4070 Super 12GB",p:700,w:220,l:267,t:3.8,c:"NVIDIA",gen:"RTX 40 (2022)",used:1},
+{n:"GeForce RTX 4080 Super 16GB",p:1300,w:320,l:304,t:6,c:"NVIDIA",gen:"RTX 40 (2022)",used:1},
+{n:"GeForce RTX 4090 24GB",p:2800,w:450,l:336,t:7.5,c:"NVIDIA",gen:"RTX 40 (2022)",used:1},
+{n:"Radeon 7500",p:30,w:23,l:170,t:0.02,c:"AMD",gen:"Radeon R100 (2000)",used:1,old:1,agp:1},
+{n:"Radeon 9800 XT",p:80,w:60,l:210,t:0.04,c:"AMD",gen:"Radeon 8000-9000 (2001)",used:1,old:1,agp:1},
+{n:"Radeon X800 XT",p:50,w:65,l:220,t:0.05,c:"AMD",gen:"Radeon X (2004)",used:1,old:1},
+{n:"Radeon X1950 XTX",p:60,w:125,l:230,t:0.06,c:"AMD",gen:"Radeon X (2004)",used:1,old:1},
+{n:"Radeon HD 2900 XT",p:60,w:215,l:240,t:0.07,c:"AMD",gen:"Radeon HD 2000-4000 (2007)",used:1,old:1},
+{n:"Radeon HD 3870",p:40,w:105,l:230,t:0.08,c:"AMD",gen:"Radeon HD 2000-4000 (2007)",used:1,old:1},
+{n:"Radeon HD 4890",p:40,w:190,l:242,t:0.1,c:"AMD",gen:"Radeon HD 2000-4000 (2007)",used:1,old:1},
+{n:"Radeon HD 5870",p:40,w:188,l:280,t:0.15,c:"AMD",gen:"Radeon HD 5000 (2009)",used:1,old:1},
+{n:"Radeon HD 6970",p:45,w:250,l:275,t:0.18,c:"AMD",gen:"Radeon HD 6000 (2010)",used:1,old:1},
+{n:"Radeon HD 7970",p:55,w:250,l:275,t:0.3,c:"AMD",gen:"Radeon HD 7000 (2012)",used:1,old:1},
+{n:"Radeon R9 290X",p:70,w:290,l:275,t:0.5,c:"AMD",gen:"Radeon R9 200/300 (2013)",used:1,old:1},
+{n:"Radeon R9 390 8GB",p:80,w:275,l:275,t:0.6,c:"AMD",gen:"Radeon R9 200/300 (2013)",used:1,old:1},
+{n:"Radeon R9 Fury X",p:120,w:275,l:195,t:0.7,c:"AMD",gen:"Radeon R9 Fury (2015)",used:1,old:1},
+{n:"Radeon RX 480 8GB",p:75,w:150,l:240,t:0.6,c:"AMD",gen:"RX 400 (2016)",used:1,old:1},
+{n:"Radeon RX 580 8GB",p:85,w:185,l:240,t:0.65,c:"AMD",gen:"RX 500 (2017)",used:1,old:1},
+{n:"Radeon RX Vega 64",p:140,w:295,l:272,t:1.2,c:"AMD",gen:"RX Vega / VII (2017)",used:1,old:1},
+{n:"Radeon VII 16GB",p:280,w:300,l:267,t:2,c:"AMD",gen:"RX Vega / VII (2017)",used:1,old:1},
+{n:"Radeon RX 5600 XT",p:130,w:150,l:240,t:1.2,c:"AMD",gen:"RX 5000 (2019)",used:1,old:1},
+{n:"Radeon RX 5700 XT",p:180,w:225,l:272,t:1.7,c:"AMD",gen:"RX 5000 (2019)",used:1,old:1},
+{n:"Radeon RX 6600 8GB",p:200,w:132,l:220,t:1.4,c:"AMD",gen:"RX 6000 (2020)",used:1},
+{n:"Radeon RX 6700 XT 12GB",p:300,w:230,l:267,t:2.4,c:"AMD",gen:"RX 6000 (2020)",used:1},
+{n:"Radeon RX 6800 XT 16GB",p:420,w:300,l:267,t:3.8,c:"AMD",gen:"RX 6000 (2020)",used:1},
+{n:"Radeon RX 6950 XT 16GB",p:500,w:335,l:267,t:4.2,c:"AMD",gen:"RX 6000 (2020)",used:1},
+{n:"Radeon RX 7600 8GB",p:250,w:165,l:220,t:1.8,c:"AMD",gen:"RX 7000 (2022)",used:1},
+{n:"Radeon RX 7800 XT 16GB",p:550,w:263,l:267,t:3.9,c:"AMD",gen:"RX 7000 (2022)",used:1},
+{n:"Radeon RX 7900 XTX 24GB",p:900,w:355,l:287,t:6,c:"AMD",gen:"RX 7000 (2022)",used:1},
+{n:"Intel Iris Xe DG1",p:60,w:30,l:170,t:0.1,c:"Intel",gen:"Iris Xe DG1 (2021)",used:1},
+{n:"Intel Arc A380 6GB",p:120,w:75,l:190,t:0.5,c:"Intel",gen:"Arc A, Alchemist (2022)",used:1},
+{n:"Intel Arc A750 8GB",p:180,w:225,l:270,t:1.5,c:"Intel",gen:"Arc A, Alchemist (2022)",used:1},
+{n:"Intel Arc A770 16GB",p:260,w:225,l:280,t:1.8,c:"Intel",gen:"Arc A, Alchemist (2022)",used:1},
+{n:"Quadro FX 5800",p:60,w:189,l:267,t:0.1,c:"NVIDIA",gen:"Quadro FX (2003)",used:1,biz:1,old:1},
+{n:"Quadro 6000",p:60,w:204,l:248,t:0.2,c:"NVIDIA",gen:"Quadro Fermi (2010)",used:1,biz:1,old:1},
+{n:"Quadro K6000",p:120,w:225,l:267,t:0.4,c:"NVIDIA",gen:"Quadro Kepler (2013)",used:1,biz:1,old:1},
+{n:"Quadro M6000",p:200,w:250,l:267,t:0.8,c:"NVIDIA",gen:"Quadro Maxwell (2015)",used:1,biz:1,old:1},
+{n:"Quadro P6000",p:450,w:250,l:267,t:1.6,c:"NVIDIA",gen:"Quadro Pascal (2016)",used:1,biz:1,old:1},
+{n:"Quadro GV100",p:1200,w:250,l:267,t:3,c:"NVIDIA",gen:"Quadro Volta (2018)",used:1,biz:1},
+{n:"Quadro RTX 8000",p:1800,w:260,l:267,t:2.8,c:"NVIDIA",gen:"Quadro RTX Turing (2018)",used:1,biz:1},
+{n:"NVIDIA RTX A6000 48GB",p:4000,w:300,l:267,t:4.8,c:"NVIDIA",gen:"RTX A Ampere (2020)",used:1,biz:1},
+{n:"NVIDIA RTX 6000 Ada 48GB",p:7000,w:300,l:267,t:7,c:"NVIDIA",gen:"RTX Ada (2022)",used:1,biz:1},
+{n:"FirePro V8800",p:50,w:208,l:280,t:0.1,c:"AMD",gen:"FirePro V (2009)",used:1,biz:1,old:1},
+{n:"FirePro W9000",p:100,w:274,l:280,t:0.3,c:"AMD",gen:"FirePro W (2012)",used:1,biz:1,old:1},
+{n:"FirePro W9100",p:180,w:275,l:280,t:0.6,c:"AMD",gen:"FirePro W (2012)",used:1,biz:1,old:1},
+{n:"Radeon Pro WX 9100",p:300,w:230,l:267,t:1.2,c:"AMD",gen:"Radeon Pro WX (2016)",used:1,biz:1,old:1},
+{n:"Radeon Pro W5700",p:350,w:205,l:267,t:1.6,c:"AMD",gen:"Radeon Pro W5000/W6000 (2019)",used:1,biz:1},
+{n:"Radeon Pro W6800 32GB",p:1300,w:250,l:267,t:3.5,c:"AMD",gen:"Radeon Pro W5000/W6000 (2019)",used:1,biz:1},
+{n:"Intel Arc Pro A60 12GB",p:250,w:130,l:241,t:1,c:"Intel",gen:"Arc Pro A (2023)",used:1,biz:1}],
 storage:[
 {n:"1TB NVMe SSD (PCIe 4.0)",p:150},
 {n:"2TB NVMe SSD (PCIe 4.0)",p:270},
 {n:"Samsung 990 PRO 2TB",p:380},
 {n:"4TB NVMe SSD",p:520},
 {n:"500GB NVMe SSD",p:80},
-{n:"3.84TB enterprise NVMe SSD",p:1100,biz:1}],
+{n:"3.84TB enterprise NVMe SSD",p:1100,biz:1},
+{n:"WD_BLACK SN850X 2TB",p:390,gen:0,br:1},
+{n:"Kingston KC3000 2TB",p:340,gen:0,br:1},
+{n:"SK hynix Platinum P41 2TB",p:360,gen:0,br:1},
+{n:"Seagate FireCuda 530 2TB",p:370,gen:0,br:1},
+{n:"Micron 7450 PRO 3.84TB",p:1200,biz:1,br:1},
+{n:"Solidigm D7-P5520 3.84TB (U.2, needs adapter)",p:1300,biz:1,br:1}],
 psu:[
 {n:"550W 80+ Bronze",p:60,w:550},
 {n:"650W 80+ Gold",p:85,w:650},
@@ -155,14 +262,26 @@ psu:[
 {n:"1000W 80+ Gold ATX 3.1",p:170,w:1000},
 {n:"1200W 80+ Platinum ATX 3.1",p:260,w:1200},
 {n:"450W 80+ Bronze",p:45,w:450},
-{n:"1600W 80+ Platinum ATX 3.1",p:450,w:1600,biz:1}],
+{n:"1600W 80+ Platinum ATX 3.1",p:450,w:1600,biz:1},
+{n:"Corsair RM850x 850W",p:150,w:850,br:1},
+{n:"Seasonic Focus GX-750 750W",p:120,w:750,br:1},
+{n:"be quiet! Pure Power 12 M 750W",p:115,w:750,br:1},
+{n:"MSI MAG A850GL 850W",p:130,w:850,br:1},
+{n:"Corsair AX1600i 1600W",p:600,w:1600,biz:1,br:1}],
 case:[
 {n:"Mini-ITX compact",p:130,f:"ITX",l:320,h:70,r:240},
 {n:"mATX tower",p:75,f:"mATX ITX",l:330,h:160,r:240},
 {n:"ATX mid-tower airflow",p:100,f:"ATX mATX ITX",l:380,h:170,r:360},
 {n:"ATX full tower",p:180,f:"ATX mATX ITX",l:430,h:185,r:420},
 {n:"Basic mATX case",p:50,f:"mATX ITX",l:300,h:155,r:120},
-{n:"E-ATX workstation tower",p:250,f:"E-ATX ATX mATX ITX",l:450,h:190,r:420,biz:1}],
+{n:"E-ATX workstation tower",p:250,f:"E-ATX ATX mATX ITX",l:450,h:190,r:420,biz:1},
+{n:"Corsair 4000D Airflow",p:105,f:"ATX mATX ITX",l:360,h:170,r:360,br:1},
+{n:"NZXT H5 Flow",p:100,f:"ATX mATX ITX",l:365,h:165,r:360,br:1},
+{n:"Fractal Design North",p:140,f:"ATX mATX ITX",l:355,h:170,r:360,br:1},
+{n:"Lian Li O11 Dynamic EVO",p:170,f:"ATX mATX ITX",l:420,h:167,r:360,br:1},
+{n:"HYTE Y60",p:200,f:"ATX mATX ITX",l:375,h:160,r:360,br:1},
+{n:"Montech AIR 903 MAX",p:100,f:"ATX mATX ITX",l:400,h:180,r:360,br:1},
+{n:"Fractal Design Define 7 XL",p:220,f:"E-ATX ATX mATX ITX",l:470,h:185,r:420,biz:1,br:1}],
 os:[{n:"Linux (free)",p:0},{n:"Windows 11 Home",p:139},{n:"Windows 11 Pro",p:199}],
 monitor:[{n:'24" 1080p 144Hz',p:130},{n:'27" 1440p 180Hz',p:250},{n:'27" 4K',p:350},{n:'27" 1440p OLED',p:550},{n:'27" 4K professional, color accurate',p:700},{n:'34" ultrawide',p:450}],
 keyboard:[{n:"Office keyboard",p:20},{n:"Mechanical keyboard",p:80},{n:"Premium wireless mechanical keyboard",p:180}],
@@ -191,16 +310,16 @@ webcam:["Logitech","Razer","Elgato","Insta360","OBSBOT","Poly"],
 hdd:["Seagate","WD","Toshiba"],fans:["Noctua","Arctic","Corsair","Lian Li","be quiet!","Thermalright"],
 paste:["Arctic","Thermal Grizzly","Noctua","Cooler Master"],network:["Intel","TP-Link","ASUS","Gigabyte","StarTech"],
 sound:["Creative","ASUS","FiiO","Schiit"],capture:["Elgato","AVerMedia"],optical:["ASUS","LG","Pioneer"],ups:["APC","CyberPower","Eaton","Tripp Lite"],
-mobo:["ASUS","MSI","Gigabyte","ASRock","Biostar"],
-ram:["Corsair","G.Skill","Kingston","TeamGroup","Patriot","ADATA"],
-storage:["Samsung","WD","Kingston","SK hynix","Seagate","Corsair","TeamGroup","Sabrent"],
+mobo:["ASUS","MSI","Gigabyte","ASRock","Biostar","Supermicro"],
+ram:["Corsair","G.Skill","Kingston","TeamGroup","Patriot","ADATA","Crucial","Micron"],
+storage:["Samsung","WD","Kingston","SK hynix","Seagate","Corsair","TeamGroup","Sabrent","Crucial","Micron","Solidigm"],
 psu:["Corsair","Seasonic","be quiet!","MSI","Thermaltake","Cooler Master","FSP","SilverStone"],
 case:["Corsair","NZXT","Fractal Design","Lian Li","Cooler Master","Phanteks","be quiet!","Montech","HYTE","Thermaltake"]};
 const GPUBR={NVIDIA:["NVIDIA Founders Edition","ASUS","MSI","Gigabyte","Zotac","PNY","Palit","Gainward","Inno3D","Galax","Colorful"],
 AMD:["Sapphire","PowerColor","XFX","ASUS","Gigabyte","ASRock","Acer"],Intel:["Intel","ASRock","Sparkle","Acer","Gunnir"]};
-const chip=x=>/GeForce|RTX PRO/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel";
+const chip=x=>x.c||/GeForce|RTX PRO/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel";
 const maker=x=>/^Intel/.test(x.n)?"Intel":"AMD";
-const brands=k=>{const x=part(k);if(!x)return[];if(k=="gpu"&&x.biz)return chip(x)=="NVIDIA"?["NVIDIA","PNY","Leadtek"]:chip(x)=="AMD"?["AMD"]:["Intel","ASRock","Sparkle","Maxsun"];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
+const brands=k=>{const x=part(k);if(!x||x.br)return[];if(k=="gpu"&&x.used)return x.biz?[chip(x),"PNY","Dell","HP"]:[...new Set([...GPUBR[chip(x)],...(x.c=="NVIDIA"?["EVGA"]:x.c=="AMD"?["HIS"]:[])])];if(k=="gpu"&&x.biz)return chip(x)=="NVIDIA"?["NVIDIA","PNY","Leadtek"]:chip(x)=="AMD"?["AMD"]:["Intel","ASRock","Sparkle","Maxsun"];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
 let brand={};
 const label=k=>(brand[k]?brand[k]+" ":"")+part(k).n;
 const $=id=>document.getElementById(id);
@@ -219,7 +338,16 @@ for(const k in P){
   const s=$("s-"+k);
   s.add(new Option(k=="gpu"?"None / integrated":CORE.includes(k)?"Choose…":"None",""));
   if(k=="os")$("parts").insertBefore(Object.assign(document.createElement("h2"),{textContent:"Software and accessories (optional)",style:"margin-top:18px"}),r);
-  P[k].map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>s.add(new Option(x.n,i)));
+  const groups={};
+  P[k].map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>{
+    if(k!="gpu")return s.add(new Option(x.n,i));
+    const g=x.used?`${chip(x)}${x.biz?" business":""}: ${x.gen} - used`:`${chip(x)}${x.biz?" business":""}: current, new`;
+    (groups[g]??=[]).push(new Option(x.n,i));
+  });
+  const year=g=>+(g.match(/\((\d{4})\)/)?.[1]||2099);
+  Object.keys(groups).sort((a,b)=>a.split(":")[0].localeCompare(b.split(":")[0])||year(b)-year(a)).forEach(g=>{
+    const og=document.createElement("optgroup");og.label=g;og.append(...groups[g]);s.append(og);
+  });
   $("b-"+k).onchange=e=>{brand[k]=e.target.value;render()};
   s.onchange=()=>{sel[k]=s.value===""?null:+s.value;render()};
   $("p-"+k).onchange=e=>{if(!part(k))return;const v=e.target.value;if(v==="")delete price[k+sel[k]];else price[k+sel[k]]=Math.max(0,+v);render()};
@@ -233,6 +361,8 @@ function checks(){
   if(c&&co&&co.stock&&!c.box)bad("This CPU doesn't come with a cooler");
   else if(c&&co){if(!co.s.includes(c.s))bad("Cooler doesn't mount on this socket");else if(co.c<c.w)warn(`Cooler is rated about ${co.c}W; this CPU can draw ${c.w}W`);else ok("Cooler can handle the CPU")}
   if(m&&cs)cs.f.split(" ").includes(m.f)?ok("Board fits the case"):bad(`${m.f} board won't fit this case`);
+  if(g&&g.agp)bad("This is an AGP-era card; no board here has an AGP slot");
+  if(g&&g.used)warn("Older card, used market only. Price is a rough guess"+(g.old?"; driver updates are limited or ended":""));
   if(g&&cs)g.l<=cs.l?ok("Graphics card fits (check your exact model's length)"):bad(`Card is about ${g.l}mm; case allows ${cs.l}mm`);
   if(co&&cs){if(co.r)co.r<=cs.r?ok("Radiator fits the case"):bad(`${co.r}mm radiator won't fit (case max ${cs.r}mm)`);else co.h<=cs.h?ok("Cooler height fits"):bad(`Cooler is ${co.h}mm tall; case allows ${cs.h}mm`)}
   if(pw&&(c||g)){if(pw.w<draw())bad("Power supply is too small for this load");else if(pw.w<need())warn(`Little headroom; ${need()}W or more is safer`);else ok("Power supply has enough headroom")}
@@ -245,7 +375,48 @@ function checks(){
   return o;
 }
 
+function preview(){
+  const c=part("cpu"),co=part("cooler"),m=part("mobo"),r=part("ram"),g=part("gpu"),st=part("storage"),pw=part("psu"),cs=part("case");
+  let o="";
+  const box=(x,y,w,h,fill,extra="")=>o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" ${extra}/>`;
+  const text=(x,y,t,size=13,fill="#fff")=>o+=`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle">${String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text>`;
+  const fan=(x,y,rad)=>{o+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#151a20" stroke="#4cc2b8" stroke-width="3"/>`;
+    for(let a=0;a<6;a++)o+=`<path d="M${x} ${y}l${(rad-5)*Math.cos(a)} ${(rad-5)*Math.sin(a)}" stroke="#6b7887" stroke-width="5"/>`;
+    o+=`<circle cx="${x}" cy="${y}" r="${rad/4}" fill="#333d48"/>`};
+  const ghost=(x,y,w,h,t)=>{box(x,y,w,h,"none",'stroke="#8793a0" stroke-dasharray="6 5"');text(x+w/2,y+h/2+5,t,13,"#8793a0")};
+  const size=cs?cs.f.startsWith("E-")?[520,540]:cs.f.startsWith("ATX")?[500,500]:cs.f.startsWith("mATX")?[470,440]:[420,380]:[500,500];
+  const [W,H]=size;
+  box(2,2,W-4,H-4,"#222a33",'stroke="#8793a0" stroke-width="4"');
+  const mw=m?{"E-ATX":300,ATX:270,mATX:250,ITX:190}[m.f]:270,mh=m?{"E-ATX":330,ATX:305,mATX:260,ITX:190}[m.f]:305;
+  if(m)box(30,50,mw,mh,"#1f4d45");else ghost(30,50,mw,mh,"");
+  if(!m)text(60,70,"Board",12,"#8793a0");
+  if(co&&co.r){box(40,10,Math.min(co.r,W-60),30,"#3a434e");for(let i=0;i<co.r/120;i++)fan(100+i*120,25,14);
+    o+=`<path d="M110 120 C 60 90 60 60 80 40M130 120 C 90 80 100 55 120 40" fill="none" stroke="#0d1013" stroke-width="7"/>`}
+  if(c){box(95,95,60,60,"#b8bec6");text(125,130,maker(c),12,"#17202a")}else ghost(95,95,60,60,"CPU");
+  if(co){if(co.r){o+=`<circle cx="125" cy="125" r="34" fill="#151a20" stroke="#4cc2b8" stroke-width="3"/>`;text(125,129,"AIO",12)}
+    else if(co.stock||co.h<80)fan(125,125,38);
+    else{const s=Math.min(110,co.h*.6);box(125-s/2,125-s/2,s,s,"#9aa3ad");for(let y=1;y<8;y++)o+=`<path d="M${125-s/2} ${125-s/2+y*s/8}h${s}" stroke="#6b7887" stroke-width="3"/>`;fan(125,125,s/2.6)}}
+  if(r){const n=+(r.n.match(/\((\d)x/)?.[1]||2);for(let i=0;i<n;i++)box(195+i*17,75,11,130,"#6d4bd0")}else ghost(195,75,60,130,"RAM");
+  if(st){box(55,205,110,22,"#c79a2b");text(110,221,"SSD",12,"#17202a")}
+  if(g){const len=g.l,col={NVIDIA:"#3f7d1f",AMD:"#a52a2a",Intel:"#1565a8"}[chip(g)];
+    box(30,245,len,80,col);const n=len>300?3:len>200?2:1;for(let i=0;i<n;i++)fan(30+len*(i+.5)/n,285,Math.min(34,len/n/2-5));
+    box(30,326,len,22,"#0d1013");text(30+len/2,341,(brand.gpu?brand.gpu+" ":"")+g.n,12)}
+  else ghost(30,250,250,60,c&&c.g?"Built-in graphics":"Graphics card");
+  if(pw){box(20,H-105,170,85,"#11151a",'stroke="#6b7887"');text(105,H-65,pw.w+"W",22);text(105,H-42,brand.psu||"Power supply",12)}else ghost(20,H-105,170,85,"Power supply");
+  if(part("hdd"))box(W-180,H-85,100,65,"#7b8794"),text(W-130,H-48,"HDD",13);
+  if(part("optical"))box(W-160,50,135,30,"#4a5563"),text(W-92,70,"Optical",12);
+  const fans=part("fans")?3:cs?2:0;for(let i=0;i<fans;i++)fan(W-42,130+i*80,32);
+  if(!cs)text(W/2,H-12,"No case chosen",13,"#8793a0");
+  let total=W;
+  if(part("monitor")||part("keyboard")||part("mouse")){total=W+330;
+    if(part("monitor")){box(W+20,H-330,300,180,"#11151a",'stroke="#8793a0" stroke-width="6"');box(W+155,H-150,30,60,"#8793a0");box(W+110,H-95,120,12,"#8793a0");text(W+170,H-235,"TGE",32,"#4cc2b8")}
+    if(part("keyboard")){box(W+20,H-65,220,48,"#3a434e");for(let y=0;y<3;y++)for(let x=0;x<13;x++)box(W+28+x*16,H-58+y*13,12,9,"#9aa3ad")}
+    if(part("mouse"))box(W+265,H-65,38,52,"#3a434e",'stroke="#9aa3ad"')}
+  $("preview").innerHTML=`<svg viewBox="0 0 ${total} ${H}" width="100%" role="img" aria-label="Drawing of the selected build" font-family="system-ui,sans-serif">${o}</svg>`;
+}
+
 function render(){
+  preview();
   let t=0,n=0;
   $("resbox").hidden=$("use").value!="gaming";
   for(const k in P){$("s-"+k).value=sel[k]??"";const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
@@ -284,7 +455,7 @@ function suggest(){
     if(office?!c.g||c.ws||c.p>300||c.w>160||c.n.includes("X3D"):!(c.ws||c.w>=230))return;
     P.ram.forEach((r,ri)=>(office?[null]:[...P.gpu.keys()]).forEach(gi=>{
       const g=gi==null?null:P.gpu[gi];
-      if(office?r.gb<16||r.gb>32:r.gb<64||!g.biz||$("pg").value&&chip(g)!=$("pg").value)return;
+      if(office?r.gb<16||r.gb>32:r.gb<64||!g.biz||g.used||$("pg").value&&chip(g)!=$("pg").value)return;
       const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
       if(mi==null)return;
       const m=P.mobo[mi],s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
@@ -302,7 +473,7 @@ function suggest(){
   });
   if(use=="gaming")P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
     const g=gi==null?null:P.gpu[gi];
-    if(c.biz||g&&g.biz||r.biz)return;
+    if(c.biz||g&&(g.biz||g.used)||r.biz)return;
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if($("pg").value&&(!g||chip(g)!=$("pg").value))return;
     if(!g&&!c.ig||r.gb>32||r.gb<16&&g)return;
