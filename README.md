@@ -9,7 +9,7 @@ Get the latest version from the [Releases page](https://github.com/Veennful/tge-
 | Device | File | How to use |
 |---|---|---|
 | Windows PC | TGE-Computer-Builder-Windows.zip | Unzip and run the .exe. If Windows warns you, choose "More info", then "Run anyway". |
-| Android | TGE-Computer-Builder.apk | Open it on your phone and allow installs from that source. |
+| Android (not available yet) | TGE-Computer-Builder.apk | Open it on your phone and allow installs from that source. |
 | Mac, Linux, any browser | TGE-Computer-Builder.html | Open it in a browser. |
 
 Prices in the app are rough US estimates from December 2026. Check current prices before buying.
