@@ -33,10 +33,11 @@ textarea{width:100%;height:170px;background:var(--bg);color:var(--ink);border:1p
 <body>
 <main>
 <h1>TGE Computer Builder</h1>
-<p class="sub">Pick parts and compatibility is checked as you go. Prices are rough US estimates as of Dec 31, 2026. Type over any price with the one you actually find.</p>
+<p class="sub">Build a gaming PC, an office PC or a workstation. Pick parts and compatibility is checked as you go. Prices are rough US estimates as of Dec 31, 2026. Type over any price with the one you actually find.</p>
 <div class="card tools">
   <div><label for="budget">Budget ($)</label><input id="budget" type="number" min="0" step="50" value="2000"></div>
-  <div><label for="res">Target</label><select id="res"><option value="1080">1080p gaming</option><option value="1440" selected>1440p gaming</option><option value="2160">4K gaming</option></select></div>
+  <div><label for="use">Use</label><select id="use"><option value="gaming">Gaming</option><option value="office">Business office</option><option value="work">Business workstation</option></select></div>
+  <div id="resbox"><label for="res">Target</label><select id="res"><option value="1080">1080p gaming</option><option value="1440" selected>1440p gaming</option><option value="2160">4K gaming</option></select></div>
   <div><label for="pc">Processor brand</label><select id="pc"><option value="">Any</option><option>AMD</option><option>Intel</option></select></div>
   <div><label for="pg">Graphics brand</label><select id="pg"><option value="">Any</option><option>NVIDIA</option><option>AMD</option><option>Intel</option></select></div>
   <button class="primary" id="auto">Suggest a build</button>
@@ -73,7 +74,15 @@ cpu:[
 {n:"AMD Ryzen 5 7500F",p:160,s:"AM5",w:88,box:1},
 {n:"AMD Ryzen 7 9700X",p:280,s:"AM5",w:142,g:1},
 {n:"AMD Ryzen 7 7800X3D",p:340,s:"AM5",w:162,g:1},
-{n:"AMD Ryzen 7 5800X3D",p:340,s:"AM4",w:142}],
+{n:"AMD Ryzen 7 5800X3D",p:340,s:"AM4",w:142},
+{n:"Intel Core i5-14500 (vPro)",p:250,s:"LGA1700",w:154,g:1,box:1,biz:1},
+{n:"Intel Core Ultra 5 245 (vPro)",p:280,s:"LGA1851",w:121,g:1,box:1,biz:1},
+{n:"AMD Threadripper 9960X (24-core)",p:1500,s:"sTR5",w:350,biz:1,ws:8},
+{n:"AMD Threadripper 9970X (32-core)",p:2500,s:"sTR5",w:350,biz:1,ws:9},
+{n:"AMD Threadripper 9980X (64-core)",p:5000,s:"sTR5",w:350,biz:1,ws:10},
+{n:"Intel Xeon 634 (12-core)",p:499,s:"LGA4710",w:150,biz:1,ws:5},
+{n:"Intel Xeon 638 (16-core)",p:899,s:"LGA4710",w:180,biz:1,ws:6},
+{n:"Intel Xeon 678X (48-core)",p:4700,s:"LGA4710",w:300,biz:1,ws:9.5}],
 cooler:[
 {n:"Thermalright Peerless Assassin 120 SE",p:38,h:155,c:220,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Low-profile Noctua NH-L9 series",p:55,h:37,c:95,s:"AM4 AM5 LGA1700 LGA1851"},
@@ -83,7 +92,9 @@ cooler:[
 {n:"Cooler Master Hyper 212",p:30,h:159,c:180,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"DeepCool AK620",p:65,h:160,c:260,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"be quiet! Dark Rock Pro 5",p:100,h:168,c:270,s:"AM4 AM5 LGA1700 LGA1851"},
-{n:"Corsair iCUE 360mm AIO",p:200,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360}],
+{n:"Corsair iCUE 360mm AIO",p:200,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360},
+{n:"Noctua NH-U14S TR5-SP6 (Threadripper)",p:150,h:175,c:350,s:"sTR5",biz:1},
+{n:"Noctua NH-U14S DX-4710 (Xeon)",p:150,h:165,c:350,s:"LGA4710",biz:1}],
 mobo:[
 {n:"B550 ATX (AM4, DDR4)",p:110,s:"AM4",m:"DDR4",f:"ATX"},
 {n:"B760 mATX (LGA1700, DDR4)",p:110,s:"LGA1700",m:"DDR4",f:"mATX"},
@@ -95,14 +106,20 @@ mobo:[
 {n:"A520 mATX (AM4, DDR4)",p:70,s:"AM4",m:"DDR4",f:"mATX"},
 {n:"H610 mATX (LGA1700, DDR4)",p:75,s:"LGA1700",m:"DDR4",f:"mATX"},
 {n:"Z790 ATX (LGA1700, DDR5)",p:200,s:"LGA1700",m:"DDR5",f:"ATX"},
-{n:"Z890 ATX (LGA1851, DDR5)",p:260,s:"LGA1851",m:"DDR5",f:"ATX"}],
+{n:"Z890 ATX (LGA1851, DDR5)",p:260,s:"LGA1851",m:"DDR5",f:"ATX"},
+{n:"Q870 mATX business (LGA1851, DDR5)",p:220,s:"LGA1851",m:"DDR5",f:"mATX",biz:1},
+{n:"TRX50 workstation (sTR5, ECC RDIMM)",p:800,s:"sTR5",m:"RDIMM",f:"E-ATX",biz:1},
+{n:"W890 workstation (LGA4710, ECC RDIMM)",p:900,s:"LGA4710",m:"RDIMM",f:"E-ATX",biz:1}],
 ram:[
 {n:"16GB (2x8) DDR4-3200",p:130,m:"DDR4",gb:16},
 {n:"32GB (2x16) DDR4-3600",p:240,m:"DDR4",gb:32},
 {n:"16GB (2x8) DDR5-6000",p:250,m:"DDR5",gb:16},
 {n:"32GB (2x16) DDR5-6000 CL30",p:490,m:"DDR5",gb:32},
 {n:"64GB (2x32) DDR5-6000",p:950,m:"DDR5",gb:64},
-{n:"8GB (1x8) DDR4-3200",p:70,m:"DDR4",gb:8}],
+{n:"8GB (1x8) DDR4-3200",p:70,m:"DDR4",gb:8},
+{n:"64GB (4x16) DDR5 ECC RDIMM",p:2000,m:"RDIMM",gb:64,biz:1},
+{n:"128GB (4x32) DDR5 ECC RDIMM",p:4000,m:"RDIMM",gb:128,biz:1},
+{n:"256GB (8x32) DDR5 ECC RDIMM",p:8000,m:"RDIMM",gb:256,biz:1}],
 gpu:[
 {n:"Intel Arc B580 12GB",p:310,w:190,l:272,t:1},
 {n:"GeForce RTX 5060 8GB",p:460,w:145,l:245,t:2},
@@ -116,13 +133,20 @@ gpu:[
 {n:"GeForce RTX 5050 8GB",p:340,w:130,l:230,t:0.8},
 {n:"Intel Arc B570 10GB",p:260,w:150,l:250,t:0.9},
 {n:"Radeon RX 9060 XT 8GB",p:510,w:160,l:260,t:2.8},
-{n:"Radeon RX 9060 XT 16GB",p:740,w:160,l:270,t:3.2}],
+{n:"Radeon RX 9060 XT 16GB",p:740,w:160,l:270,t:3.2},
+{n:"Intel Arc Pro B60 24GB",p:750,w:200,l:270,t:2.5,biz:1},
+{n:"NVIDIA RTX PRO 2000 Blackwell 16GB",p:850,w:70,l:170,t:3,biz:1},
+{n:"NVIDIA RTX PRO 4000 Blackwell 24GB",p:2200,w:140,l:245,t:4.5,biz:1},
+{n:"AMD Radeon PRO W7900 48GB",p:4000,w:295,l:280,t:5.5,biz:1},
+{n:"NVIDIA RTX PRO 5000 Blackwell 48GB",p:6500,w:300,l:270,t:7,biz:1},
+{n:"NVIDIA RTX PRO 6000 Blackwell 96GB",p:16000,w:600,l:305,t:10,biz:1}],
 storage:[
 {n:"1TB NVMe SSD (PCIe 4.0)",p:150},
 {n:"2TB NVMe SSD (PCIe 4.0)",p:270},
 {n:"Samsung 990 PRO 2TB",p:380},
 {n:"4TB NVMe SSD",p:520},
-{n:"500GB NVMe SSD",p:80}],
+{n:"500GB NVMe SSD",p:80},
+{n:"3.84TB enterprise NVMe SSD",p:1100,biz:1}],
 psu:[
 {n:"550W 80+ Bronze",p:60,w:550},
 {n:"650W 80+ Gold",p:85,w:650},
@@ -130,16 +154,43 @@ psu:[
 {n:"850W 80+ Gold ATX 3.1",p:125,w:850},
 {n:"1000W 80+ Gold ATX 3.1",p:170,w:1000},
 {n:"1200W 80+ Platinum ATX 3.1",p:260,w:1200},
-{n:"450W 80+ Bronze",p:45,w:450}],
+{n:"450W 80+ Bronze",p:45,w:450},
+{n:"1600W 80+ Platinum ATX 3.1",p:450,w:1600,biz:1}],
 case:[
 {n:"Mini-ITX compact",p:130,f:"ITX",l:320,h:70,r:240},
 {n:"mATX tower",p:75,f:"mATX ITX",l:330,h:160,r:240},
 {n:"ATX mid-tower airflow",p:100,f:"ATX mATX ITX",l:380,h:170,r:360},
 {n:"ATX full tower",p:180,f:"ATX mATX ITX",l:430,h:185,r:420},
-{n:"Basic mATX case",p:50,f:"mATX ITX",l:300,h:155,r:120}]};
-const L={cpu:"CPU",cooler:"Cooler",mobo:"Motherboard",ram:"Memory",gpu:"Graphics",storage:"Storage",psu:"Power supply",case:"Case"};
+{n:"Basic mATX case",p:50,f:"mATX ITX",l:300,h:155,r:120},
+{n:"E-ATX workstation tower",p:250,f:"E-ATX ATX mATX ITX",l:450,h:190,r:420,biz:1}],
+os:[{n:"Linux (free)",p:0},{n:"Windows 11 Home",p:139},{n:"Windows 11 Pro",p:199}],
+monitor:[{n:'24" 1080p 144Hz',p:130},{n:'27" 1440p 180Hz',p:250},{n:'27" 4K',p:350},{n:'27" 1440p OLED',p:550},{n:'27" 4K professional, color accurate',p:700},{n:'34" ultrawide',p:450}],
+keyboard:[{n:"Office keyboard",p:20},{n:"Mechanical keyboard",p:80},{n:"Premium wireless mechanical keyboard",p:180}],
+mouse:[{n:"Office mouse",p:15},{n:"Gaming mouse",p:50},{n:"Premium wireless mouse",p:120}],
+headset:[{n:"Wired headset",p:40},{n:"Wireless headset",p:130},{n:"Business headset with mic",p:150}],
+speakers:[{n:"2.0 desktop speakers",p:40},{n:"2.1 speakers with subwoofer",p:110},{n:"Studio monitor speakers",p:300}],
+webcam:[{n:"1080p webcam",p:50},{n:"4K webcam",p:180}],
+hdd:[{n:"4TB hard drive",p:120},{n:"12TB hard drive",p:300},{n:"20TB enterprise hard drive",p:500}],
+fans:[{n:"3-pack case fans",p:35},{n:"3-pack RGB case fans",p:70}],
+paste:[{n:"Thermal paste tube",p:10}],
+network:[{n:"Wi-Fi 7 PCIe card",p:50},{n:"2.5GbE network card",p:30},{n:"10GbE network card",p:90}],
+sound:[{n:"Internal sound card",p:80},{n:"External USB DAC",p:150}],
+capture:[{n:"1080p capture card",p:110},{n:"4K capture card",p:220}],
+optical:[{n:"DVD writer",p:30},{n:"Blu-ray writer",p:120}],
+ups:[{n:"900W UPS battery backup",p:150},{n:"1500W sine-wave UPS",p:350}]};
+const L={cpu:"CPU",cooler:"Cooler",mobo:"Motherboard",ram:"Memory",gpu:"Graphics",storage:"Storage",psu:"Power supply",case:"Case",os:"Operating system",monitor:"Monitor",keyboard:"Keyboard",mouse:"Mouse",headset:"Headset",speakers:"Speakers",webcam:"Webcam",hdd:"Extra drive",fans:"Case fans",paste:"Thermal paste",network:"Network card",sound:"Audio",capture:"Capture card",optical:"Optical drive",ups:"Battery backup"};
+const CORE=["cpu","cooler","mobo","ram","gpu","storage","psu","case"];
 // Brand is a label on generic parts: it doesn't change price or compatibility.
 const BR={
+monitor:["ASUS","Dell","LG","Samsung","Acer","MSI","Gigabyte","BenQ","HP","Lenovo","AOC","ViewSonic"],
+keyboard:["Logitech","Corsair","Razer","Keychron","SteelSeries","HyperX","Dell","HP","Microsoft"],
+mouse:["Logitech","Razer","Corsair","SteelSeries","Glorious","Dell","HP"],
+headset:["HyperX","SteelSeries","Logitech","Razer","Corsair","Sony","Jabra","Poly"],
+speakers:["Logitech","Creative","Edifier","Bose","KRK","PreSonus"],
+webcam:["Logitech","Razer","Elgato","Insta360","OBSBOT","Poly"],
+hdd:["Seagate","WD","Toshiba"],fans:["Noctua","Arctic","Corsair","Lian Li","be quiet!","Thermalright"],
+paste:["Arctic","Thermal Grizzly","Noctua","Cooler Master"],network:["Intel","TP-Link","ASUS","Gigabyte","StarTech"],
+sound:["Creative","ASUS","FiiO","Schiit"],capture:["Elgato","AVerMedia"],optical:["ASUS","LG","Pioneer"],ups:["APC","CyberPower","Eaton","Tripp Lite"],
 mobo:["ASUS","MSI","Gigabyte","ASRock","Biostar"],
 ram:["Corsair","G.Skill","Kingston","TeamGroup","Patriot","ADATA"],
 storage:["Samsung","WD","Kingston","SK hynix","Seagate","Corsair","TeamGroup","Sabrent"],
@@ -147,9 +198,9 @@ psu:["Corsair","Seasonic","be quiet!","MSI","Thermaltake","Cooler Master","FSP",
 case:["Corsair","NZXT","Fractal Design","Lian Li","Cooler Master","Phanteks","be quiet!","Montech","HYTE","Thermaltake"]};
 const GPUBR={NVIDIA:["NVIDIA Founders Edition","ASUS","MSI","Gigabyte","Zotac","PNY","Palit","Gainward","Inno3D","Galax","Colorful"],
 AMD:["Sapphire","PowerColor","XFX","ASUS","Gigabyte","ASRock","Acer"],Intel:["Intel","ASRock","Sparkle","Acer","Gunnir"]};
-const chip=x=>/GeForce/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel";
+const chip=x=>/GeForce|RTX PRO/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel";
 const maker=x=>/^Intel/.test(x.n)?"Intel":"AMD";
-const brands=k=>{const x=part(k);if(!x)return[];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
+const brands=k=>{const x=part(k);if(!x)return[];if(k=="gpu"&&x.biz)return chip(x)=="NVIDIA"?["NVIDIA","PNY","Leadtek"]:chip(x)=="AMD"?["AMD"]:["Intel","ASRock","Sparkle","Maxsun"];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
 let brand={};
 const label=k=>(brand[k]?brand[k]+" ":"")+part(k).n;
 const $=id=>document.getElementById(id);
@@ -166,7 +217,8 @@ for(const k in P){
   r.innerHTML=`<label for="s-${k}">${L[k]}</label><div><select id="s-${k}"></select><select id="b-${k}" aria-label="${L[k]} brand" hidden></select></div><input id="p-${k}" type="number" min="0" aria-label="${L[k]} price">`;
   $("parts").append(r);
   const s=$("s-"+k);
-  s.add(new Option(k=="gpu"?"None / integrated":"Choose…",""));
+  s.add(new Option(k=="gpu"?"None / integrated":CORE.includes(k)?"Choose…":"None",""));
+  if(k=="os")$("parts").insertBefore(Object.assign(document.createElement("h2"),{textContent:"Software and accessories (optional)",style:"margin-top:18px"}),r);
   P[k].map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>s.add(new Option(x.n,i)));
   $("b-"+k).onchange=e=>{brand[k]=e.target.value;render()};
   s.onchange=()=>{sel[k]=s.value===""?null:+s.value;render()};
@@ -184,16 +236,18 @@ function checks(){
   if(g&&cs)g.l<=cs.l?ok("Graphics card fits (check your exact model's length)"):bad(`Card is about ${g.l}mm; case allows ${cs.l}mm`);
   if(co&&cs){if(co.r)co.r<=cs.r?ok("Radiator fits the case"):bad(`${co.r}mm radiator won't fit (case max ${cs.r}mm)`);else co.h<=cs.h?ok("Cooler height fits"):bad(`Cooler is ${co.h}mm tall; case allows ${cs.h}mm`)}
   if(pw&&(c||g)){if(pw.w<draw())bad("Power supply is too small for this load");else if(pw.w<need())warn(`Little headroom; ${need()}W or more is safer`);else ok("Power supply has enough headroom")}
+  const gaming=$("use").value=="gaming";
   if(c&&!g&&!c.g)bad("This CPU has no integrated graphics, so add a graphics card");
-  if(c&&c.ig&&!g)warn("Built-in graphics suits light games at 1080p or lower");
-  if(r&&r.gb<32&&$("res").value!="1080")warn("32GB is more comfortable for this target");
-  if(g&&g.t<({1080:1,1440:4,2160:6})[$("res").value])warn("This card is on the weak side for your target resolution");
+  if(gaming&&c&&c.ig&&!g)warn("Built-in graphics suits light games at 1080p or lower");
+  if(gaming&&r&&r.gb<32&&$("res").value!="1080")warn("32GB is more comfortable for this target");
+  if(gaming&&g&&g.t<({1080:1,1440:4,2160:6})[$("res").value])warn("This card is on the weak side for your target resolution");
   if(c&&m&&c.s=="AM5"&&m.n.startsWith("B650")&&c.n.includes("9"))warn("An older B650 board may need a BIOS update for this CPU");
   return o;
 }
 
 function render(){
   let t=0,n=0;
+  $("resbox").hidden=$("use").value!="gaming";
   for(const k in P){$("s-"+k).value=sel[k]??"";const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
     const bs=$("b-"+k),list_=brands(k);bs.hidden=!list_.length;
     if(!list_.includes(brand[k]))delete brand[k];
@@ -203,7 +257,7 @@ function render(){
   $("left").className=d<0?"bad":"ok";
   $("left").textContent=d<0?`${money(-d)} over budget`:`${money(d)} left in budget`;
   const c=checks();
-  if(n==8&&!c.some(x=>x[0]=="bad"))c.unshift(["ok","✓ All parts chosen, no blocking problems"]);
+  if(CORE.every(k=>k=="gpu"||part(k))&&!c.some(x=>x[0]=="bad"))c.unshift(["ok","✓ All parts chosen, no blocking problems"]);
   $("checks").innerHTML=c.length?c.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join(""):"<li><small>Choose parts to see checks.</small></li>";
   const pw=part("psu");
   $("power").innerHTML=part("cpu")||part("gpu")?`About <b>${draw()}W</b> at peak. Recommended supply: <b>${need()}W+</b>`+(pw?`<div class="bar"><i style="width:${Math.min(100,draw()/pw.w*100)}%"></i></div><small>${Math.round(draw()/pw.w*100)}% of your ${pw.w}W unit</small>`:""):"<small>Choose a CPU or graphics card.</small>";
@@ -212,15 +266,43 @@ function render(){
 // Try every core combination and keep the best performer within budget.
 // Below the cheapest complete build, show that build and how far over it is.
 function suggest(){
-  const budget=+$("budget").value||0,res=$("res").value;
+  const use=$("use").value,res=$("res").value;
+  const extras=Object.keys(P).filter(k=>!CORE.includes(k)).reduce((a,k)=>a+cost(k),0);
+  const budget=(+$("budget").value||0)-extras;
   const pr=(k,i)=>price[k+i]??P[k][i].p;
   const sum=s=>Object.entries(s).reduce((a,[k,i])=>a+(i==null?0:pr(k,i)),0);
-  const cheap=(k,f)=>P[k].map((x,i)=>i).filter(i=>f(P[k][i])).sort((a,b)=>pr(k,a)-pr(k,b))[0];
+  const cheap=(k,f)=>P[k].map((x,i)=>i).filter(i=>(use=="work"||!P[k][i].biz||use=="office"&&k!="gpu")&&f(P[k][i])).sort((a,b)=>pr(k,a)-pr(k,b))[0];
   const cpuScore=[2,3,5,5.5,7,9,9.5,9.2,1,4,1,6.5,7,7,3.5,5.5,8,6];
   const gw={1080:2,1440:3,2160:4}[res];
   let best=null,low=null;
-  P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
+  const keep=(s,score)=>{const total=sum(s);if(!low||total<low.total)low={s,total};
+    if(total<=budget){score-=total/100000;if(!best||score>best.score)best={s,score}}};
+  // Business builds. Office: built-in graphics. Workstation: pro graphics, 64GB or more.
+  if(use!="gaming")P.cpu.forEach((c,ci)=>{
+    const office=use=="office";
+    if($("pc").value&&maker(c)!=$("pc").value)return;
+    if(office?!c.g||c.ws||c.p>300||c.w>160||c.n.includes("X3D"):!(c.ws||c.w>=230))return;
+    P.ram.forEach((r,ri)=>(office?[null]:[...P.gpu.keys()]).forEach(gi=>{
+      const g=gi==null?null:P.gpu[gi];
+      if(office?r.gb<16||r.gb>32:r.gb<64||!g.biz||$("pg").value&&chip(g)!=$("pg").value)return;
+      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
+      if(mi==null)return;
+      const m=P.mobo[mi],s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
+      s.cooler=cheap("cooler",x=>x.s.includes(c.s)&&(x.stock?c.box:x.c>=c.w&&x.h!=37));
+      if(s.cooler==null)return;
+      const co=P.cooler[s.cooler];
+      s.case=cheap("case",x=>x.f.split(" ").includes(m.f)&&x.l>=(g?g.l:0)&&(co.r?x.r>=co.r:x.h>=co.h));
+      s.psu=cheap("psu",x=>x.w>=Math.ceil((c.w+(g?g.w:0)+80)*1.35/50)*50);
+      if(s.case==null||s.psu==null)return;
+      (office?[[4,0],[0,2]]:[[1,0],[3,1],[P.storage.findIndex(x=>x.biz),1.5]]).forEach(([si,bonus])=>{
+        const score=office?c.p/40+(r.gb>=32?2:0)+bonus:(c.ws||(c.w>=250?5:6))*4+g.t*4+(r.gb>=128?3:2)+bonus;
+        keep({...s,storage:si},score+100);
+      });
+    }));
+  });
+  if(use=="gaming")P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
     const g=gi==null?null:P.gpu[gi];
+    if(c.biz||g&&g.biz||r.biz)return;
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if($("pg").value&&(!g||chip(g)!=$("pg").value))return;
     if(!g&&!c.ig||r.gb>32||r.gb<16&&g)return;
@@ -243,9 +325,10 @@ function suggest(){
       if(!best||score>best.score)best={s:b,score};
     });
   })));
+  if(!low){$("tip").textContent="No parts here match those brand choices. Try Any.";return}
   const s={...(best||low).s};
   // Big budgets: spend leftover money on extras.
-  if(best&&budget>=4000){
+  if(use=="gaming"&&best&&budget>=4000){
     const tryUp=(k,i)=>{const n={...s,[k]:i};if(sum(n)<=budget)s[k]=i};
     const c=P.cpu[s.cpu];
     if(c.s=="AM5"){tryUp("ram",4);tryUp("mobo",5)}
@@ -254,9 +337,9 @@ function suggest(){
     else{const n={...s,cooler:3,case:2};if(sum(n)<=budget)Object.assign(s,n)}
     tryUp("case",3);
   }
-  sel=s;render();
+  Object.assign(sel,s);render();
   $("msg").textContent="";
-  $("tip").textContent=best?(budget-sum(s)>1500?"This is about as far as this parts list goes. Spend the rest on a monitor and peripherals, or keep it.":""):`The cheapest complete new PC here is about ${money(low.total)}, shown above. For less, look at used or refurbished parts.`;
+  $("tip").textContent=best?(budget-sum(s)>1500?"This is about as far as this parts list goes. Spend the rest on a monitor and peripherals, or keep it.":""):`The cheapest complete new PC here is about ${money(low.total+extras)}, shown above. For less, look at used or refurbished parts.`;
 }
 
 function store(){try{localStorage.setItem("pcbuilds",JSON.stringify(builds))}catch(e){$("msg").textContent="Saving isn't available here; builds last until you close the page."}}
@@ -284,7 +367,7 @@ $("copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(text);$("msg").textContent="Copied."}
   catch(e){$("msg").innerHTML="Select and copy:<textarea></textarea>";$("msg").querySelector("textarea").value=text}
 };
-$("auto").onclick=$("pc").onchange=$("pg").onchange=suggest;
+$("auto").onclick=$("use").onchange=$("pc").onchange=$("pg").onchange=suggest;
 $("clear").onclick=()=>{sel={};brand={};$("tip").textContent="";render()};
 $("budget").oninput=$("res").onchange=()=>{$("tip").textContent="";render()};
 $("budget").onchange=suggest;
