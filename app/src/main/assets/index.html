@@ -46,13 +46,14 @@ button.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0
 .check{display:flex;gap:7px;align-items:center;margin-bottom:8px;color:var(--mute)}.check input{width:auto}
 .logo{display:block;width:140px;margin-bottom:10px}
 .money{display:flex;align-items:center;gap:4px;font-family:var(--mono);color:var(--acc)}.money input{min-width:0}
+summary{cursor:pointer;font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);padding:16px 0 8px}optgroup{color:var(--acc);background:#0a111b}option{color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
 <img class="logo" src="data:image/png;base64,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" alt="TGE logo">
-<div class="eyebrow">Configure · Check · Build · v1.1-beta</div>
+<div class="eyebrow">Configure · Check · Build · v1.2-beta</div>
 <h1>TGE Computer Builder</h1>
 <p class="sub">New to PC building? Start with a ready-made build below, then change any part. Compatibility is checked as you go. Prices are rough US estimates as of Dec 31, 2026, so type over any price with the one you find.</p>
 </header>
@@ -72,7 +73,7 @@ button.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0
   <button id="clear">Clear</button>
 </div>
 <div class="grid">
-  <div class="card" id="parts"><label class="check"><input type="checkbox" id="tips" checked> Show beginner tips</label></div>
+  <div class="card" id="parts"><label class="check"><input type="checkbox" id="tips" checked> Show beginner tips</label><small>Lists run from oldest to newest. "iGPU" means built-in graphics. Years are approximate.</small></div>
   <div>
     <div class="card"><h2>Build preview</h2><div id="preview"></div><small>A drawing of your choices, not a product photo. Sizes are approximate.</small></div>
     <div class="card"><div class="total" id="total"></div><div id="left"></div><div class="progress" id="progress"></div><small id="count"></small><br><small id="tip"></small></div>
@@ -123,7 +124,74 @@ cpu:[
 {n:"Intel Core i5-12400F",p:120,s:"LGA1700",w:117,sc:2.5,box:1},
 {n:"Intel Core i5-14600K",p:220,s:"LGA1700",w:181,sc:6,g:1},
 {n:"Intel Core i9-14900K",p:430,s:"LGA1700",w:253,sc:7,g:1},
-{n:"Intel Core Ultra 5 245K",p:220,s:"LGA1851",w:159,sc:4.5,g:1}],
+{n:"Intel Core Ultra 5 245K",p:220,s:"LGA1851",w:159,sc:4.5,g:1},
+{n:"Intel Pentium 133",p:25,s:"Socket 7",w:11,gen:"Intel Pentium (1993)",used:1,w11no:1},
+{n:"Intel Pentium MMX 233",p:30,s:"Socket 7",w:17,gen:"Intel Pentium (1993)",used:1,box:1,w11no:1},
+{n:"Intel Pentium II 450",p:25,s:"Slot 1",w:27,gen:"Intel Pentium II (1997)",used:1,box:1,w11no:1},
+{n:"Intel Pentium III 1GHz",p:30,s:"Socket 370",w:30,gen:"Intel Pentium III (1999)",used:1,box:1,w11no:1},
+{n:"Intel Pentium 4 1.7GHz",p:20,s:"Socket 423",w:64,gen:"Intel Pentium 4 Willamette (2000)",used:1,box:1,w11no:1},
+{n:"Intel Pentium 4 3.0GHz",p:20,s:"Socket 478",w:82,gen:"Intel Pentium 4 Northwood (2002)",used:1,box:1,w11no:1},
+{n:"Intel Pentium D 940",p:10,s:"LGA775",w:130,gen:"Intel Pentium D and Core 2 (2005)",used:1,box:1,w11no:1},
+{n:"Intel Core 2 Duo E8400",p:10,s:"LGA775",w:65,gen:"Intel Pentium D and Core 2 (2005)",used:1,box:1,w11no:1},
+{n:"Intel Core 2 Quad Q6600",p:20,s:"LGA775",w:105,gen:"Intel Pentium D and Core 2 (2005)",used:1,box:1,w11no:1},
+{n:"Intel Core i7-920",p:20,s:"LGA1366",w:130,gen:"Intel Core 1st gen (2008)",used:1,box:1,w11no:1},
+{n:"Intel Core i5-750",p:15,s:"LGA1156",w:95,gen:"Intel Core 1st gen mainstream (2009)",used:1,box:1,w11no:1},
+{n:"Intel Core i3-540",p:10,s:"LGA1156",w:73,gen:"Intel Core 1st gen mainstream (2009)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-2500K",p:30,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-2600K",p:45,s:"LGA1155",w:95,gen:"Intel Core 2nd gen (2011)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-3570K",p:35,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-3770K",p:60,s:"LGA1155",w:77,gen:"Intel Core 3rd gen (2012)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-4690K",p:40,s:"LGA1150",w:88,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i7-4790K",p:70,s:"LGA1150",w:88,gen:"Intel Core 4th gen (2013)",used:1,g:1,box:1,w11no:1},
+{n:"Intel Core i5-6600K",p:45,s:"LGA1151",w:91,gen:"Intel Core 6th gen (2015)",used:1,g:1,w11no:1},
+{n:"Intel Core i7-6700K",p:80,s:"LGA1151",w:91,gen:"Intel Core 6th gen (2015)",used:1,g:1,w11no:1},
+{n:"Intel Core i5-7600K",p:55,s:"LGA1151",w:91,gen:"Intel Core 7th gen (2017)",used:1,g:1,w11no:1},
+{n:"Intel Core i7-7700K",p:90,s:"LGA1151",w:91,gen:"Intel Core 7th gen (2017)",used:1,g:1,w11no:1},
+{n:"Intel Core i3-8100",p:35,s:"LGA1151 (300-series)",w:65,gen:"Intel Core 8th gen (2017)",used:1,g:1,box:1},
+{n:"Intel Core i7-8700K",p:110,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 8th gen (2017)",used:1,g:1},
+{n:"Intel Core i5-9600K",p:80,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 9th gen (2018)",used:1,g:1},
+{n:"Intel Core i9-9900K",p:150,s:"LGA1151 (300-series)",w:95,gen:"Intel Core 9th gen (2018)",used:1,g:1},
+{n:"Intel Core i5-10400",p:70,s:"LGA1200",w:134,gen:"Intel Core 10th gen (2020)",used:1,g:1,box:1},
+{n:"Intel Core i9-10900K",p:180,s:"LGA1200",w:250,gen:"Intel Core 10th gen (2020)",used:1,g:1},
+{n:"Intel Core i5-11400",p:80,s:"LGA1200",w:154,gen:"Intel Core 11th gen (2021)",used:1,g:1,box:1},
+{n:"Intel Core i9-11900K",p:190,s:"LGA1200",w:251,gen:"Intel Core 11th gen (2021)",used:1,g:1},
+{n:"Intel Core i5-12600K",p:140,s:"LGA1700",w:150,gen:"Intel Core 12th gen (2021)",used:1,g:1},
+{n:"Intel Core i9-12900K",p:230,s:"LGA1700",w:241,gen:"Intel Core 12th gen (2021)",used:1,g:1},
+{n:"Intel Core i5-13600K",p:190,s:"LGA1700",w:181,gen:"Intel Core 13th gen (2022)",used:1,g:1},
+{n:"Intel Core i9-13900K",p:300,s:"LGA1700",w:253,gen:"Intel Core 13th gen (2022)",used:1,g:1},
+{n:"AMD K5 PR133",p:25,s:"Socket 7",w:16,gen:"AMD K5 and K6 (1996)",used:1,w11no:1},
+{n:"AMD K6-2 450",p:25,s:"Socket 7",w:28,gen:"AMD K5 and K6 (1996)",used:1,w11no:1},
+{n:"AMD Athlon 700 (Slot A)",p:35,s:"Slot A",w:50,gen:"AMD Athlon (1999)",used:1,box:1,w11no:1},
+{n:"AMD Athlon XP 3200+",p:30,s:"Socket A",w:77,gen:"AMD Athlon XP (2001)",used:1,box:1,w11no:1},
+{n:"AMD Athlon 64 3200+ (754)",p:15,s:"Socket 754",w:89,gen:"AMD Athlon 64 (2003)",used:1,box:1,w11no:1},
+{n:"AMD Athlon 64 X2 4800+ (939)",p:25,s:"Socket 939",w:110,gen:"AMD Athlon 64 X2 (2004)",used:1,box:1,w11no:1},
+{n:"AMD Athlon 64 X2 6000+",p:15,s:"AM2+",w:125,gen:"AMD Athlon 64 AM2 and Phenom (2006)",used:1,box:1,w11no:1},
+{n:"AMD Phenom X4 9950",p:25,s:"AM2+",w:140,gen:"AMD Athlon 64 AM2 and Phenom (2006)",used:1,box:1,w11no:1},
+{n:"AMD Phenom II X4 965",p:25,s:"AM3",w:125,gen:"AMD Phenom II (2009)",used:1,box:1,w11no:1},
+{n:"AMD Phenom II X6 1090T",p:45,s:"AM3",w:125,gen:"AMD Phenom II (2009)",used:1,box:1,w11no:1},
+{n:"AMD FX-6300",p:25,s:"AM3+",w:95,gen:"AMD FX (2011)",used:1,box:1,w11no:1},
+{n:"AMD FX-8350",p:40,s:"AM3+",w:125,gen:"AMD FX (2011)",used:1,box:1,w11no:1},
+{n:"AMD FX-9590",p:80,s:"AM3+",w:220,gen:"AMD FX (2011)",used:1,w11no:1},
+{n:"AMD A8-3870K APU",p:25,s:"FM1",w:100,gen:"AMD A-series APU Llano (2011)",used:1,g:1,box:1,w11no:1},
+{n:"AMD A10-5800K APU",p:25,s:"FM2+",w:100,gen:"AMD A-series APU Trinity and Richland (2012)",used:1,g:1,box:1,w11no:1},
+{n:"AMD A10-6800K APU",p:30,s:"FM2+",w:100,gen:"AMD A-series APU Trinity and Richland (2012)",used:1,g:1,box:1,w11no:1},
+{n:"AMD A10-7850K APU",p:35,s:"FM2+",w:95,gen:"AMD A-series APU Kaveri (2014)",used:1,g:1,box:1,w11no:1},
+{n:"AMD A12-9800 APU",p:35,s:"AM4",w:65,gen:"AMD A-series APU Bristol Ridge (2016)",used:1,g:1,box:1,w11no:1},
+{n:"AMD Ryzen 5 1600",p:55,s:"AM4",w:88,gen:"AMD Ryzen 1000 (2017)",used:1,box:1,w11no:1},
+{n:"AMD Ryzen 7 1800X",p:80,s:"AM4",w:128,gen:"AMD Ryzen 1000 (2017)",used:1,w11no:1},
+{n:"AMD Ryzen 7 2700X",p:80,s:"AM4",w:142,gen:"AMD Ryzen 2000 and APU (2018)",used:1,box:1},
+{n:"AMD Ryzen 3 2200G APU",p:45,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1},
+{n:"AMD Ryzen 5 2400G APU",p:60,s:"AM4",w:88,gen:"AMD Ryzen 2000 and APU (2018)",used:1,g:1,box:1},
+{n:"AMD Ryzen 5 3600",p:65,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 9 3900X",p:170,s:"AM4",w:142,gen:"AMD Ryzen 3000 and APU (2019)",used:1,box:1},
+{n:"AMD Ryzen 5 3400G APU",p:75,s:"AM4",w:88,gen:"AMD Ryzen 3000 and APU (2019)",used:1,g:1,box:1},
+{n:"AMD Ryzen 5 4600G APU",p:85,s:"AM4",w:88,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 7 4700G APU",p:130,s:"AM4",w:88,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 7 5700X",p:140,s:"AM4",w:88,gen:"AMD Ryzen 5000 and APU (2020)",used:1},
+{n:"AMD Ryzen 9 5950X",p:300,s:"AM4",w:142,gen:"AMD Ryzen 5000 and APU (2020)",used:1},
+{n:"AMD Ryzen 7 5700G APU",p:150,s:"AM4",w:88,gen:"AMD Ryzen 5000 and APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 7 8700G APU",p:280,s:"AM5",w:88,g:1,box:1,sc:4.5,br:1},
+{n:"AMD Ryzen 5 8500G APU",p:150,s:"AM5",w:88,g:1,box:1,sc:3,br:1}],
 cooler:[
 {n:"Thermalright Peerless Assassin 120 SE",p:38,h:155,c:220,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Low-profile Noctua NH-L9 series",p:55,h:37,c:95,s:"AM4 AM5 LGA1700 LGA1851"},
@@ -138,7 +206,14 @@ cooler:[
 {n:"Noctua NH-U14S DX-4710 (Xeon)",p:150,h:165,c:350,s:"LGA4710",biz:1},
 {n:"Arctic Freezer 36",p:30,h:159,c:200,s:"AM4 AM5 LGA1700 LGA1851",br:1},
 {n:"NZXT Kraken 240 AIO",p:140,h:55,c:280,s:"AM4 AM5 LGA1700 LGA1851",r:240,br:1},
-{n:"Lian Li Galahad II 360 AIO",p:170,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360,br:1}],
+{n:"Lian Li Galahad II 360 AIO",p:170,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360,br:1},
+{n:"Original stock cooler (older sockets)",p:5,h:60,c:130,s:"Socket 7|Slot 1|Socket 370|Socket 423|Socket 478|Slot A|Socket A|Socket 754|Socket 939|LGA775|LGA1366|LGA1156|LGA1155|LGA1150|LGA1151|LGA1151 (300-series)|LGA1200|AM2+|AM3|AM3+|FM1|FM2+|AM4",gen:"Stock coolers (1993)",used:1,br:1,stock:1},
+{n:"Zalman CNPS7000B",p:20,h:62,c:110,s:"Socket 478|Socket 754|Socket 939|LGA775",gen:"Early tower era (2003)",used:1,br:1},
+{n:"Thermalright Ultra-120 Extreme",p:35,h:160,c:200,s:"LGA775|LGA1366|AM2+|AM3",gen:"Heatpipe towers (2007)",used:1,br:1},
+{n:"Noctua NH-D14",p:50,h:160,c:250,s:"Socket 754|Socket 939|Socket 478|LGA775|LGA1366|LGA1156|LGA1155|LGA1150|LGA1151|LGA1151 (300-series)|LGA1200|AM2+|AM3|AM3+|FM1|FM2+|AM4",gen:"Dual towers (2009)",used:1,br:1},
+{n:"Corsair H50 AIO",p:30,h:55,c:150,s:"LGA775|LGA1366|LGA1156|LGA1155|AM2+|AM3",gen:"First AIOs (2009)",used:1,br:1,r:120},
+{n:"Cooler Master Hyper 212 EVO",p:20,h:159,c:180,s:"Socket 754|Socket 939|Socket 478|LGA775|LGA1366|LGA1156|LGA1155|LGA1150|LGA1151|LGA1151 (300-series)|LGA1200|AM2+|AM3|AM3+|FM1|FM2+|AM4",gen:"Budget towers (2012)",used:1,br:1},
+{n:"NZXT Kraken X61 AIO",p:50,h:55,c:300,s:"LGA1150|LGA1151|LGA1151 (300-series)|LGA1200|AM3+|FM2+|AM4",gen:"280mm AIOs (2014)",used:1,br:1,r:280}],
 mobo:[
 {n:"B550 ATX (AM4, DDR4)",p:110,s:"AM4",m:"DDR4",f:"ATX"},
 {n:"B760 mATX (LGA1700, DDR4)",p:110,s:"LGA1700",m:"DDR4",f:"mATX"},
@@ -169,7 +244,29 @@ mobo:[
 {n:"Gigabyte B650M DS3H",p:130,s:"AM5",m:"DDR5",f:"mATX",br:1},
 {n:"MSI PRO B760M-A WiFi",p:150,s:"LGA1700",m:"DDR4",f:"mATX",br:1},
 {n:"Gigabyte Z890 AORUS Elite WiFi7",p:290,s:"LGA1851",m:"DDR5",f:"ATX",br:1},
-{n:"ASRock B550M Pro4",p:100,s:"AM4",m:"DDR4",f:"mATX",br:1}],
+{n:"ASRock B550M Pro4",p:100,s:"AM4",m:"DDR4",f:"mATX",br:1},
+{n:"Intel 430TX board (Socket 7)",p:50,s:"Socket 7",m:"EDO",f:"AT",gen:"Socket 7 (1993)",used:1,br:1},
+{n:"ASUS P2B (Slot 1)",p:45,s:"Slot 1",m:"SDRAM",f:"ATX",gen:"Slot 1 (1998)",used:1,br:1,agpb:1},
+{n:"ASUS CUSL2 (Socket 370)",p:45,s:"Socket 370",m:"SDRAM",f:"ATX",gen:"Socket 370 (2000)",used:1,br:1,agpb:1},
+{n:"Intel D850GB (Socket 423)",p:45,s:"Socket 423",m:"RDRAM",f:"ATX",gen:"Socket 423 (2000)",used:1,br:1,agpb:1},
+{n:"ASUS P4P800 (Socket 478)",p:45,s:"Socket 478",m:"DDR",f:"ATX",gen:"Socket 478 (2003)",used:1,br:1,agpb:1},
+{n:"ASUS P5Q (LGA775)",p:45,s:"LGA775",m:"DDR2",f:"ATX",gen:"LGA775 (2008)",used:1,br:1},
+{n:"Gigabyte X58 board (LGA1366)",p:90,s:"LGA1366",m:"DDR3",f:"ATX",gen:"LGA1366 (2008)",used:1,br:1},
+{n:"Gigabyte P55 board (LGA1156)",p:50,s:"LGA1156",m:"DDR3",f:"ATX",gen:"LGA1156 (2009)",used:1,br:1},
+{n:"ASUS P8Z77-V (LGA1155)",p:80,s:"LGA1155",m:"DDR3",f:"ATX",gen:"LGA1155 (2012)",used:1,br:1},
+{n:"MSI Z97 board (LGA1150)",p:75,s:"LGA1150",m:"DDR3",f:"ATX",gen:"LGA1150 (2014)",used:1,br:1},
+{n:"ASUS Z270 board (LGA1151)",p:80,s:"LGA1151",m:"DDR4",f:"ATX",gen:"LGA1151 (2017)",used:1,br:1},
+{n:"Gigabyte Z390 board (LGA1151 300-series)",p:100,s:"LGA1151 (300-series)",m:"DDR4",f:"ATX",gen:"LGA1151 (300-series) (2018)",used:1,br:1},
+{n:"MSI Z590 board (LGA1200)",p:110,s:"LGA1200",m:"DDR4",f:"ATX",gen:"LGA1200 (2021)",used:1,br:1},
+{n:"ASUS K7M (Slot A)",p:60,s:"Slot A",m:"SDRAM",f:"ATX",gen:"Slot A (1999)",used:1,br:1,agpb:1},
+{n:"ASUS A7N8X (Socket A)",p:55,s:"Socket A",m:"DDR",f:"ATX",gen:"Socket A (2002)",used:1,br:1,agpb:1},
+{n:"ASUS K8V (Socket 754)",p:40,s:"Socket 754",m:"DDR",f:"ATX",gen:"Socket 754 (2003)",used:1,br:1,agpb:1},
+{n:"ASUS A8N-SLI (Socket 939)",p:55,s:"Socket 939",m:"DDR",f:"ATX",gen:"Socket 939 (2004)",used:1,br:1},
+{n:"Gigabyte 780G board (AM2+)",p:40,s:"AM2+",m:"DDR2",f:"mATX",gen:"AM2+ (2008)",used:1,br:1},
+{n:"ASUS M4A89 board (AM3)",p:55,s:"AM3",m:"DDR3",f:"ATX",gen:"AM3 (2010)",used:1,br:1},
+{n:"Gigabyte 990FXA (AM3+)",p:75,s:"AM3+",m:"DDR3",f:"ATX",gen:"AM3+ (2012)",used:1,br:1},
+{n:"ASRock A75 board (FM1)",p:40,s:"FM1",m:"DDR3",f:"mATX",gen:"FM1 (2011)",used:1,br:1},
+{n:"Gigabyte A88X board (FM2+)",p:50,s:"FM2+",m:"DDR3",f:"mATX",gen:"FM2+ (2014)",used:1,br:1}],
 ram:[
 {n:"16GB (2x8) DDR4-3200",p:130,m:"DDR4",gb:16},
 {n:"32GB (2x16) DDR4-3600",p:240,m:"DDR4",gb:32},
@@ -186,7 +283,15 @@ ram:[
 {n:"TeamGroup T-Force Delta RGB 32GB DDR5-6000",p:500,m:"DDR5",gb:32,br:1},
 {n:"Corsair Vengeance LPX 32GB DDR4-3200",p:250,m:"DDR4",gb:32,br:1},
 {n:"Kingston Server Premier 64GB ECC RDIMM",p:2200,m:"RDIMM",gb:64,biz:1,br:1},
-{n:"Micron 128GB ECC RDIMM kit",p:4300,m:"RDIMM",gb:128,biz:1,br:1}],
+{n:"Micron 128GB ECC RDIMM kit",p:4300,m:"RDIMM",gb:128,biz:1,br:1},
+{n:"64MB EDO SIMM pair",p:15,m:"EDO",gb:0.064,gen:"EDO (1993)",used:1,br:1},
+{n:"512MB (2x256MB) PC133 SDRAM",p:20,m:"SDRAM",gb:0.5,gen:"SDRAM (1997)",used:1,br:1},
+{n:"512MB (2x256MB) RDRAM",p:35,m:"RDRAM",gb:0.5,gen:"RDRAM (2000)",used:1,br:1},
+{n:"2GB (2x1GB) DDR-400",p:20,m:"DDR",gb:2,gen:"DDR (2001)",used:1,br:1},
+{n:"4GB (2x2GB) DDR2-800",p:15,m:"DDR2",gb:4,gen:"DDR2 (2004)",used:1,br:1},
+{n:"8GB (2x4GB) DDR3-1600",p:20,m:"DDR3",gb:8,gen:"DDR3 (2008)",used:1,br:1},
+{n:"16GB (2x8GB) DDR3-1600",p:35,m:"DDR3",gb:16,gen:"DDR3 (2008)",used:1,br:1},
+{n:"16GB (2x8GB) DDR4-2400 (used)",p:75,m:"DDR4",gb:16,gen:"DDR4 (2015)",used:1,br:1}],
 gpu:[
 {n:"Intel Arc B580 12GB",p:310,w:190,l:272,t:1},
 {n:"GeForce RTX 5060 8GB",p:460,w:145,l:245,t:2},
@@ -305,7 +410,13 @@ storage:[
 {n:"WD Blue SN5000 1TB",p:160,br:1},
 {n:"Kingston NV3 1TB",p:140,br:1},
 {n:"Samsung 870 EVO 1TB SATA SSD",p:140,br:1},
-{n:"Samsung 9100 PRO 2TB (PCIe 5.0)",p:480,br:1}],
+{n:"Samsung 9100 PRO 2TB (PCIe 5.0)",p:480,br:1},
+{n:"Intel X25-M 80GB (SATA II)",p:20,gen:"SATA II SSDs (2008)",used:1,br:1,sata:1},
+{n:"OCZ RevoDrive 120GB (PCIe card)",p:30,gen:"Early PCIe SSDs (2010)",used:1,br:1,addin:1},
+{n:"Samsung 840 EVO 250GB (SATA III)",p:25,gen:"SATA III SSDs (2013)",used:1,br:1,sata:1},
+{n:"Samsung 950 PRO 512GB (PCIe 3.0)",p:45,gen:"NVMe PCIe 3.0 (2015)",used:1,br:1,nvme:1},
+{n:"Samsung 970 EVO Plus 1TB (PCIe 3.0)",p:90,gen:"NVMe PCIe 3.0 (2015)",used:1,br:1,nvme:1},
+{n:"Samsung 980 PRO 1TB (PCIe 4.0)",p:130,gen:"NVMe PCIe 4.0 (2019)",used:1,br:1,nvme:1}],
 psu:[
 {n:"550W 80+ Bronze",p:60,w:550},
 {n:"650W 80+ Gold",p:85,w:650},
@@ -324,7 +435,13 @@ psu:[
 {n:"Thermaltake Toughpower GF A3 850W",p:115,w:850,atx3:1,br:1},
 {n:"EVGA SuperNOVA 750 G7",p:120,w:750,br:1},
 {n:"Corsair SF850 SFX (small form factor)",p:180,w:850,atx3:1,sfx:1,br:1},
-{n:"Seasonic PRIME TX-1300",p:420,w:1300,atx3:1,br:1}],
+{n:"Seasonic PRIME TX-1300",p:420,w:1300,atx3:1,br:1},
+{n:"AT power supply 250W",p:20,w:250,gen:"AT (1984)",used:1,br:1,at:1},
+{n:"ATX 1.x 300W",p:20,w:300,gen:"ATX 1.x (1996)",used:1,br:1,aged:1},
+{n:"ATX12V 2.0 450W",p:20,w:450,gen:"ATX12V 2.0 (2003)",used:1,br:1,aged:1},
+{n:"ATX12V 2.3 650W",p:35,w:650,gen:"ATX12V 2.3 (2007)",used:1,br:1,aged:1},
+{n:"ATX12V 2.4 750W",p:55,w:750,gen:"ATX12V 2.4 (2013)",used:1,br:1,aged:1},
+{n:"ATX 3.0 850W",p:95,w:850,gen:"ATX 3.0 (2022)",used:1,br:1,atx3:1}],
 case:[
 {n:"Mini-ITX compact",p:130,f:"ITX",l:320,h:70,r:240},
 {n:"mATX tower",p:75,f:"mATX ITX",l:330,h:160,r:240},
@@ -342,7 +459,13 @@ case:[
 {n:"Phanteks Eclipse G360A",p:110,f:"ATX mATX ITX",l:400,h:162,r:360,br:1},
 {n:"be quiet! Pure Base 500DX",p:115,f:"ATX mATX ITX",l:369,h:190,r:360,br:1},
 {n:"Cooler Master NR200P (Mini-ITX)",p:130,f:"ITX",l:330,h:155,r:280,br:1},
-{n:"Antec Flux Pro",p:180,f:"ATX mATX ITX",l:455,h:190,r:420,br:1}],
+{n:"Antec Flux Pro",p:180,f:"ATX mATX ITX",l:455,h:190,r:420,br:1},
+{n:"Beige AT tower",p:30,f:"AT",l:280,h:120,r:0,gen:"AT era (1984)",used:1,br:1},
+{n:"Beige ATX mid-tower",p:25,f:"ATX mATX",l:280,h:130,r:0,gen:"Beige ATX (1996)",used:1,br:1},
+{n:"Antec Nine Hundred",p:40,f:"ATX mATX ITX",l:300,h:150,r:120,gen:"Gamer towers (2006)",used:1,br:1},
+{n:"Cooler Master HAF 932",p:60,f:"E-ATX ATX mATX ITX",l:380,h:175,r:360,gen:"Airflow towers (2008)",used:1,br:1},
+{n:"Fractal Design Define R4",p:50,f:"ATX mATX ITX",l:295,h:170,r:280,gen:"Quiet cases (2012)",used:1,br:1},
+{n:"Corsair Crystal 570X",p:90,f:"ATX mATX ITX",l:370,h:170,r:360,gen:"Tempered glass (2016)",used:1,br:1}],
 mic:[{n:"USB microphone",p:60},{n:"HyperX QuadCast 2",p:150,br:1},{n:"Elgato Wave:3",p:150,br:1},{n:"Shure MV7+",p:280,br:1}],
 pad:[{n:"Mouse pad",p:10},{n:"Extended desk mat",p:25},{n:"SteelSeries QcK",p:15,br:1}],
 pad2:[{n:"Xbox wireless controller",p:65,br:1},{n:"Sony DualSense controller",p:75,br:1},{n:"8BitDo Ultimate 2",p:60,br:1}],
@@ -410,11 +533,21 @@ psu:["EVGA","Corsair","Seasonic","be quiet!","MSI","Thermaltake","Cooler Master"
 case:["Corsair","NZXT","Fractal Design","Lian Li","Cooler Master","Phanteks","be quiet!","Montech","HYTE","Thermaltake"]};
 const GPUBR={NVIDIA:["NVIDIA Founders Edition","ASUS","MSI","Gigabyte","Zotac","PNY","Palit","Gainward","Inno3D","Galax","Colorful"],
 AMD:["Sapphire","PowerColor","XFX","ASUS","Gigabyte","ASRock","Acer"],Intel:["Intel","ASRock","Sparkle","Acer","Gunnir"]};
-const chip=x=>x.c||/GeForce|RTX PRO/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel";
+const chip=x=>x.c||(/GeForce|RTX PRO/.test(x.n)?"NVIDIA":/Radeon/.test(x.n)?"AMD":"Intel");
 const maker=x=>/^Intel/.test(x.n)?"Intel":"AMD";
 const brands=k=>{const x=part(k);if(!x||x.br)return[];if(k=="gpu"&&x.used)return x.biz?[chip(x),"PNY","Dell","HP"]:[...new Set([...GPUBR[chip(x)],...(x.c=="NVIDIA"?["EVGA"]:x.c=="AMD"?["HIS"]:[])])];if(k=="gpu"&&x.biz)return chip(x)=="NVIDIA"?["NVIDIA","PNY","Leadtek"]:chip(x)=="AMD"?["AMD"]:["Intel","ASRock","Sparkle","Maxsun"];if(k=="gpu")return GPUBR[chip(x)];if(k=="storage"&&/Samsung/.test(x.n))return[];return BR[k]||[]};
 let brand={};
 const label=k=>(brand[k]?brand[k]+" ":"")+part(k).n;
+const YEARS=[[2005,/SteelSeries QcK/],[2012,/NH-L9|Logitech MK270|Logitech C920/],[2014,/Corsair K70/],[2015,/Edifier R1280T/],[2018,/AX1600i/],[2019,/Focus GX|PRIME TX-1300|Apex Pro|Cooler Master Hyper 212$/],[2020,/4000D|Define 7 XL|Pure Base 500DX|NR200P|Aerox 3|BlackShark V2|Evolve2 65|Z407|Wave:3|Xbox wireless|DualSense|B550|A520/],[2021,/AK620|KC3000|FireCuda 530|870 EVO|RM850x|O11 Dynamic EVO|Y60|G360A|Pebble V3|Kiyo Pro/],[2022,/Ryzen 5 5600$|5800X3D|Ryzen 5 5500|12100F|12400F|7700X|7900X|Peerless Assassin|990 PRO|SN850X|P41|Micron 7450|D7-P5520|SuperNOVA 750 G7|H5 Flow|Fractal Design North|AIR 903|B650|H610|Z790|G502 X|DeathAdder V3|MX Master 3S|K8 Pro|Arctis Nova 7/],[2023,/7500F|7800X3D|Ryzen 5 7600$|14700K|14600K|14900K|Dark Rock Pro 5|Kraken 240|Galahad II|NH-U14S|Pure Power 12|MAG A850GL|MWE Bronze|B760|TRX50|BlackWidow V4|Cloud III|Pro X 2|Archer BE550/],[2024,/14400F|9600X|7600X3D|9800X3D|5600GT|8600G|8700G|8500G|285K|245K$|9700X|9900X$|14500|NH-D15 G2|Freezer III|Freezer 36|990 EVO Plus|SN5000|NV3|Toughpower GF A3|SF850|Flux Pro|X870E|Z890|Facecam MK.2|QuadCast 2|MV7/],[2025,/9950X3D|9900X3D|Ultra 5 245 |Threadripper 99|EPYC|9100 PRO|B850|B860|Q870|Ultimate 2/],[2026,/250K Plus|270K Plus|9850X3D|Xeon 6|W890/]];
+const GPUGEN=[[/RTX 50/,"GeForce RTX 50",2025],[/RX 9060/,"Radeon RX 9000",2025],[/RX 90/,"Radeon RX 9000",2025],[/Arc Pro B/,"Arc Pro B",2025],[/Arc B/,"Arc B, Battlemage",2024],[/W7900/,"Radeon PRO W7000",2023],[/Blackwell/,"RTX PRO Blackwell",2025]];
+// Dropdown group for a part: older generations first, then parts on sale now by release year.
+function era(k,x){
+  if(k=="gpu"){const [,gen,y]=x.used?[0,x.gen,+(x.gen.match(/\((\d{4})\)/)?.[1]??x.gen.match(/\d{4}/)[0])]:GPUGEN.find(g=>g[0].test(x.n))||[0,"Other",2025];
+    return {y,label:`${chip(x)}${x.biz?" business":""}: ${x.used?gen:`${gen} (${y})`}${x.used?" - used":""}`,lead:chip(x)+(x.biz?"2":"1")}}
+  if(x.used){const y=+(x.gen.match(/\((\d{4})\)/)?.[1]??x.gen.match(/\d{4}/)[0]);return {y,label:`${/^\d/.test(x.gen)?x.gen:x.gen} - used`,lead:""}}
+  const y=YEARS.find(r=>r[1].test(x.n))?.[0];
+  return y?{y,label:`${y} - new`,lead:""}:{y:9999,label:"General options (2026)",lead:""};
+}
 const $=id=>document.getElementById(id);
 let sel={},price={},builds=[];
 try{builds=JSON.parse(localStorage.getItem("pcbuilds"))||[]}catch(e){}
@@ -424,22 +557,22 @@ const money=n=>"$"+Math.round(n).toLocaleString("en-US");
 const draw=()=>(part("cpu")?part("cpu").w:0)+(part("gpu")?part("gpu").w:0)+80;
 const need=()=>Math.ceil(draw()*1.35/50)*50;
 
+let extraBox;
 for(const k in P){
   const r=document.createElement("div");r.className="row";
   r.innerHTML=`<label for="s-${k}">${L[k]}${HINT[k]?`<small>${HINT[k]}</small>`:""}</label><div><select id="s-${k}"></select><select id="b-${k}" aria-label="${L[k]} brand" hidden></select></div><span class="money">$<input id="p-${k}" type="number" min="0" aria-label="${L[k]} price in dollars"></span>`;
-  $("parts").append(r);
+  if(CORE.includes(k))$("parts").append(r);
+  else{if(!extraBox){extraBox=document.createElement("details");extraBox.innerHTML="<summary>Software and accessories (optional)</summary>";$("parts").append(extraBox)}extraBox.append(r)}
   const s=$("s-"+k);
   s.add(new Option(k=="gpu"?"None / integrated":CORE.includes(k)?"Choose…":"None",""));
-  if(k=="mic")$("parts").insertBefore(Object.assign(document.createElement("h2"),{textContent:"Software and accessories (optional)",style:"margin-top:18px"}),r);
+  
   const groups={};
   P[k].map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>{
-    if(k!="gpu")return s.add(new Option(`${x.n} - ${money(price[k+i]??x.p)}`,i));
-    const g=x.used?`${chip(x)}${x.biz?" business":""}: ${x.gen} - used`:`${chip(x)}${x.biz?" business":""}: current, new`;
-    (groups[g]??=[]).push(new Option(`${x.n} - ${money(price[k+i]??x.p)}`,i));
+    const e=era(k,x),name=x.n.replace(" (built-in graphics)","");
+    (groups[e.label]??={...e,items:[]}).items.push(new Option(`${name}${k=="cpu"&&x.g?" · iGPU":""} - ${money(price[k+i]??x.p)}`,i));
   });
-  const year=g=>+(g.match(/\((\d{4})\)/)?.[1]||2099);
-  Object.keys(groups).sort((a,b)=>a.split(":")[0].localeCompare(b.split(":")[0])||year(b)-year(a)).forEach(g=>{
-    const og=document.createElement("optgroup");og.label=g;og.append(...groups[g]);s.append(og);
+  Object.values(groups).sort((a,b)=>a.lead.localeCompare(b.lead)||a.y-b.y||a.label.localeCompare(b.label)).forEach(g=>{
+    const og=document.createElement("optgroup");og.label=g.label;og.append(...g.items);s.append(og);
   });
   $("b-"+k).onchange=e=>{brand[k]=e.target.value;render()};
   s.onchange=()=>{sel[k]=s.value===""?null:+s.value;render()};
@@ -454,7 +587,19 @@ function checks(){
   if(c&&co&&co.stock&&!c.box)bad("This CPU doesn't come with a cooler");
   else if(c&&co){if(!co.s.includes(c.s))bad("Cooler doesn't mount on this socket");else if(co.c<c.w)warn(`Cooler is rated about ${co.c}W; this CPU can draw ${c.w}W`);else ok("Cooler can handle the CPU")}
   if(m&&cs)cs.f.split(" ").includes(m.f)?ok("Board fits the case"):bad(`${m.f} board won't fit this case`);
-  if(g&&g.agp)bad("This is an AGP-era card; no board here has an AGP slot");
+  if(g&&g.agp&&m&&!m.agpb)bad("This AGP card needs an older board with an AGP slot");
+  if(g&&!g.agp&&m&&m.agpb)bad("This board has AGP and PCI slots, so a PCIe card won't fit");
+  const st0=part("storage");
+  if(m&&st0){const old=/Socket|Slot|LGA775|LGA1366|LGA1156|LGA1155|AM2|AM3|FM/.test(m.s);
+    if(old&&st0.nvme)warn("This board likely has no M.2 slot; an NVMe drive needs an adapter and may not boot");
+    if(old&&st0.br&&/NVMe/.test(st0.n)&&!st0.nvme)warn("This board likely has no M.2 slot; check before buying an NVMe drive");
+    if(/Socket (7|370|423|A)$|Slot/.test(m.s)&&st0.sata)warn("This board predates SATA; you need a SATA adapter")}
+  if(pw&&m){if(pw.at&&m.f!="AT")bad("An AT power supply can't power an ATX board");
+    if(!pw.at&&m.f=="AT")warn("This old AT board needs an AT supply or an ATX adapter")}
+  if(cs&&m&&m.f=="AT"&&!cs.f.includes("AT "))warn("Check that the case holds an AT board");
+  if(pw&&pw.aged)warn("Used power supplies wear out; a new one is safer");
+  if(c&&c.w11no&&/Windows 11/.test(part("os")?.n||""))warn("Windows 11 doesn't officially support this processor");
+  if(c&&c.used)warn("Older processor, used market only. Price is a rough guess");
   if(g&&g.used)warn("Older card, used market only. Price is a rough guess"+(g.old?"; driver updates are limited or ended":""));
   if(g&&cs)g.l<=cs.l?ok("Graphics card fits (check your exact model's length)"):bad(`Card is about ${g.l}mm; case allows ${cs.l}mm`);
   if(co&&cs){if(co.r)co.r<=cs.r?ok("Radiator fits the case"):bad(`${co.r}mm radiator won't fit (case max ${cs.r}mm)`);else co.h<=cs.h?ok("Cooler height fits"):bad(`Cooler is ${co.h}mm tall; case allows ${cs.h}mm`)}
@@ -475,7 +620,7 @@ function checks(){
     if(c.s=="LGA1700"&&/14\d{3}/.test(c.n)&&/B760|Z790|H610/.test(m.n))warn("Update the BIOS: 14th-gen Intel chips may need it, and it includes stability fixes");
     if(c.s=="AM5"&&/9\d{3}/.test(c.n)&&/B650|A620/.test(m.n))warn("This board may need a BIOS update for Ryzen 9000");
     if(c.s=="AM4"&&/X3D/.test(c.n))warn("Update the AM4 board BIOS before fitting an X3D chip");
-    if(/\d{4,5}K\b/.test(c.n)&&!/Z\d90/.test(m.n))warn("K-series CPUs can only be overclocked on a Z-series board")}
+    if(/\d{4,5}K\b/.test(c.n)&&!/[ZXP]\d{2}|Z\d{3}/.test(m.n))warn("K-series CPUs can only be overclocked on a Z-series board")}
   if(g&&pw){if(chip(g)=="NVIDIA"&&g.w>=300&&!g.used&&!(pw.atx3||/ATX 3/.test(pw.n)))warn("Prefer an ATX 3.1 supply with a native 12V-2x6 cable for this card");
     if(g.w>=300&&/Bronze/.test(pw.n))warn("A Gold or better supply is a wiser match for this card")}
   if(g&&cs&&g.l<=cs.l){if(cs.l-g.l<15)warn("Very tight card clearance; measure the exact model");
@@ -508,7 +653,7 @@ function preview(){
   const size=cs?cs.f.startsWith("E-")?[520,540]:cs.f.startsWith("ATX")?[500,500]:cs.f.startsWith("mATX")?[470,470]:[420,460]:[500,500];
   const [W,H]=size;
   box(2,2,W-4,H-4,"#222a33",'stroke="#8793a0" stroke-width="4"');
-  const mw=m?{"E-ATX":300,ATX:270,mATX:250,ITX:190}[m.f]:270,mh=m?{"E-ATX":330,ATX:305,mATX:260,ITX:190}[m.f]:305;
+  const mw=m?{AT:250,"E-ATX":300,ATX:270,mATX:250,ITX:190}[m.f]:270,mh=m?{AT:300,"E-ATX":330,ATX:305,mATX:260,ITX:190}[m.f]:305;
   if(m)box(30,50,mw,mh,"#1f4d45");else ghost(30,50,mw,mh,"");
   if(!m)text(60,70,"Board",12,"#8793a0");
   if(co&&co.r){box(40,10,Math.min(co.r,W-60),30,"#3a434e");for(let i=0;i<co.r/120;i++)fan(100+i*120,25,14);
@@ -567,7 +712,7 @@ function suggest(){
   const budget=(+$("budget").value||0)-extras;
   const pr=(k,i)=>price[k+i]??P[k][i].p;
   const sum=s=>Object.entries(s).reduce((a,[k,i])=>a+(i==null?0:pr(k,i)),0);
-  const cheap=(k,f)=>P[k].map((x,i)=>i).filter(i=>(use=="work"||!P[k][i].biz||use=="office"&&k!="gpu")&&f(P[k][i])).sort((a,b)=>pr(k,a)-pr(k,b))[0];
+  const cheap=(k,f)=>P[k].map((x,i)=>i).filter(i=>!P[k][i].used&&(use=="work"||!P[k][i].biz||use=="office"&&k!="gpu")&&f(P[k][i])).sort((a,b)=>pr(k,a)-pr(k,b))[0];
   const cpuScore=[2,3,5,5.5,7,9,9.5,9.2,1,4,1,6.5,7,7,3.5,5.5,8,6];
   const gw={1080:2,1440:3,2160:4}[res];
   let best=null,low=null;
@@ -577,11 +722,11 @@ function suggest(){
   // Home builds: Regular Use is modest; Productivity favors cores and memory.
   if(home)P.cpu.forEach((c,ci)=>{
     const work=mode=="productivity";
-    if(c.biz||$("pc").value&&maker(c)!=$("pc").value)return;
+    if(c.used||c.biz||$("pc").value&&maker(c)!=$("pc").value)return;
     if(work?c.n.includes("X3D")&&!c.n.includes("9950"):c.p>200||c.n.includes("X3D"))return;
     P.ram.forEach((r,ri)=>[null,...P.gpu.keys()].forEach(gi=>{
       const g=gi==null?null:P.gpu[gi];
-      if(r.biz||r.br||g&&(g.biz||g.used||g.t>(work?4:2))||!g&&!c.g)return;
+      if(r.used||r.biz||r.br||g&&(g.biz||g.used||g.t>(work?4:2))||!g&&!c.g)return;
       if(work?r.gb<16:r.gb>32)return;
       const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
       if(mi==null)return;
@@ -601,10 +746,12 @@ function suggest(){
   });
   if(mode=="office"||mode=="work")P.cpu.forEach((c,ci)=>{
     const office=use=="office";
+    if(c.used)return;
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if(office?!c.g||c.ws||c.p>300||c.w>160||c.n.includes("X3D"):!(c.ws||c.w>=230))return;
     P.ram.forEach((r,ri)=>(office?[null]:[...P.gpu.keys()]).forEach(gi=>{
       const g=gi==null?null:P.gpu[gi];
+      if(r.used)return;
       if(office?r.gb<16||r.gb>32:r.gb<64||!g.biz||g.used||$("pg").value&&chip(g)!=$("pg").value)return;
       const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
       if(mi==null)return;
@@ -623,7 +770,7 @@ function suggest(){
   });
   if(use=="gaming")P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
     const g=gi==null?null:P.gpu[gi];
-    if(c.biz||g&&(g.biz||g.used)||r.biz)return;
+    if(c.used||r.used||c.biz||g&&(g.biz||g.used)||r.biz)return;
     if(ent&&(!g||g.t<5||r.gb<32||!(c.n.includes("X3D")&&c.s=="AM5"||maker(c)=="Intel"&&c.w>=250)))return;
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if($("pg").value&&(!g||chip(g)!=$("pg").value))return;
