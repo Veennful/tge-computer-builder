@@ -107,7 +107,7 @@ cpu:[
 {n:"AMD Ryzen 5 7500F",p:160,s:"AM5",w:88,box:1},
 {n:"AMD Ryzen 7 9700X",p:280,s:"AM5",w:142,g:1},
 {n:"AMD Ryzen 7 7800X3D",p:340,s:"AM5",w:162,g:1},
-{n:"AMD Ryzen 7 5800X3D 10th Anniversary",p:340,s:"AM4",w:142,st:"limited supply"},
+{n:"AMD Ryzen 7 5800X3D 10th Anniversary",p:340,s:"AM4",w:142,yr:2026,st:"limited supply"},
 {n:"Intel Core i5-14500 (vPro)",p:250,s:"LGA1700",w:154,g:1,box:1,biz:1},
 {n:"Intel Core Ultra 5 245 (vPro)",p:280,s:"LGA1851",w:121,g:1,box:1,biz:1},
 {n:"AMD Threadripper 9960X (24-core)",p:1500,s:"sTR5",w:350,biz:1,ws:8},
@@ -192,7 +192,7 @@ cpu:[
 {n:"AMD Ryzen 7 4700G APU",p:130,s:"AM4",w:88,gen:"AMD Ryzen 4000 APU (2020)",used:1,g:1,box:1},
 {n:"AMD Ryzen 7 5700X",p:140,s:"AM4",w:88,gen:"AMD Ryzen 5000 and APU (2020)",used:1},
 {n:"AMD Ryzen 9 5950X",p:300,s:"AM4",w:142,gen:"AMD Ryzen 5000 and APU (2020)",used:1},
-{n:"AMD Ryzen 7 5700G APU",p:150,s:"AM4",w:88,gen:"AMD Ryzen 5000 and APU (2020)",used:1,g:1,box:1},
+{n:"AMD Ryzen 7 5700G APU",p:150,s:"AM4",w:88,gen:"AMD Ryzen 5000 and APU (2020)",used:1,g:1,box:1,dup:1},
 {n:"AMD Ryzen 7 8700G APU",p:280,s:"AM5",w:88,g:1,box:1,sc:4.5,br:1},
 {n:"AMD Ryzen 5 8500G APU",p:150,s:"AM5",w:88,g:1,box:1,sc:3,br:1}],
 cooler:[
@@ -1630,6 +1630,9 @@ P.ups.push(
 
 // Suggestions stick to the tested core list; added parts are chosen by hand.
 for(const k in P)P[k].forEach(x=>{if(x.yr&&!x.res)x.ns=1});
+// Core 1st generation chips that went on sale after the first ones.
+for(const x of P.cpu){if(/Core (i3-5\d\d|i5-(6\d\dK?|750S|760))$/.test(x.n))x.gen="Intel Core 1st gen (2010)";
+  if(/i7-990X$/.test(x.n))x.gen="Intel Core 1st gen (2011)"}
 // "Suggest a build" may also pick newer parts that are easy to buy.
 // Gaming strength for added processors, on the same scale as the original list.
 const SCORES=[[/9950X3D2|9850X3D/,9.5],[/9800X3D|9950X3D|9900X3D|7950X3D/,9],[/7800X3D|7900X3D|7700X3D/,8],[/7600X3D/,7],[/X3D/,6],[/Ryzen 9 9950X$/,7.5],[/Ryzen 9 (9900X|7950X)$/,7],[/Ryzen 9 7900/,6],[/Ryzen 7 (9700|7700)/,5.5],[/Ryzen 5 9600/,5],[/Ryzen 5 (7600|9500F)/,4.5],[/Ryzen 7 8700F/,4.5],[/Ryzen 5 (7500|7400)/,3.5],[/Ryzen 5 8400F/,3],[/Ryzen 5 4500/,1],[/Ryzen 3 4100/,.5],[/Ryzen 9 59/,4],[/Ryzen 7 5[78]/,3],[/Ryzen 5 5[56]/,2],[/Ryzen 3/,1],
@@ -1729,6 +1732,8 @@ const FILTERS={
   case:[["Case size",caseSize]]};
 const flt={};
 const matches=(k,x)=>(FILTERS[k]||[]).every(([n,get])=>!flt[k+n]||String(get(x))==flt[k+n]);
+// does this part belong in the list under the chosen filters?
+function passes(k,i){const x=P[k][i],show=$("avail").value||"all";return !x.dup&&matches(k,x)&&(show=="all"||show==ageOf(era(k,x).y))}
 function filterBar(k){
   const d=document.createElement("div");d.className="flt";
   for(const [n,get,fmt] of FILTERS[k]){
@@ -1744,22 +1749,32 @@ function fill(k){
   const s=$("s-"+k),show=$("avail").value||"all";
   s.innerHTML="";
   s.add(new Option(k=="gpu"?"None / integrated":CORE.includes(k)?"Choose…":"None",""));
-  const groups={};
-  P[k].map((x,i)=>[x,i]).filter(([x,i])=>sel[k]===i||matches(k,x)&&(show=="all"||show==ageOf(era(k,x).y))).sort((a,b)=>k=="cpu"?a[0].n.localeCompare(b[0].n,"en",{numeric:true}):a[0].p-b[0].p).forEach(([x,i])=>{
-    const e=era(k,x),name=x.n.replace(" (built-in graphics)","");
-    const rating=k=="psu"&&x.br&&effOf(x)!="Not rated"?` · ${effOf(x)}`:"";
-    (groups[e.label]??={...e,items:[]}).items.push(new Option(`${name}${k=="cpu"&&x.g?" · iGPU":""}${rating} - ${money(price[k+i]??x.p)}${x.st?` (${x.st})`:""}`,i));
+  const groups={},AGES=["New","General option","Last generation","Used","Old"];
+  const text=(x,i)=>{const rating=k=="psu"&&x.br&&effOf(x)!="Not rated"?` · ${effOf(x)}`:"";
+    return `${x.n.replace(" (built-in graphics)","")}${k=="cpu"&&x.g?" · iGPU":""}${rating} - ${money(price[k+i]??x.p)}${x.st?` (${x.st})`:""}`};
+  P[k].map((x,i)=>[x,i]).filter(([x,i])=>passes(k,i)).sort((a,b)=>k=="cpu"?a[0].n.localeCompare(b[0].n,"en",{numeric:true}):a[0].p-b[0].p).forEach(([x,i])=>{
+    const e=era(k,x),cg=k=="cpu"&&cpuGen(x),age=ageOf(e.y);
+    const g=groups[cg?cg[0]+"|"+age:e.label]??={...e,age,gen:cg?cg[1]:0,name:cg?cg[0]:"",brand:k=="cpu"?maker(x):"",from:e.y,items:[]};
+    g.from=Math.min(g.from,e.y);g.y=Math.max(g.y,e.y);
+    g.items.push(new Option(text(x,i),i));
   });
   const shown=Object.values(groups).reduce((n,g)=>n+g.items.length,0);
   if(FILTERS[k])s.options[0].text+=` (${shown} to choose from)`;
-  Object.values(groups).sort((a,b)=>rank(b)-rank(a)||a.lead.localeCompare(b.lead)||a.label.localeCompare(b.label)).forEach(g=>{
-    const og=document.createElement("optgroup");og.label=g.label;og.append(...g.items);s.append(og);
+  // processors run by age, then brand, then generation; other parts by year
+  Object.values(groups).sort((a,b)=>k=="cpu"?AGES.indexOf(a.age)-AGES.indexOf(b.age)||a.brand.localeCompare(b.brand)||b.gen-a.gen||b.y-a.y
+      :rank(b)-rank(a)||a.lead.localeCompare(b.lead)||a.label.localeCompare(b.label)).forEach(g=>{
+    const og=document.createElement("optgroup");
+    og.label=g.name?`${g.name} (${g.from==g.y?g.y:g.from+"–"+g.y}) - ${g.age}`:g.label;og.append(...g.items);s.append(og);
   });
   if(k=="cooler"){ // popular coolers that suit the chosen processor, listed first
     const c=part("cpu"),picks=P.cooler.map((x,i)=>[x,i]).filter(([x])=>x.pop&&!x.used&&matches(k,x)&&(show=="all"||show==ageOf(era(k,x).y))&&(!c||x.s.includes(c.s)&&x.c>=c.w)).sort((a,b)=>a[0].p-b[0].p).slice(0,6);
     if(picks.length){const og=document.createElement("optgroup");og.label=c?`Recommended for ${c.n}`:"Popular picks";
       og.append(...picks.map(([x,i])=>new Option(`${x.n} - ${money(price[k+i]??x.p)}`,i)));s.insertBefore(og,s.children[1]??null)}
   }
+  const out=sel[k]!=null&&!passes(k,sel[k]);
+  if(out){const og=document.createElement("optgroup");og.label="Your current pick (not in this filter)";
+    og.append(new Option(text(P[k][sel[k]],sel[k]),sel[k]));s.insertBefore(og,s.children[1]??null)}
+  s.dataset.out=out?sel[k]:"";
   s.value=sel[k]??"";
 }
 let extraBox;
@@ -1889,7 +1904,7 @@ function render(){
   let t=0,n=0;
   $("resbox").hidden=$("use").value!="gaming";
   fill("cooler");
-  for(const k in P){$("s-"+k).value=sel[k]??"";if($("s-"+k).value!==String(sel[k]??""))fill(k);const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
+  for(const k in P){const s=$("s-"+k);s.value=sel[k]??"";if(s.value!==String(sel[k]??"")||s.dataset.out!==String(sel[k]!=null&&!passes(k,sel[k])?sel[k]:""))fill(k);const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";
     const bs=$("b-"+k),list_=brands(k);bs.hidden=!list_.length;
     if(!list_.includes(brand[k]))delete brand[k];
     bs.innerHTML='<option value="">Any brand</option>'+list_.map(b=>`<option>${b}</option>`).join("");bs.value=brand[k]||"";
