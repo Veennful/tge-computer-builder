@@ -45,13 +45,14 @@ button.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0
 .bar i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .check{display:flex;gap:7px;align-items:center;margin-bottom:8px;color:var(--mute)}.check input{width:auto}
 .logo{display:block;width:140px;margin-bottom:10px}
+.money{display:flex;align-items:center;gap:4px;font-family:var(--mono);color:var(--acc)}.money input{min-width:0}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
 <img class="logo" src="data:image/png;base64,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" alt="TGE logo">
-<div class="eyebrow">Configure · Check · Build · v1.0-beta</div>
+<div class="eyebrow">Configure · Check · Build · v1.1-beta</div>
 <h1>TGE Computer Builder</h1>
 <p class="sub">New to PC building? Start with a ready-made build below, then change any part. Compatibility is checked as you go. Prices are rough US estimates as of Dec 31, 2026, so type over any price with the one you find.</p>
 </header>
@@ -112,7 +113,17 @@ cpu:[
 {n:"Intel Xeon 638 (16-core)",p:899,s:"LGA4710",w:180,biz:1,ws:6},
 {n:"Intel Xeon 678X (48-core)",p:4700,s:"LGA4710",w:300,biz:1,ws:9.5},
 {n:"AMD EPYC 4345P (business, 8-core)",p:330,s:"AM5",w:88,g:1,biz:1},
-{n:"AMD EPYC 4565P (business, 16-core)",p:600,s:"AM5",w:230,g:1,biz:1}],
+{n:"AMD EPYC 4565P (business, 16-core)",p:600,s:"AM5",w:230,g:1,biz:1},
+{n:"AMD Ryzen 5 5500",p:85,s:"AM4",w:88,sc:1.5,box:1},
+{n:"AMD Ryzen 5 7600",p:180,s:"AM5",w:88,sc:4,g:1,box:1},
+{n:"AMD Ryzen 7 7700X",p:250,s:"AM5",w:142,sc:5,g:1},
+{n:"AMD Ryzen 9 7900X",p:330,s:"AM5",w:230,sc:5.5,g:1},
+{n:"AMD Ryzen 9 9900X",p:360,s:"AM5",w:162,sc:6,g:1},
+{n:"AMD Ryzen 9 9900X3D",p:500,s:"AM5",w:162,sc:8.5,g:1},
+{n:"Intel Core i5-12400F",p:120,s:"LGA1700",w:117,sc:2.5,box:1},
+{n:"Intel Core i5-14600K",p:220,s:"LGA1700",w:181,sc:6,g:1},
+{n:"Intel Core i9-14900K",p:430,s:"LGA1700",w:253,sc:7,g:1},
+{n:"Intel Core Ultra 5 245K",p:220,s:"LGA1851",w:159,sc:4.5,g:1}],
 cooler:[
 {n:"Thermalright Peerless Assassin 120 SE",p:38,h:155,c:220,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Low-profile Noctua NH-L9 series",p:55,h:37,c:95,s:"AM4 AM5 LGA1700 LGA1851"},
@@ -124,7 +135,10 @@ cooler:[
 {n:"be quiet! Dark Rock Pro 5",p:100,h:168,c:270,s:"AM4 AM5 LGA1700 LGA1851"},
 {n:"Corsair iCUE 360mm AIO",p:200,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360},
 {n:"Noctua NH-U14S TR5-SP6 (Threadripper)",p:150,h:175,c:350,s:"sTR5",biz:1},
-{n:"Noctua NH-U14S DX-4710 (Xeon)",p:150,h:165,c:350,s:"LGA4710",biz:1}],
+{n:"Noctua NH-U14S DX-4710 (Xeon)",p:150,h:165,c:350,s:"LGA4710",biz:1},
+{n:"Arctic Freezer 36",p:30,h:159,c:200,s:"AM4 AM5 LGA1700 LGA1851",br:1},
+{n:"NZXT Kraken 240 AIO",p:140,h:55,c:280,s:"AM4 AM5 LGA1700 LGA1851",r:240,br:1},
+{n:"Lian Li Galahad II 360 AIO",p:170,h:55,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360,br:1}],
 mobo:[
 {n:"B550 ATX (AM4, DDR4)",p:110,s:"AM4",m:"DDR4",f:"ATX"},
 {n:"B760 mATX (LGA1700, DDR4)",p:110,s:"LGA1700",m:"DDR4",f:"mATX"},
@@ -149,7 +163,13 @@ mobo:[
 {n:"MSI PRO Z890-P WiFi",p:240,s:"LGA1851",m:"DDR5",f:"ATX",br:1},
 {n:"Gigabyte B550 AORUS Elite V2",p:130,s:"AM4",m:"DDR4",f:"ATX",br:1},
 {n:"ASUS Pro WS TRX50-SAGE WiFi",p:900,s:"sTR5",m:"RDIMM",f:"E-ATX",biz:1,br:1},
-{n:"Gigabyte TRX50 AERO D",p:700,s:"sTR5",m:"RDIMM",f:"E-ATX",biz:1,br:1}],
+{n:"Gigabyte TRX50 AERO D",p:700,s:"sTR5",m:"RDIMM",f:"E-ATX",biz:1,br:1},
+{n:"ASUS ROG Strix B850-I Gaming WiFi",p:300,s:"AM5",m:"DDR5",f:"ITX",br:1},
+{n:"MSI PRO B650M-A WiFi",p:160,s:"AM5",m:"DDR5",f:"mATX",br:1},
+{n:"Gigabyte B650M DS3H",p:130,s:"AM5",m:"DDR5",f:"mATX",br:1},
+{n:"MSI PRO B760M-A WiFi",p:150,s:"LGA1700",m:"DDR4",f:"mATX",br:1},
+{n:"Gigabyte Z890 AORUS Elite WiFi7",p:290,s:"LGA1851",m:"DDR5",f:"ATX",br:1},
+{n:"ASRock B550M Pro4",p:100,s:"AM4",m:"DDR4",f:"mATX",br:1}],
 ram:[
 {n:"16GB (2x8) DDR4-3200",p:130,m:"DDR4",gb:16},
 {n:"32GB (2x16) DDR4-3600",p:240,m:"DDR4",gb:32},
@@ -280,7 +300,12 @@ storage:[
 {n:"SK hynix Platinum P41 2TB",p:360,gen:0,br:1},
 {n:"Seagate FireCuda 530 2TB",p:370,gen:0,br:1},
 {n:"Micron 7450 PRO 3.84TB",p:1200,biz:1,br:1},
-{n:"Solidigm D7-P5520 3.84TB (U.2, needs adapter)",p:1300,biz:1,br:1}],
+{n:"Solidigm D7-P5520 3.84TB (U.2, needs adapter)",p:1300,biz:1,br:1},
+{n:"Samsung 990 EVO Plus 2TB",p:300,br:1},
+{n:"WD Blue SN5000 1TB",p:160,br:1},
+{n:"Kingston NV3 1TB",p:140,br:1},
+{n:"Samsung 870 EVO 1TB SATA SSD",p:140,br:1},
+{n:"Samsung 9100 PRO 2TB (PCIe 5.0)",p:480,br:1}],
 psu:[
 {n:"550W 80+ Bronze",p:60,w:550},
 {n:"650W 80+ Gold",p:85,w:650},
@@ -294,7 +319,12 @@ psu:[
 {n:"Seasonic Focus GX-750 750W",p:120,w:750,br:1},
 {n:"be quiet! Pure Power 12 M 750W",p:115,w:750,br:1},
 {n:"MSI MAG A850GL 850W",p:130,w:850,br:1},
-{n:"Corsair AX1600i 1600W",p:600,w:1600,biz:1,br:1}],
+{n:"Corsair AX1600i 1600W",p:600,w:1600,biz:1,br:1},
+{n:"Cooler Master MWE Bronze 650 V3",p:70,w:650,br:1},
+{n:"Thermaltake Toughpower GF A3 850W",p:115,w:850,atx3:1,br:1},
+{n:"EVGA SuperNOVA 750 G7",p:120,w:750,br:1},
+{n:"Corsair SF850 SFX (small form factor)",p:180,w:850,atx3:1,sfx:1,br:1},
+{n:"Seasonic PRIME TX-1300",p:420,w:1300,atx3:1,br:1}],
 case:[
 {n:"Mini-ITX compact",p:130,f:"ITX",l:320,h:70,r:240},
 {n:"mATX tower",p:75,f:"mATX ITX",l:330,h:160,r:240},
@@ -308,14 +338,48 @@ case:[
 {n:"Lian Li O11 Dynamic EVO",p:170,f:"ATX mATX ITX",l:420,h:167,r:360,br:1},
 {n:"HYTE Y60",p:200,f:"ATX mATX ITX",l:375,h:160,r:360,br:1},
 {n:"Montech AIR 903 MAX",p:100,f:"ATX mATX ITX",l:400,h:180,r:360,br:1},
-{n:"Fractal Design Define 7 XL",p:220,f:"E-ATX ATX mATX ITX",l:470,h:185,r:420,biz:1,br:1}],
+{n:"Fractal Design Define 7 XL",p:220,f:"E-ATX ATX mATX ITX",l:470,h:185,r:420,biz:1,br:1},
+{n:"Phanteks Eclipse G360A",p:110,f:"ATX mATX ITX",l:400,h:162,r:360,br:1},
+{n:"be quiet! Pure Base 500DX",p:115,f:"ATX mATX ITX",l:369,h:190,r:360,br:1},
+{n:"Cooler Master NR200P (Mini-ITX)",p:130,f:"ITX",l:330,h:155,r:280,br:1},
+{n:"Antec Flux Pro",p:180,f:"ATX mATX ITX",l:455,h:190,r:420,br:1}],
+mic:[{n:"USB microphone",p:60},{n:"HyperX QuadCast 2",p:150,br:1},{n:"Elgato Wave:3",p:150,br:1},{n:"Shure MV7+",p:280,br:1}],
+pad:[{n:"Mouse pad",p:10},{n:"Extended desk mat",p:25},{n:"SteelSeries QcK",p:15,br:1}],
+pad2:[{n:"Xbox wireless controller",p:65,br:1},{n:"Sony DualSense controller",p:75,br:1},{n:"8BitDo Ultimate 2",p:60,br:1}],
+printer:[{n:"Inkjet printer",p:90},{n:"Brother mono laser printer",p:150,br:1},{n:"HP color laser printer",p:350,br:1}],
+router:[{n:"Wi-Fi 7 router",p:150},{n:"TP-Link Archer BE550",p:200,br:1}],
 os:[{n:"Linux (free)",p:0},{n:"Windows 11 Home",p:139},{n:"Windows 11 Pro",p:199}],
-monitor:[{n:'24" 1080p 144Hz',p:130},{n:'27" 1440p 180Hz',p:250},{n:'27" 4K',p:350},{n:'27" 1440p OLED',p:550},{n:'27" 4K professional, color accurate',p:700},{n:'34" ultrawide',p:450}],
-keyboard:[{n:"Office keyboard",p:20},{n:"Mechanical keyboard",p:80},{n:"Premium wireless mechanical keyboard",p:180}],
-mouse:[{n:"Office mouse",p:15},{n:"Gaming mouse",p:50},{n:"Premium wireless mouse",p:120}],
-headset:[{n:"Wired headset",p:40},{n:"Wireless headset",p:130},{n:"Business headset with mic",p:150}],
-speakers:[{n:"2.0 desktop speakers",p:40},{n:"2.1 speakers with subwoofer",p:110},{n:"Studio monitor speakers",p:300}],
-webcam:[{n:"1080p webcam",p:50},{n:"4K webcam",p:180}],
+monitor:[{n:'24" 1080p 144Hz',p:130},{n:'27" 1440p 180Hz',p:250},{n:'27" 4K',p:350},{n:'27" 1440p OLED',p:550},{n:'27" 4K professional, color accurate',p:700},{n:'34" ultrawide',p:450},
+{n:"LG UltraGear 27in 1440p",p:280,br:1},
+{n:"ASUS ROG Swift 27in 1440p OLED",p:700,br:1},
+{n:"Samsung Odyssey G7 32in 4K",p:650,br:1},
+{n:"Dell UltraSharp 27in 4K",p:500,br:1},
+{n:"AOC 24in 1080p 180Hz",p:120,br:1}],
+keyboard:[{n:"Office keyboard",p:20},{n:"Mechanical keyboard",p:80},{n:"Premium wireless mechanical keyboard",p:180},
+{n:"Logitech MK270 keyboard and mouse",p:30,br:1},
+{n:"Keychron K8 Pro",p:110,br:1},
+{n:"Razer BlackWidow V4",p:170,br:1},
+{n:"Corsair K70 RGB",p:160,br:1},
+{n:"SteelSeries Apex Pro",p:220,br:1}],
+mouse:[{n:"Office mouse",p:15},{n:"Gaming mouse",p:50},{n:"Premium wireless mouse",p:120},
+{n:"Logitech G502 X",p:80,br:1},
+{n:"Razer DeathAdder V3",p:70,br:1},
+{n:"Logitech MX Master 3S",p:100,br:1},
+{n:"SteelSeries Aerox 3",p:60,br:1}],
+headset:[{n:"Wired headset",p:40},{n:"Wireless headset",p:130},{n:"Business headset with mic",p:150},
+{n:"HyperX Cloud III",p:100,br:1},
+{n:"SteelSeries Arctis Nova 7",p:180,br:1},
+{n:"Razer BlackShark V2",p:100,br:1},
+{n:"Logitech G Pro X 2",p:230,br:1},
+{n:"Jabra Evolve2 65",p:220,br:1}],
+speakers:[{n:"2.0 desktop speakers",p:40},{n:"2.1 speakers with subwoofer",p:110},{n:"Studio monitor speakers",p:300},
+{n:"Logitech Z407",p:90,br:1},
+{n:"Edifier R1280T",p:130,br:1},
+{n:"Creative Pebble V3",p:40,br:1}],
+webcam:[{n:"1080p webcam",p:50},{n:"4K webcam",p:180},
+{n:"Logitech C920",p:70,br:1},
+{n:"Elgato Facecam MK.2",p:150,br:1},
+{n:"Razer Kiyo Pro",p:100,br:1}],
 hdd:[{n:"4TB hard drive",p:120},{n:"12TB hard drive",p:300},{n:"20TB enterprise hard drive",p:500}],
 fans:[{n:"3-pack case fans",p:35},{n:"3-pack RGB case fans",p:70}],
 paste:[{n:"Thermal paste tube",p:10}],
@@ -324,11 +388,12 @@ sound:[{n:"Internal sound card",p:80},{n:"External USB DAC",p:150}],
 capture:[{n:"1080p capture card",p:110},{n:"4K capture card",p:220}],
 optical:[{n:"DVD writer",p:30},{n:"Blu-ray writer",p:120}],
 ups:[{n:"900W UPS battery backup",p:150},{n:"1500W sine-wave UPS",p:350}]};
-const L={cpu:"CPU",cooler:"Cooler",mobo:"Motherboard",ram:"Memory",gpu:"Graphics",storage:"Storage",psu:"Power supply",case:"Case",os:"Operating system",monitor:"Monitor",keyboard:"Keyboard",mouse:"Mouse",headset:"Headset",speakers:"Speakers",webcam:"Webcam",hdd:"Extra drive",fans:"Case fans",paste:"Thermal paste",network:"Network card",sound:"Audio",capture:"Capture card",optical:"Optical drive",ups:"Battery backup"};
+const L={cpu:"CPU",cooler:"Cooler",mobo:"Motherboard",ram:"Memory",gpu:"Graphics",storage:"Storage",psu:"Power supply",case:"Case",os:"Operating system",mic:"Microphone",pad:"Mouse pad",pad2:"Controller",printer:"Printer",router:"Router",monitor:"Monitor",keyboard:"Keyboard",mouse:"Mouse",headset:"Headset",speakers:"Speakers",webcam:"Webcam",hdd:"Extra drive",fans:"Case fans",paste:"Thermal paste",network:"Network card",sound:"Audio",capture:"Capture card",optical:"Optical drive",ups:"Battery backup"};
 const HINT={cpu:"The brain. Runs your programs and games.",cooler:"Keeps the CPU from overheating.",mobo:"The main board. Everything plugs into it.",ram:"Short-term memory for open apps.",gpu:"Draws the picture. Matters most for games.",storage:"Keeps your files and system.",psu:"Supplies power to every part.",case:"The box that holds it all."};
 const CORE=["cpu","cooler","mobo","ram","gpu","storage","psu","case"];
 // Brand is a label on generic parts: it doesn't change price or compatibility.
 const BR={
+mic:["HyperX","Elgato","Razer","Fifine"],pad:["Logitech","Razer","Corsair","SteelSeries"],printer:["Brother","HP","Canon","Epson"],router:["ASUS","TP-Link","Netgear","Linksys"],
 monitor:["ASUS","Dell","LG","Samsung","Acer","MSI","Gigabyte","BenQ","HP","Lenovo","AOC","ViewSonic"],
 keyboard:["Logitech","Corsair","Razer","Keychron","SteelSeries","HyperX","Dell","HP","Microsoft"],
 mouse:["Logitech","Razer","Corsair","SteelSeries","Glorious","Dell","HP"],
@@ -341,7 +406,7 @@ sound:["Creative","ASUS","FiiO","Schiit"],capture:["Elgato","AVerMedia"],optical
 mobo:["ASUS","MSI","Gigabyte","ASRock","Biostar","Supermicro"],
 ram:["Corsair","G.Skill","Kingston","TeamGroup","Patriot","ADATA","Crucial","Micron"],
 storage:["Samsung","WD","Kingston","SK hynix","Seagate","Corsair","TeamGroup","Sabrent","Crucial","Micron","Solidigm"],
-psu:["Corsair","Seasonic","be quiet!","MSI","Thermaltake","Cooler Master","FSP","SilverStone"],
+psu:["EVGA","Corsair","Seasonic","be quiet!","MSI","Thermaltake","Cooler Master","FSP","SilverStone"],
 case:["Corsair","NZXT","Fractal Design","Lian Li","Cooler Master","Phanteks","be quiet!","Montech","HYTE","Thermaltake"]};
 const GPUBR={NVIDIA:["NVIDIA Founders Edition","ASUS","MSI","Gigabyte","Zotac","PNY","Palit","Gainward","Inno3D","Galax","Colorful"],
 AMD:["Sapphire","PowerColor","XFX","ASUS","Gigabyte","ASRock","Acer"],Intel:["Intel","ASRock","Sparkle","Acer","Gunnir"]};
@@ -361,16 +426,16 @@ const need=()=>Math.ceil(draw()*1.35/50)*50;
 
 for(const k in P){
   const r=document.createElement("div");r.className="row";
-  r.innerHTML=`<label for="s-${k}">${L[k]}${HINT[k]?`<small>${HINT[k]}</small>`:""}</label><div><select id="s-${k}"></select><select id="b-${k}" aria-label="${L[k]} brand" hidden></select></div><input id="p-${k}" type="number" min="0" aria-label="${L[k]} price">`;
+  r.innerHTML=`<label for="s-${k}">${L[k]}${HINT[k]?`<small>${HINT[k]}</small>`:""}</label><div><select id="s-${k}"></select><select id="b-${k}" aria-label="${L[k]} brand" hidden></select></div><span class="money">$<input id="p-${k}" type="number" min="0" aria-label="${L[k]} price in dollars"></span>`;
   $("parts").append(r);
   const s=$("s-"+k);
   s.add(new Option(k=="gpu"?"None / integrated":CORE.includes(k)?"Choose…":"None",""));
-  if(k=="os")$("parts").insertBefore(Object.assign(document.createElement("h2"),{textContent:"Software and accessories (optional)",style:"margin-top:18px"}),r);
+  if(k=="mic")$("parts").insertBefore(Object.assign(document.createElement("h2"),{textContent:"Software and accessories (optional)",style:"margin-top:18px"}),r);
   const groups={};
   P[k].map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>{
-    if(k!="gpu")return s.add(new Option(x.n,i));
+    if(k!="gpu")return s.add(new Option(`${x.n} - ${money(price[k+i]??x.p)}`,i));
     const g=x.used?`${chip(x)}${x.biz?" business":""}: ${x.gen} - used`:`${chip(x)}${x.biz?" business":""}: current, new`;
-    (groups[g]??=[]).push(new Option(x.n,i));
+    (groups[g]??=[]).push(new Option(`${x.n} - ${money(price[k+i]??x.p)}`,i));
   });
   const year=g=>+(g.match(/\((\d{4})\)/)?.[1]||2099);
   Object.keys(groups).sort((a,b)=>a.split(":")[0].localeCompare(b.split(":")[0])||year(b)-year(a)).forEach(g=>{
@@ -400,6 +465,34 @@ function checks(){
   if(gaming&&r&&r.gb<32&&$("res").value!="1080")warn("32GB is more comfortable for this target");
   if(gaming&&g&&g.t<({1080:1,1440:4,2160:6})[$("res").value])warn("This card is on the weak side for your target resolution");
   if(c&&m&&c.s=="AM5"&&m.n.startsWith("B650")&&c.n.includes("9"))warn("An older B650 board may need a BIOS update for this CPU");
+  const has=k=>part(k),mid=/A520|A620|H610|B550M|B760M|B650M|DS3H/;
+  const card=["sound","network","capture"].filter(k=>{const x=part(k);return x&&!/USB|External/i.test(x.n)});
+  if(m&&r){const sticks=+(r.n.match(/\((\d)x/)?.[1]||2);
+    if(sticks>2&&m.f=="ITX")bad("Mini-ITX boards have 2 memory slots; this kit has "+sticks+" sticks");
+    if(sticks==1)warn("A single memory stick runs single-channel; two sticks are faster")}
+  if(m&&c){
+    if(mid.test(m.n)&&c.w>=180)warn("Entry or compact board with a power-hungry CPU; a higher-end board is safer");
+    if(c.s=="LGA1700"&&/14\d{3}/.test(c.n)&&/B760|Z790|H610/.test(m.n))warn("Update the BIOS: 14th-gen Intel chips may need it, and it includes stability fixes");
+    if(c.s=="AM5"&&/9\d{3}/.test(c.n)&&/B650|A620/.test(m.n))warn("This board may need a BIOS update for Ryzen 9000");
+    if(c.s=="AM4"&&/X3D/.test(c.n))warn("Update the AM4 board BIOS before fitting an X3D chip");
+    if(/\d{4,5}K\b/.test(c.n)&&!/Z\d90/.test(m.n))warn("K-series CPUs can only be overclocked on a Z-series board")}
+  if(g&&pw){if(chip(g)=="NVIDIA"&&g.w>=300&&!g.used&&!(pw.atx3||/ATX 3/.test(pw.n)))warn("Prefer an ATX 3.1 supply with a native 12V-2x6 cable for this card");
+    if(g.w>=300&&/Bronze/.test(pw.n))warn("A Gold or better supply is a wiser match for this card")}
+  if(g&&cs&&g.l<=cs.l){if(cs.l-g.l<15)warn("Very tight card clearance; measure the exact model");
+    else if(co&&co.r&&cs.l-g.l<40)warn("A front-mounted radiator could block this card; mount it on top")}
+  if(g&&chip(g)=="Intel")warn("Intel graphics need Resizable BAR turned on in the BIOS");
+  if(pw&&pw.sfx&&cs&&!cs.f.startsWith("ITX"))warn("An SFX supply needs an adapter bracket in this case");
+  if(has("optical")&&cs&&!/Define|full tower|workstation/i.test(cs.n))warn("This case may have no 5.25-inch bay; check, or use a USB drive");
+  if(has("hdd")&&cs&&cs.f=="ITX")warn("Check that this compact case has a 3.5-inch drive bay");
+  if(m&&m.f=="ITX"&&card.length){if(g)bad("Mini-ITX has one PCIe slot, used by the graphics card; use USB devices instead");else if(card.length>1)bad("Mini-ITX has only one PCIe slot for add-in cards")}
+  else if(m&&m.f=="mATX"&&g&&card.length>1)warn("Check that the wide graphics card leaves enough free slots");
+  if(m&&/WiFi/i.test(m.n)&&/Wi-Fi/.test(part("network")?.n||""))warn("This board already has Wi-Fi, so the Wi-Fi card is optional");
+  const st=part("storage");
+  if(st&&/U\.2/.test(st.n))warn("U.2 drives need an adapter or a board with a U.2 port");
+  if(st&&/PCIe 5/.test(st.n)&&m&&/A520|B550|B760|Z790|H610|A620/.test(m.n))warn("This board may run the PCIe 5.0 drive at a slower speed");
+  const mon=part("monitor");
+  if(mon&&/4K/.test(mon.n)&&g&&g.t<4)warn("This card is modest for gaming on a 4K monitor");
+  if((c||m)&&!has("os"))warn("No operating system chosen");
   return o;
 }
 
@@ -490,7 +583,7 @@ function suggest(){
       const g=gi==null?null:P.gpu[gi];
       if(r.biz||r.br||g&&(g.biz||g.used||g.t>(work?4:2))||!g&&!c.g)return;
       if(work?r.gb<16:r.gb>32)return;
-      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
+      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
       if(mi==null)return;
       const m=P.mobo[mi],s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
       s.cooler=cheap("cooler",x=>x.s.includes(c.s)&&(x.stock?c.box:x.c>=c.w&&x.h!=37));
@@ -513,7 +606,7 @@ function suggest(){
     P.ram.forEach((r,ri)=>(office?[null]:[...P.gpu.keys()]).forEach(gi=>{
       const g=gi==null?null:P.gpu[gi];
       if(office?r.gb<16||r.gb>32:r.gb<64||!g.biz||g.used||$("pg").value&&chip(g)!=$("pg").value)return;
-      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
+      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
       if(mi==null)return;
       const m=P.mobo[mi],s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
       s.cooler=cheap("cooler",x=>x.s.includes(c.s)&&(x.stock?c.box:x.c>=c.w&&x.h!=37));
@@ -535,7 +628,7 @@ function suggest(){
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if($("pg").value&&(!g||chip(g)!=$("pg").value))return;
     if(!g&&!c.ig||r.gb>32||r.gb<16&&g)return;
-    const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
+    const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX"&&!(c.w>=180&&/A520|A620|H610|B550M|B760M|B650M|DS3H/.test(m.n)));
     if(mi==null)return;
     const m=P.mobo[mi];
     const s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
@@ -550,7 +643,7 @@ function suggest(){
       const b={...s,storage:si},total=sum(b);
       if(!low||total<low.total)low={s:b,total};
       if(total>budget)return;
-      const score=(g?g.t:0)*gw*3+cpuScore[ci]*2+(r.gb>=32?4:r.gb>=16?2:0)+bonus-total/10000;
+      const score=(g?g.t:0)*gw*3+(c.sc??cpuScore[ci])*2+(r.gb>=32?4:r.gb>=16?2:0)+bonus-total/10000;
       if(!best||score>best.score)best={s:b,score};
     });
   })));
