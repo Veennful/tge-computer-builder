@@ -1,0 +1,5 @@
+windows/app.html
+*.exe
+.gradle/
+build/
+local.properties

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TGE Computer Builder</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#17202a;--mute:#5d6b7a;--line:#d8dee5;--acc:#0b6e69;--bad:#b3261e;--warn:#8a5a00;--ok:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#192027;--ink:#e6ebf0;--mute:#9aa8b6;--line:#2c3742;--acc:#4cc2b8;--bad:#ff8a80;--warn:#f0b955;--ok:#70d494}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:20px 14px 60px}
+h1{margin:0;font-size:26px}h2{font-size:16px;margin:0 0 8px}
+p.sub{color:var(--mute);margin:4px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row label{font-weight:600}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 90px}.row label{grid-column:1/-1}}
+select,input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 8px;width:100%}
+button{cursor:pointer;width:auto}button.primary{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.tools div{flex:1;min-width:120px}
+small{color:var(--mute)}
+.total{font-size:32px;font-weight:700}
+ul{list-style:none;padding:0;margin:0}li{padding:5px 0}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
+.saved{display:flex;gap:8px;justify-content:space-between;align-items:center}
+textarea{width:100%;height:170px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px}
+</style>
+</head>
+<body>
+<main>
+<h1>TGE Computer Builder</h1>
+<p class="sub">Pick parts and compatibility is checked as you go. Prices are rough US estimates as of Dec 31, 2026. Type over any price with the one you actually find.</p>
+<div class="card tools">
+  <div><label for="budget">Budget ($)</label><input id="budget" type="number" min="0" step="50" value="2000"></div>
+  <div><label for="res">Target</label><select id="res"><option value="1080">1080p gaming</option><option value="1440" selected>1440p gaming</option><option value="2160">4K gaming</option></select></div>
+  <button class="primary" id="auto">Suggest a build</button>
+  <button id="clear">Clear</button>
+</div>
+<div class="grid">
+  <div class="card" id="parts"></div>
+  <div>
+    <div class="card"><div class="total" id="total"></div><div id="left"></div><small id="tip"></small></div>
+    <div class="card"><h2>Compatibility</h2><ul id="checks"></ul></div>
+    <div class="card"><h2>Power</h2><div id="power"></div></div>
+    <div class="card"><h2>Saved builds</h2><div class="tools"><div><input id="name" placeholder="Build name" aria-label="Build name"></div><button id="save">Save</button><button id="copy">Copy list</button></div><ul id="saved"></ul><div id="msg"></div></div>
+  </div>
+</div>
+</main>
+<script>
+// s=socket, m=memory, w=watts, g=integrated graphics, f=form factor
+const P={
+cpu:[
+{n:"AMD Ryzen 5 5600",p:130,s:"AM4",w:88,box:1},
+{n:"Intel Core i5-14400F",p:150,s:"LGA1700",w:148,box:1},
+{n:"AMD Ryzen 5 9600X",p:175,s:"AM5",w:88,g:1},
+{n:"Intel Core Ultra 5 250K Plus",p:220,s:"LGA1851",w:159,g:1},
+{n:"AMD Ryzen 5 7600X3D",p:250,s:"AM5",w:88,g:1},
+{n:"AMD Ryzen 7 9800X3D",p:400,s:"AM5",w:162,g:1},
+{n:"AMD Ryzen 7 9850X3D",p:450,s:"AM5",w:162,g:1},
+{n:"AMD Ryzen 9 9950X3D",p:600,s:"AM5",w:230,g:1},
+{n:"AMD Ryzen 5 5600GT (built-in graphics)",p:130,s:"AM4",w:88,g:1,box:1,ig:1},
+{n:"AMD Ryzen 5 8600G (built-in graphics)",p:190,s:"AM5",w:88,g:1,box:1,ig:1}],
+cooler:[
+{n:"Thermalright Peerless Assassin 120 SE",p:38,h:155,c:220,s:"AM4 AM5 LGA1700 LGA1851"},
+{n:"Low-profile Noctua NH-L9 series",p:55,h:37,c:95,s:"AM4 AM5 LGA1700 LGA1851"},
+{n:"Noctua NH-D15 G2",p:160,h:168,c:280,s:"AM4 AM5 LGA1700 LGA1851"},
+{n:"Arctic Liquid Freezer III 360 (AIO)",p:115,h:53,c:350,s:"AM4 AM5 LGA1700 LGA1851",r:360},
+{n:"Stock cooler (included with CPU)",p:0,h:70,c:95,s:"AM4 AM5 LGA1700",stock:1}],
+mobo:[
+{n:"B550 ATX (AM4, DDR4)",p:110,s:"AM4",m:"DDR4",f:"ATX"},
+{n:"B760 mATX (LGA1700, DDR4)",p:110,s:"LGA1700",m:"DDR4",f:"mATX"},
+{n:"B650 mATX (AM5, DDR5)",p:130,s:"AM5",m:"DDR5",f:"mATX"},
+{n:"B850 ATX WiFi (AM5, DDR5)",p:200,s:"AM5",m:"DDR5",f:"ATX"},
+{n:"B850 Mini-ITX (AM5, DDR5)",p:260,s:"AM5",m:"DDR5",f:"ITX"},
+{n:"X870E ATX (AM5, DDR5)",p:360,s:"AM5",m:"DDR5",f:"ATX"},
+{n:"B860 ATX WiFi (LGA1851, DDR5)",p:180,s:"LGA1851",m:"DDR5",f:"ATX"},
+{n:"A520 mATX (AM4, DDR4)",p:70,s:"AM4",m:"DDR4",f:"mATX"},
+{n:"H610 mATX (LGA1700, DDR4)",p:75,s:"LGA1700",m:"DDR4",f:"mATX"}],
+ram:[
+{n:"16GB (2x8) DDR4-3200",p:130,m:"DDR4",gb:16},
+{n:"32GB (2x16) DDR4-3600",p:240,m:"DDR4",gb:32},
+{n:"16GB (2x8) DDR5-6000",p:250,m:"DDR5",gb:16},
+{n:"32GB (2x16) DDR5-6000 CL30",p:490,m:"DDR5",gb:32},
+{n:"64GB (2x32) DDR5-6000",p:950,m:"DDR5",gb:64},
+{n:"8GB (1x8) DDR4-3200",p:70,m:"DDR4",gb:8}],
+gpu:[
+{n:"Intel Arc B580 12GB",p:310,w:190,l:272,t:1},
+{n:"GeForce RTX 5060 8GB",p:460,w:145,l:245,t:2},
+{n:"GeForce RTX 5060 Ti 8GB",p:510,w:180,l:270,t:3},
+{n:"Radeon RX 9070 16GB",p:800,w:220,l:300,t:4},
+{n:"GeForce RTX 5070 12GB",p:850,w:250,l:300,t:4},
+{n:"Radeon RX 9070 XT 16GB",p:1000,w:304,l:330,t:5},
+{n:"GeForce RTX 5070 Ti 16GB",p:1350,w:300,l:320,t:6},
+{n:"GeForce RTX 5080 16GB",p:2150,w:360,l:340,t:7},
+{n:"GeForce RTX 5090 32GB",p:6500,w:575,l:360,t:8},
+{n:"GeForce RTX 5050 8GB",p:340,w:130,l:230,t:0.8}],
+storage:[
+{n:"1TB NVMe SSD (PCIe 4.0)",p:150},
+{n:"2TB NVMe SSD (PCIe 4.0)",p:270},
+{n:"Samsung 990 PRO 2TB",p:380},
+{n:"4TB NVMe SSD",p:520},
+{n:"500GB NVMe SSD",p:80}],
+psu:[
+{n:"550W 80+ Bronze",p:60,w:550},
+{n:"650W 80+ Gold",p:85,w:650},
+{n:"750W 80+ Gold ATX 3.1",p:100,w:750},
+{n:"850W 80+ Gold ATX 3.1",p:125,w:850},
+{n:"1000W 80+ Gold ATX 3.1",p:170,w:1000},
+{n:"1200W 80+ Platinum ATX 3.1",p:260,w:1200},
+{n:"450W 80+ Bronze",p:45,w:450}],
+case:[
+{n:"Mini-ITX compact",p:130,f:"ITX",l:320,h:70,r:240},
+{n:"mATX tower",p:75,f:"mATX ITX",l:330,h:160,r:240},
+{n:"ATX mid-tower airflow",p:100,f:"ATX mATX ITX",l:380,h:170,r:360},
+{n:"ATX full tower",p:180,f:"ATX mATX ITX",l:430,h:185,r:420},
+{n:"Basic mATX case",p:50,f:"mATX ITX",l:300,h:155,r:120}]};
+const L={cpu:"CPU",cooler:"Cooler",mobo:"Motherboard",ram:"Memory",gpu:"Graphics",storage:"Storage",psu:"Power supply",case:"Case"};
+const $=id=>document.getElementById(id);
+let sel={},price={},builds=[];
+try{builds=JSON.parse(localStorage.getItem("pcbuilds"))||[]}catch(e){}
+const part=k=>sel[k]==null?null:P[k][sel[k]];
+const cost=k=>part(k)?(price[k+sel[k]]??part(k).p):0;
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const draw=()=>(part("cpu")?part("cpu").w:0)+(part("gpu")?part("gpu").w:0)+80;
+const need=()=>Math.ceil(draw()*1.35/50)*50;
+
+for(const k in P){
+  const r=document.createElement("div");r.className="row";
+  r.innerHTML=`<label for="s-${k}">${L[k]}</label><select id="s-${k}"></select><input id="p-${k}" type="number" min="0" aria-label="${L[k]} price">`;
+  $("parts").append(r);
+  const s=$("s-"+k);
+  s.add(new Option(k=="gpu"?"None / integrated":"Choose…",""));
+  P[k].map((x,i)=>[x,i]).sort((a,b)=>a[0].p-b[0].p).forEach(([x,i])=>s.add(new Option(x.n,i)));
+  s.onchange=()=>{sel[k]=s.value===""?null:+s.value;render()};
+  $("p-"+k).onchange=e=>{if(!part(k))return;const v=e.target.value;if(v==="")delete price[k+sel[k]];else price[k+sel[k]]=Math.max(0,+v);render()};
+}
+
+function checks(){
+  const c=part("cpu"),co=part("cooler"),m=part("mobo"),r=part("ram"),g=part("gpu"),pw=part("psu"),cs=part("case"),o=[];
+  const bad=t=>o.push(["bad","✕ "+t]),warn=t=>o.push(["warn","! "+t]),ok=t=>o.push(["ok","✓ "+t]);
+  if(c&&m)c.s==m.s?ok("CPU fits the motherboard socket"):bad(`CPU needs ${c.s}, but the board is ${m.s}`);
+  if(m&&r)m.m==r.m?ok("Memory type matches the board"):bad(`Board takes ${m.m}, memory is ${r.m}`);
+  if(c&&co&&co.stock&&!c.box)bad("This CPU doesn't come with a cooler");
+  else if(c&&co){if(!co.s.includes(c.s))bad("Cooler doesn't mount on this socket");else if(co.c<c.w)warn(`Cooler is rated about ${co.c}W; this CPU can draw ${c.w}W`);else ok("Cooler can handle the CPU")}
+  if(m&&cs)cs.f.split(" ").includes(m.f)?ok("Board fits the case"):bad(`${m.f} board won't fit this case`);
+  if(g&&cs)g.l<=cs.l?ok("Graphics card fits (check your exact model's length)"):bad(`Card is about ${g.l}mm; case allows ${cs.l}mm`);
+  if(co&&cs){if(co.r)co.r<=cs.r?ok("Radiator fits the case"):bad(`${co.r}mm radiator won't fit (case max ${cs.r}mm)`);else co.h<=cs.h?ok("Cooler height fits"):bad(`Cooler is ${co.h}mm tall; case allows ${cs.h}mm`)}
+  if(pw&&(c||g)){if(pw.w<draw())bad("Power supply is too small for this load");else if(pw.w<need())warn(`Little headroom; ${need()}W or more is safer`);else ok("Power supply has enough headroom")}
+  if(c&&!g&&!c.g)bad("This CPU has no integrated graphics, so add a graphics card");
+  if(c&&c.ig&&!g)warn("Built-in graphics suits light games at 1080p or lower");
+  if(r&&r.gb<32&&$("res").value!="1080")warn("32GB is more comfortable for this target");
+  if(g&&g.t<({1080:1,1440:4,2160:6})[$("res").value])warn("This card is on the weak side for your target resolution");
+  if(c&&m&&c.s=="AM5"&&m.n.startsWith("B650")&&c.n.includes("9"))warn("An older B650 board may need a BIOS update for this CPU");
+  return o;
+}
+
+function render(){
+  let t=0,n=0;
+  for(const k in P){$("s-"+k).value=sel[k]??"";const i=$("p-"+k);i.disabled=!part(k);i.value=part(k)?cost(k):"";t+=cost(k);if(part(k))n++}
+  const d=(+$("budget").value||0)-t;
+  $("total").textContent=money(t);
+  $("left").className=d<0?"bad":"ok";
+  $("left").textContent=d<0?`${money(-d)} over budget`:`${money(d)} left in budget`;
+  const c=checks();
+  if(n==8&&!c.some(x=>x[0]=="bad"))c.unshift(["ok","✓ All parts chosen, no blocking problems"]);
+  $("checks").innerHTML=c.length?c.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join(""):"<li><small>Choose parts to see checks.</small></li>";
+  const pw=part("psu");
+  $("power").innerHTML=part("cpu")||part("gpu")?`About <b>${draw()}W</b> at peak. Recommended supply: <b>${need()}W+</b>`+(pw?`<div class="bar"><i style="width:${Math.min(100,draw()/pw.w*100)}%"></i></div><small>${Math.round(draw()/pw.w*100)}% of your ${pw.w}W unit</small>`:""):"<small>Choose a CPU or graphics card.</small>";
+}
+
+// Try every core combination and keep the best performer within budget.
+// Below the cheapest complete build, show that build and how far over it is.
+function suggest(){
+  const budget=+$("budget").value||0,res=$("res").value;
+  const pr=(k,i)=>price[k+i]??P[k][i].p;
+  const sum=s=>Object.entries(s).reduce((a,[k,i])=>a+(i==null?0:pr(k,i)),0);
+  const cheap=(k,f)=>P[k].map((x,i)=>i).filter(i=>f(P[k][i])).sort((a,b)=>pr(k,a)-pr(k,b))[0];
+  const cpuScore=[2,3,5,5.5,7,9,9.5,9.2,1,4];
+  const gw={1080:2,1440:3,2160:4}[res];
+  let best=null,low=null;
+  P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
+    const g=gi==null?null:P.gpu[gi];
+    if(!g&&!c.ig||r.gb>32||r.gb<16&&g)return;
+    const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
+    if(mi==null)return;
+    const m=P.mobo[mi];
+    const s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
+    s.cooler=cheap("cooler",x=>x.stock?c.box:x.c>=c.w&&x.h!=37);
+    const co=P.cooler[s.cooler];
+    s.case=cheap("case",x=>x.f.split(" ").includes(m.f)&&x.l>=(g?g.l:0)&&(co.r?x.r>=co.r:x.h>=co.h));
+    const watts=c.w+(g?g.w:0)+80;
+    s.psu=cheap("psu",x=>x.w>=Math.ceil(watts*1.35/50)*50);
+    if(s.cooler==null||s.case==null||s.psu==null)return;
+    // storage by index: 500GB, 1TB, 2TB
+    [[4,0],[0,2],[1,res=="1080"?2.2:3]].forEach(([si,bonus])=>{
+      const b={...s,storage:si},total=sum(b);
+      if(!low||total<low.total)low={s:b,total};
+      if(total>budget)return;
+      const score=(g?g.t:0)*gw*3+cpuScore[ci]*2+(r.gb>=32?4:r.gb>=16?2:0)+bonus-total/10000;
+      if(!best||score>best.score)best={s:b,score};
+    });
+  })));
+  const s={...(best||low).s};
+  // Big budgets: spend leftover money on extras.
+  if(best&&budget>=4000){
+    const tryUp=(k,i)=>{const n={...s,[k]:i};if(sum(n)<=budget)s[k]=i};
+    const c=P.cpu[s.cpu];
+    if(c.s=="AM5"){tryUp("ram",4);tryUp("mobo",5)}
+    tryUp("storage",3);
+    if(P.case[s.case].r>=360)tryUp("cooler",3);
+    else{const n={...s,cooler:3,case:2};if(sum(n)<=budget)Object.assign(s,n)}
+    tryUp("case",3);
+  }
+  sel=s;render();
+  $("msg").textContent="";
+  $("tip").textContent=best?(budget-sum(s)>1500?"This is about as far as this parts list goes. Spend the rest on a monitor and peripherals, or keep it.":""):`The cheapest complete new PC here is about ${money(low.total)}, shown above. For less, look at used or refurbished parts.`;
+}
+
+function store(){try{localStorage.setItem("pcbuilds",JSON.stringify(builds))}catch(e){$("msg").textContent="Saving isn't available here; builds last until you close the page."}}
+function list(){
+  $("saved").innerHTML="";
+  builds.forEach((b,i)=>{
+    const li=document.createElement("li");li.className="saved";
+    const s=document.createElement("span");s.textContent=`${b.name} (${money(b.total)})`;
+    const w=document.createElement("span");
+    const o=document.createElement("button");o.textContent="Load";o.onclick=()=>{sel={...b.sel};Object.assign(price,b.price);render()};
+    const x=document.createElement("button");x.textContent="Delete";x.onclick=()=>{builds.splice(i,1);store();list()};
+    w.append(o," ",x);li.append(s,w);$("saved").append(li);
+  });
+}
+$("save").onclick=()=>{
+  const total=Object.keys(P).reduce((a,k)=>a+cost(k),0);
+  if(!total){$("msg").textContent="Choose some parts first.";return}
+  builds.push({name:$("name").value.trim()||"Build "+(builds.length+1),sel:{...sel},price:{...price},total});
+  $("name").value="";$("msg").textContent="";store();list();
+};
+$("copy").onclick=async()=>{
+  const rows=Object.keys(P).filter(part).map(k=>`${L[k]}: ${part(k).n} - ${money(cost(k))}`);
+  if(!rows.length){$("msg").textContent="Choose some parts first.";return}
+  const text=rows.join("\n")+"\nTotal: "+money(Object.keys(P).reduce((a,k)=>a+cost(k),0));
+  try{await navigator.clipboard.writeText(text);$("msg").textContent="Copied."}
+  catch(e){$("msg").innerHTML="Select and copy:<textarea></textarea>";$("msg").querySelector("textarea").value=text}
+};
+$("auto").onclick=suggest;
+$("clear").onclick=()=>{sel={};$("tip").textContent="";render()};
+$("budget").oninput=$("res").onchange=()=>{$("tip").textContent="";render()};
+$("budget").onchange=suggest;
+list();suggest();
+</script>
+</body>
+</html>
