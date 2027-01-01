@@ -1,0 +1,86 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		7E6E00000000000000000001 = {isa = PBXProject; buildConfigurationList = 7E6E00000000000000000016; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 7E6E00000000000000000003; productRefGroup = 7E6E00000000000000000005; projectDirPath = ""; projectRoot = ""; targets = (7E6E00000000000000000002); };
+		7E6E00000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = 7E6E00000000000000000017; buildPhases = (7E6E00000000000000000010, 7E6E00000000000000000011, 7E6E00000000000000000012); buildRules = (); dependencies = (); name = TGEComputerBuilder; productName = TGEComputerBuilder; productReference = 7E6E00000000000000000006; productType = "com.apple.product-type.application"; };
+		7E6E00000000000000000003 = {isa = PBXGroup; children = (7E6E00000000000000000004, 7E6E00000000000000000009, 7E6E00000000000000000005); sourceTree = "<group>"; };
+		7E6E00000000000000000004 = {isa = PBXGroup; children = (7E6E00000000000000000007, 7E6E00000000000000000008); path = TGEComputerBuilder; sourceTree = "<group>"; };
+		7E6E00000000000000000005 = {isa = PBXGroup; children = (7E6E00000000000000000006); name = Products; sourceTree = "<group>"; };
+		7E6E00000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TGEComputerBuilder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E6E00000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TGEApp.swift; sourceTree = "<group>"; };
+		7E6E00000000000000000008 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7E6E00000000000000000009 = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../app/src/main/assets/index.html; sourceTree = SOURCE_ROOT; };
+		7E6E00000000000000000010 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (7E6E00000000000000000013); runOnlyForDeploymentPostprocessing = 0; };
+		7E6E00000000000000000011 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		7E6E00000000000000000012 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (7E6E00000000000000000014, 7E6E00000000000000000015); runOnlyForDeploymentPostprocessing = 0; };
+		7E6E00000000000000000013 = {isa = PBXBuildFile; fileRef = 7E6E00000000000000000007; };
+		7E6E00000000000000000014 = {isa = PBXBuildFile; fileRef = 7E6E00000000000000000008; };
+		7E6E00000000000000000015 = {isa = PBXBuildFile; fileRef = 7E6E00000000000000000009; };
+		7E6E00000000000000000016 = {isa = XCConfigurationList; buildConfigurations = (7E6E00000000000000000018, 7E6E00000000000000000019); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		7E6E00000000000000000017 = {isa = XCConfigurationList; buildConfigurations = (7E6E00000000000000000020, 7E6E00000000000000000021); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		7E6E00000000000000000018 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7E6E00000000000000000019 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7E6E00000000000000000020 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TGE Computer Builder";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tge.builder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7E6E00000000000000000021 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TGE Computer Builder";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tge.builder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+	};
+	rootObject = 7E6E00000000000000000001;
+}

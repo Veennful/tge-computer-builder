@@ -16,6 +16,15 @@ Prices in the app are rough US estimates from December 2026. Check current price
 
 On a Windows PC with Android Studio installed, download this repo and double-click `build-apk.bat`. It writes `TGE-Computer-Builder-v1.4-beta.apk` next to itself.
 
+## Build the iPhone app
+
+There is no ready-made download: Apple requires building on a Mac and signing with an Apple ID. These steps haven't been tested yet.
+
+- **With a Mac:** open `ios/TGEComputerBuilder.xcodeproj` in Xcode, choose your Apple ID under Signing, plug in your iPhone and press Run.
+- **From Windows:** connect this repo to [Codemagic](https://codemagic.io), which reads `codemagic.yaml` and builds an unsigned `.ipa` on a cloud Mac. Install that file with [Sideloadly](https://sideloadly.io).
+
+With a free Apple ID the app stops opening after 7 days until you install it again.
+
 ## Editing
 
 The app is one file: `app/src/main/assets/index.html`. The files in `downloads/` are built by hand and don't update automatically.
