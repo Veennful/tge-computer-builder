@@ -60,7 +60,7 @@ button.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0
 </div>
 <div class="card tools">
   <div><label for="budget">Budget ($)</label><input id="budget" type="number" min="0" step="50" value="2000"></div>
-  <div><label for="use">Use</label><select id="use"><option value="gaming">Gaming</option><option value="office">Business office</option><option value="work">Business workstation</option></select></div>
+  <div><label for="use">Use</label><select id="use"><option value="regular">Regular Use</option><option value="productivity">Productivity</option><option value="gaming">Gaming</option><option value="enthusiast">Enthusiast</option><option value="office">Business office</option><option value="work">Business workstation</option></select></div>
   <div id="resbox"><label for="res">Target</label><select id="res"><option value="1080">1080p gaming</option><option value="1440" selected>1440p gaming</option><option value="2160">4K gaming</option></select></div>
   <div><label for="pc">Processor brand</label><select id="pc"><option value="">Any</option><option>AMD</option><option>Intel</option></select></div>
   <div><label for="pg">Graphics brand</label><select id="pg"><option value="">Any</option><option>NVIDIA</option><option>AMD</option><option>Intel</option></select></div>
@@ -465,7 +465,8 @@ function render(){
 // Try every core combination and keep the best performer within budget.
 // Below the cheapest complete build, show that build and how far over it is.
 function suggest(){
-  const use=$("use").value,res=$("res").value;
+  const mode=$("use").value,ent=mode=="enthusiast",home=mode=="regular"||mode=="productivity";
+  const use=ent?"gaming":mode,res=ent?"2160":$("res").value;
   const extras=Object.keys(P).filter(k=>!CORE.includes(k)).reduce((a,k)=>a+cost(k),0);
   const budget=(+$("budget").value||0)-extras;
   const pr=(k,i)=>price[k+i]??P[k][i].p;
@@ -477,7 +478,32 @@ function suggest(){
   const keep=(s,score)=>{const total=sum(s);if(!low||total<low.total)low={s,total};
     if(total<=budget){score-=total/100000;if(!best||score>best.score)best={s,score}}};
   // Business builds. Office: built-in graphics. Workstation: pro graphics, 64GB or more.
-  if(use!="gaming")P.cpu.forEach((c,ci)=>{
+  // Home builds: Regular Use is modest; Productivity favors cores and memory.
+  if(home)P.cpu.forEach((c,ci)=>{
+    const work=mode=="productivity";
+    if(c.biz||$("pc").value&&maker(c)!=$("pc").value)return;
+    if(work?c.n.includes("X3D")&&!c.n.includes("9950"):c.p>200||c.n.includes("X3D"))return;
+    P.ram.forEach((r,ri)=>[null,...P.gpu.keys()].forEach(gi=>{
+      const g=gi==null?null:P.gpu[gi];
+      if(r.biz||r.br||g&&(g.biz||g.used||g.t>(work?4:2))||!g&&!c.g)return;
+      if(work?r.gb<16:r.gb>32)return;
+      const mi=cheap("mobo",m=>m.s==c.s&&m.m==r.m&&m.f!="ITX");
+      if(mi==null)return;
+      const m=P.mobo[mi],s={cpu:ci,gpu:gi,ram:ri,mobo:mi};
+      s.cooler=cheap("cooler",x=>x.s.includes(c.s)&&(x.stock?c.box:x.c>=c.w&&x.h!=37));
+      if(s.cooler==null)return;
+      const co=P.cooler[s.cooler];
+      s.case=cheap("case",x=>x.f.split(" ").includes(m.f)&&x.l>=(g?g.l:0)&&(co.r?x.r>=co.r:x.h>=co.h));
+      s.psu=cheap("psu",x=>x.w>=Math.ceil((c.w+(g?g.w:0)+80)*1.35/50)*50);
+      if(s.case==null||s.psu==null)return;
+      (work?[[0,0],[1,1],[3,2]]:[[4,0],[0,1.5]]).forEach(([si,bonus])=>{
+        const score=work?Math.min(c.p,600)/25+(r.gb>=64?16:r.gb>=32?14:0)+(g?g.t:0)+bonus
+          :c.p/100+(r.gb>=32?2.5:r.gb>=16?2:0)+bonus+(g?-1:0);
+        keep({...s,storage:si},score+100);
+      });
+    }));
+  });
+  if(mode=="office"||mode=="work")P.cpu.forEach((c,ci)=>{
     const office=use=="office";
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if(office?!c.g||c.ws||c.p>300||c.w>160||c.n.includes("X3D"):!(c.ws||c.w>=230))return;
@@ -502,6 +528,7 @@ function suggest(){
   if(use=="gaming")P.cpu.forEach((c,ci)=>[null,...P.gpu.keys()].forEach(gi=>P.ram.forEach((r,ri)=>{
     const g=gi==null?null:P.gpu[gi];
     if(c.biz||g&&(g.biz||g.used)||r.biz)return;
+    if(ent&&(!g||g.t<5||r.gb<32||!(c.n.includes("X3D")&&c.s=="AM5"||maker(c)=="Intel"&&c.w>=250)))return;
     if($("pc").value&&maker(c)!=$("pc").value)return;
     if($("pg").value&&(!g||chip(g)!=$("pg").value))return;
     if(!g&&!c.ig||r.gb>32||r.gb<16&&g)return;
@@ -524,10 +551,10 @@ function suggest(){
       if(!best||score>best.score)best={s:b,score};
     });
   })));
-  if(!low){$("tip").textContent="No parts here match those brand choices. Try Any.";return}
+  if(!low){$("tip").textContent=ent&&$("pg").value=="Intel"?"This list has no enthusiast-level Intel graphics card. Try Any.":"No parts here match those brand choices. Try Any.";return}
   const s={...(best||low).s};
   // Big budgets: spend leftover money on extras.
-  if(use=="gaming"&&best&&budget>=4000){
+  if(use=="gaming"&&best&&budget>=(ent?2500:4000)){
     const tryUp=(k,i)=>{const n={...s,[k]:i};if(sum(n)<=budget)s[k]=i};
     const c=P.cpu[s.cpu];
     if(c.s=="AM5"){tryUp("ram",4);tryUp("mobo",5)}
@@ -538,7 +565,7 @@ function suggest(){
   }
   Object.assign(sel,s);render();
   $("msg").textContent="";
-  $("tip").textContent=best?(budget-sum(s)>1500?"This is about as far as this parts list goes. Spend the rest on a monitor and peripherals, or keep it.":""):`The cheapest complete new PC here is about ${money(low.total+extras)}, shown above. For less, look at used or refurbished parts.`;
+  $("tip").textContent=best?(budget-sum(s)>1500?"This is about as far as this parts list goes. Spend the rest on a monitor and peripherals, or keep it.":""):`The cheapest build of this type here is about ${money(low.total+extras)}, shown above. For less, look at used or refurbished parts.`;
 }
 
 function store(){try{localStorage.setItem("pcbuilds",JSON.stringify(builds))}catch(e){$("msg").textContent="Saving isn't available here; builds last until you close the page."}}
